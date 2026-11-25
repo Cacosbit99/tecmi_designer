@@ -1,3 +1,19 @@
+/* UI shades derived from Tecmilenio forest and mint. Editable artwork keeps its own colors. */
+:root {
+  --tecmi-ui-green-950: 12, 37, 29;
+  --tecmi-ui-green-900: 15, 51, 39;
+  --tecmi-ui-green-800: 6, 77, 56;
+  --tecmi-ui-green-700: 8, 108, 76;
+  --tecmi-ui-green-600: 36, 128, 93;
+  --tecmi-ui-green-500: 66, 149, 114;
+  --tecmi-ui-green-400: 87, 174, 142;
+  --tecmi-ui-green-300: 144, 219, 200;
+  --tecmi-ui-green-200: 187, 232, 215;
+  --tecmi-ui-green-100: 219, 242, 231;
+  --tecmi-ui-green-50: 240, 248, 240;
+  accent-color: rgb(var(--tecmi-ui-green-700));
+}
+
 .tecmi-brand-lockup {
   display: inline-flex;
   flex: none;

@@ -87,10 +87,18 @@ window.UnesContextToolbarReady = (async () => {
   });
   const photo = $('#canvasPhotoMenu');
   const palette = document.createElement('div'); palette.className = 'context-palette'; palette.setAttribute('aria-label', 'Colores de marca');
-  for (const color of ['#0d2b5e', '#2563eb', '#6344e8', '#f1dfcc']) {
-    const swatch = button('', 'Aplicar color '+color, null, () => E.applyColor(color));
-    swatch.removeAttribute('id'); swatch.className = 'context-palette-swatch'; swatch.style.backgroundColor = color; swatch.dataset.color = color; palette.append(swatch);
+  function renderPalette(colors) {
+    palette.replaceChildren();
+    for (const color of colors) {
+      const swatch = button('', 'Aplicar color '+color, null, () => E.applyColor(color));
+      swatch.removeAttribute('id'); swatch.className = 'context-palette-swatch'; swatch.style.backgroundColor = color; swatch.dataset.color = color; palette.append(swatch);
+    }
   }
+  renderPalette([...document.querySelectorAll('#panel-brand .brand-swatches [data-brand-color]')].map(swatch => swatch.dataset.brandColor));
+  window.addEventListener('unes:brand', event => {
+    renderPalette(event.detail.colors);
+    sync();
+  });
   move(styleRow, edit, photo, $('#quickFamilyWrap'), $('#quickFontWrap'), typeTools, colorLabel, palette);
 
   const replace = button('contextReplace', 'Reemplazar', 'replace', () => $('#replaceFramePhoto')?.click());

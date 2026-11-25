@@ -2,7 +2,7 @@
 body.crystal-balanced .topbar.project-command-bar {
   height:64px;min-height:64px;margin:0;padding:0 22px;gap:16px;
   border:0;border-radius:0;box-shadow:none;
-  background:linear-gradient(105deg,#05b6bd 0%,#168fcf 35%,#4d62df 64%,#7934df 100%);
+  background:linear-gradient(105deg,#05b6bd 0%,rgb(var(--tecmi-ui-green-500)) 35%,rgb(var(--tecmi-ui-green-600)) 64%,rgb(var(--tecmi-ui-green-700)) 100%);
 }
 body.crystal-balanced .project-command-bar .project-command {font-size:13px;font-weight:650;height:38px;min-height:38px;border-radius:8px}
 body.crystal-balanced .project-command-bar .project-name input {font-size:13px}
@@ -64,7 +64,7 @@ body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickColor {posit
 .context-palette {display:flex;align-items:center;gap:7px;padding:0 7px}
 .canvas-canva-toolbar .context-floating-bar .context-palette-swatch {width:22px;height:22px;min-height:22px;flex:none;border:1px solid #ffffff24;border-radius:50%;padding:0;cursor:pointer;box-shadow:none}
 .context-palette-swatch>span {display:none}
-.canvas-canva-toolbar .context-floating-bar .context-palette-swatch[aria-pressed=true] {outline:2px solid #c6b8ff;outline-offset:2px}
+.canvas-canva-toolbar .context-floating-bar .context-palette-swatch[aria-pressed=true] {outline:2px solid rgb(var(--tecmi-ui-green-300));outline-offset:2px}
 body.crystal-balanced .canvas-canva-toolbar #selectionToolbar button:disabled {opacity:.35;cursor:default}
 body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module-panel,
 body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .toolbar-popover {
@@ -89,7 +89,7 @@ body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickOpacity {fon
 .canvas-canva-toolbar .canvas-footer-left #canvasDocumentMenu .canvas-module-panel,
 .canvas-canva-toolbar .canvas-footer-left #canvasViewMenu .canvas-module-panel {top:auto;bottom:calc(100% + 8px);left:0}
 html[data-theme=dark] body.crystal-balanced .editor.canvas-canva-toolbar {background:#202023!important}
-.canvas-canva-toolbar .context-floating-bar :is(button,summary,input,select):focus-visible {outline:2px solid #b99bff;outline-offset:2px}
+.canvas-canva-toolbar .context-floating-bar :is(button,summary,input,select):focus-visible {outline:2px solid rgb(var(--tecmi-ui-green-400));outline-offset:2px}
 @container(max-width:800px) {
   body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(.context-command,.canvas-module>summary){padding:7px;font-size:11px;gap:5px}
   body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFamily {width:102px!important;max-width:102px!important}

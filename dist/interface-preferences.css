@@ -67,7 +67,7 @@ html[data-palette=graphite] body:not(.studio-touch) #homeView .home-appearance-c
   border-radius: 12px;
   color: var(--ch-ink);
   background: var(--ch-surface);
-  box-shadow: 0 12px 30px #0e193022;
+  box-shadow: 0 12px 30px rgba(var(--tecmi-ui-green-950), 0.133);
 }
 #homeView .appearance-theme-menu > .appearance-theme-options {
   width: 168px;
@@ -99,13 +99,13 @@ body #homeView.creative-home .appearance-theme-menu .appearance-theme-options [a
   content: '';
   width: 13px;
   height: 13px;
-  border: 1px solid #8997b2;
+  border: 1px solid rgb(var(--tecmi-ui-green-400));
   border-radius: 50%;
   background: var(--theme-sample, #f7f8fb);
 }
-#homeView .appearance-theme-options [data-home-theme=dark] { --theme-sample: #14233b; }
+#homeView .appearance-theme-options [data-home-theme=dark] { --theme-sample: rgb(var(--tecmi-ui-green-950)); }
 #homeView .appearance-theme-options [data-home-theme=graphite] { --theme-sample: #4c4d54; }
-#homeView .appearance-theme-options [data-home-theme=system] { --theme-sample: linear-gradient(90deg, #f7f8fb 50%, #14233b 50%); }
+#homeView .appearance-theme-options [data-home-theme=system] { --theme-sample: linear-gradient(90deg, #f7f8fb 50%, rgb(var(--tecmi-ui-green-950)) 50%); }
 #homeView .appearance-theme-options [aria-pressed=true]::after {
   content: '';
   width: 5px;
@@ -116,7 +116,7 @@ body #homeView.creative-home .appearance-theme-menu .appearance-theme-options [a
   transform: translateY(-2px) rotate(45deg);
 }
 #homeView .appearance-menu :is(button, summary, select):focus-visible {
-  outline: 2px solid #6196ff;
+  outline: 2px solid rgb(var(--tecmi-ui-green-400));
   outline-offset: 2px;
 }
 .appearance-size-fields .settings-preference-row {

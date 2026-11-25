@@ -33,32 +33,32 @@
 #selectionToolbar .toolbar-popover label{white-space:normal}
 #selectionToolbar .toolbar-popover button{min-height:32px}
 #selectionToolbar button:focus-visible,#selectionToolbar summary:focus-visible,
-#panel-tools button:focus-visible,#panel-tools summary:focus-visible{outline:2px solid #377beb;outline-offset:2px}
+#panel-tools button:focus-visible,#panel-tools summary:focus-visible{outline:2px solid rgb(var(--tecmi-ui-green-500));outline-offset:2px}
 
 /* Contextual tools use compact accordions and consistent label/value/range rows. */
 #panel-tools .panel-heading{margin-bottom:12px}
-#toolsSelectionHint{min-height:32px;color:#536c8c}
+#toolsSelectionHint{min-height:32px;color:rgb(var(--tecmi-ui-green-600))}
 #panel-tools #addQr{padding:9px 12px;margin:0 0 12px;min-height:34px;font-size:12px;text-align:left}
 #panel-tools .toolbar-menu{border-radius:10px;overflow:clip}
 #panel-tools .toolbar-menu>summary{display:flex;justify-content:space-between;align-items:center;min-height:38px;padding:9px 11px;font-size:12px;box-sizing:border-box}
-#panel-tools .toolbar-menu>summary:after{content:'⌄';color:#7086a2;font-size:15px;margin-left:8px}
+#panel-tools .toolbar-menu>summary:after{content:'⌄';color:rgb(var(--tecmi-ui-green-500));font-size:15px;margin-left:8px}
 #panel-tools .toolbar-menu[open]>summary:after{transform:rotate(180deg)}
 #panel-tools .toolbar-popover{padding:10px;gap:9px}
 #panel-tools #toolsPhoto>.toolbar-menu+.toolbar-menu{margin-top:8px}
 #panel-tools .pro-controls{gap:8px;margin-top:8px}
-#photoTools .pro-popover>label,#photoBrush .pro-popover>label{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center;margin:0;font-size:11px;color:#385273}
-#photoTools .pro-popover>label input[type=range],#photoBrush .pro-popover>label input[type=range]{grid-column:1/-1;margin:0;min-height:24px;accent-color:#2867d7;cursor:pointer}
-#panel-tools output{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:#245fc7}
+#photoTools .pro-popover>label,#photoBrush .pro-popover>label{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center;margin:0;font-size:11px;color:rgb(var(--tecmi-ui-green-800))}
+#photoTools .pro-popover>label input[type=range],#photoBrush .pro-popover>label input[type=range]{grid-column:1/-1;margin:0;min-height:24px;accent-color:rgb(var(--tecmi-ui-green-600));cursor:pointer}
+#panel-tools output{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:rgb(var(--tecmi-ui-green-700))}
 #panel-tools .toolbar-popover button{padding:7px 9px;min-height:32px;font-size:11px;line-height:1.25}
 #panel-tools .toolbar-popover small{font-size:10px;line-height:1.4;max-width:none}
 .photo-reset-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .photo-reset-actions #restoreOriginalPhoto{grid-column:1/-1}
 .brush-session-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
-#panel-tools .brush-modes{gap:4px;padding:3px;background:#edf3fc;border-radius:9px}
+#panel-tools .brush-modes{gap:4px;padding:3px;background:rgb(var(--tecmi-ui-green-50));border-radius:9px}
 #panel-tools .brush-modes button{border:0;background:transparent;min-height:30px}
-#panel-tools #brushStart:enabled{background:#245fd4;border-color:#245fd4;color:white}
+#panel-tools #brushStart:enabled{background:rgb(var(--tecmi-ui-green-700));border-color:rgb(var(--tecmi-ui-green-700));color:white}
 #panel-tools .brush-help{padding:7px 8px;border-radius:7px;background:#f2f6fc}
-#photoToolStatus,#brushStatus{display:block;min-height:28px;color:#536c8c}
+#photoToolStatus,#brushStatus{display:block;min-height:28px;color:rgb(var(--tecmi-ui-green-600))}
 
 @media(min-width:1650px){
  #selectionToolbar{height:48px;min-height:48px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}

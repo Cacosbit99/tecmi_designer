@@ -73,7 +73,7 @@
   function renderBrand(value) {
     brand=value;
     const swatches=$('.brand-swatches');swatches.replaceChildren();
-    for(const color of value.colors){const el=document.createElement('button');el.style.background=color;el.title=color;el.onclick=()=>editor.applyColor(color);swatches.append(el);}
+    for(const color of value.colors){const el=document.createElement('button');el.dataset.brandColor=color;el.style.background=color;el.title=color;el.onclick=()=>editor.applyColor(color);swatches.append(el);}
     $('#approvedLogoBtn img').src=value.logo;
     const fontCard=$('.brand-font');if(fontCard){fontCard.style.fontFamily=value.font;fontCard.querySelector('b').textContent=window.UnesFonts?.entries?.get(value.font)?.name||value.font;}
     window.dispatchEvent(new CustomEvent('unes:brand',{detail:value}));

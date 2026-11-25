@@ -1199,6 +1199,11 @@ test('Canva-style context bar reuses native inputs without changing document or 
  const controls=await contextualToolbar(e);
  assert.ok(d.querySelector('.canvas-context.context-floating-bar'));
  assert.equal(d.querySelector('#contextOpacityMenu #quickOpacity'),controls.opacity);
+ const paletteColors=()=>[...d.querySelectorAll('.context-palette-swatch')].map(button=>button.dataset.color);
+ assert.deepEqual(paletteColors(),['#064d38','#91dc47','#90dbc8','#f8f4e8','#ffffff']);
+ const activeBrand=['#244831','#f1edcd'];
+ w.dispatchEvent(new w.CustomEvent('unes:brand',{detail:{colors:activeBrand}}));
+ assert.deepEqual(paletteColors(),activeBrand);
  for(const [key,id] of [['color','quickColor'],['family','quickFamily'],['font','quickFont'],['opacity','quickOpacity'],['position','canvasPositionMenu']]){
   assert.equal(d.querySelectorAll('#'+id).length,1,'Native control remains unique: '+id);
   assert.equal(d.getElementById(id),controls[key],'Native handler and input remain mounted: '+id);

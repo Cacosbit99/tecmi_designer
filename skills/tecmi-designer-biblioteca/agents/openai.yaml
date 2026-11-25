@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tecmilenio Designer · Biblioteca"
+  short_description: "Gestiona familias y respaldos locales de UNES"
+  default_prompt: "Usa $tecmi-designer-biblioteca para trabajar con Tecmilenio Designer según mi solicitud."
+policy:
+  allow_implicit_invocation: true

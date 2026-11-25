@@ -1,0 +1,10 @@
+# Ejemplo: ajusta la ruta y el puerto de la instancia local de Tecmilenio Designer.
+# No reemplaza otras secciones del config.toml existente.
+[mcp_servers.tecmi_designer]
+command = "node"
+args = ["C:/ruta/Tecmilenio Designer-repo/mcp/server.mjs"]
+startup_timeout_sec = 20
+tool_timeout_sec = 35
+
+[mcp_servers.tecmi_designer.env]
+TECMI_MCP_URL = "http://127.0.0.1:8765"

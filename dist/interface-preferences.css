@@ -1,0 +1,244 @@
+/* Appearance controls share preferences between Home and Editor. */
+#homeView .home-appearance-controls {
+  align-items: center;
+  gap: 8px;
+}
+html[data-palette=graphite] body:not(.studio-touch) #homeView .home-appearance-controls {
+  --ch-surface: #27292e;
+  --ch-soft: #303239;
+  --ch-line: #4b4f59;
+  --ch-ink: #e7e9ee;
+  --ch-muted: #b0b7c4;
+  --ch-active: #35494e;
+}
+#homeView .home-appearance-controls select,
+#homeView .appearance-menu > summary {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--ch-line);
+  border-radius: 9px;
+  color: var(--ch-ink);
+  background: var(--ch-soft);
+  font-size: 12px;
+  cursor: pointer;
+}
+#homeView .home-appearance-controls select {
+  width: auto;
+  min-width: 90px;
+  max-width: 100%;
+  color-scheme: inherit;
+}
+#homeView .appearance-menu {
+  position: relative;
+}
+#homeView .appearance-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  list-style: none;
+}
+#homeView .appearance-menu > summary::-webkit-details-marker {
+  display: none;
+}
+#homeView .appearance-menu > summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-bottom: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  color: var(--ch-muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+#homeView .appearance-menu[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#homeView .appearance-menu > .appearance-menu-panel {
+  position: absolute;
+  z-index: 16;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 8px;
+  width: 256px;
+  max-width: 70vw;
+  padding: 12px;
+  border: 1px solid var(--ch-line);
+  border-radius: 12px;
+  color: var(--ch-ink);
+  background: var(--ch-surface);
+  box-shadow: 0 12px 30px #0e193022;
+}
+#homeView .appearance-theme-menu > .appearance-theme-options {
+  width: 168px;
+  padding: 6px;
+  gap: 3px;
+}
+body #homeView.creative-home .appearance-theme-menu .appearance-theme-options [data-home-theme] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  width: 100%;
+  max-width: none;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--ch-ink);
+  background: transparent;
+  text-align: left;
+  box-shadow: none;
+}
+body #homeView.creative-home .appearance-theme-menu .appearance-theme-options [data-home-theme]:hover {
+  background: var(--ch-soft);
+}
+body #homeView.creative-home .appearance-theme-menu .appearance-theme-options [aria-pressed=true] {
+  background: var(--ch-active);
+}
+#homeView .appearance-theme-options [data-home-theme]::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border: 1px solid #8997b2;
+  border-radius: 50%;
+  background: var(--theme-sample, #f7f8fb);
+}
+#homeView .appearance-theme-options [data-home-theme=dark] { --theme-sample: #14233b; }
+#homeView .appearance-theme-options [data-home-theme=graphite] { --theme-sample: #4c4d54; }
+#homeView .appearance-theme-options [data-home-theme=system] { --theme-sample: linear-gradient(90deg, #f7f8fb 50%, #14233b 50%); }
+#homeView .appearance-theme-options [aria-pressed=true]::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  margin-inline: auto 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+#homeView .appearance-menu :is(button, summary, select):focus-visible {
+  outline: 2px solid #6196ff;
+  outline-offset: 2px;
+}
+.appearance-size-fields .settings-preference-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 12px;
+}
+#homeView.creative-home-mobile .creative-settings-appearance .home-appearance-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+#homeView.creative-home-mobile .appearance-menu > summary {
+  justify-content: space-between;
+  min-height: 44px;
+}
+#homeView.creative-home-mobile .appearance-menu > .appearance-menu-panel {
+  position: static;
+  width: auto;
+  max-width: none;
+  margin-top: 8px;
+  box-shadow: none;
+}
+body #homeView.creative-home-mobile .appearance-theme-menu .appearance-theme-options [data-home-theme] {
+  min-height: 44px;
+}
+@media (max-width: 500px) {
+  html:is([data-ui-text="130"],[data-ui-zoom="125"]) #homeView.creative-home-mobile .creative-settings-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html:is([data-ui-text="130"],[data-ui-zoom="125"]) #homeView.creative-home-mobile .appearance-size-fields .settings-preference-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+body.crystal-balanced #projectSettingsMenu .appearance-controls select {
+  min-width: 104px;
+  max-width: 56%;
+  flex: none;
+}
+body.studio-touch #projectSettingsMenu .appearance-controls select {
+  min-height: 44px;
+  height: auto;
+}
+@media (max-width: 1050px) {
+  #homeView .creative-header-actions .appearance-theme-label {
+    display: none;
+  }
+}
+
+/* Scale interface surfaces individually. The stage and artwork are not scaled. */
+html[data-ui-zoom]:not([data-ui-zoom="100"]) :is(
+  #homeView > .home-header, #homeView .home-sidebar, #homeView .home-body,
+  #homeView > .creative-mobile-dock, #touchHomeSettingsDialog,
+  .app > .topbar, .workspace > .rail, .workspace > .library-panel,
+  .workspace > .inspector, .editor .context-floating-bar, .editor .stage-footer,
+  .editor #projectPages, .app > .touch-navigation, .app > .touch-owned-sheet
+) {
+  zoom: var(--ui-zoom);
+}
+html[data-ui-zoom]:not([data-ui-zoom="100"]) #touchHomeSettingsDialog[open] {
+  max-width: calc(100% / var(--ui-zoom));
+  max-height: calc((100dvh - 16px) / var(--ui-zoom));
+}
+
+@media (max-width: 1100px) {
+  html:is([data-ui-zoom="115"], [data-ui-zoom="125"], [data-ui-text="130"])
+  body:not(.studio-touch) .project-command-nav :is(button, summary) > span {
+    display: none;
+  }
+  html:is([data-ui-zoom="115"], [data-ui-zoom="125"], [data-ui-text="130"])
+  body:not(.studio-touch) .project-command-nav .project-command-panel span {
+    display: inline;
+  }
+}
+
+/* Increase interface text independently of its controls and never target artwork text. */
+html[data-ui-text]:not([data-ui-text="100"]) :is(
+  #homeView, .topbar, .rail, .library-panel, .inspector, .context-floating-bar,
+  .stage-footer, #projectPages, .touch-navigation, .touch-owned-sheet, dialog, .modal
+) :is(button:not(.home-preview,.home-template-preview), summary, select, label, input, textarea) {
+  font-size: calc(13px * var(--ui-text-scale)) !important;
+}
+html[data-ui-text]:not([data-ui-text="100"]) :is(
+  #homeView #homeSearch, .topbar #projectName, .inspector textarea
+) {
+  font-size: calc(16px * var(--ui-text-scale)) !important;
+}
+html[data-ui-text]:not([data-ui-text="100"]) :is(
+  #homeView .home-section-heading, .library-panel, .inspector, .touch-owned-sheet, dialog, .modal
+) :is(h2, h3) {
+  font-size: calc(18px * var(--ui-text-scale)) !important;
+}
+html[data-ui-text]:not([data-ui-text="100"]) :is(
+  #homeView #homeDescription, #homeView .home-card > p, #homeView .home-template-card > p,
+  #homeView .creative-format-copy small, #homeView .home-section-heading p, #homeView #homeStatus,
+  .inspector .inspector-context, .library-panel .panel-heading p, .rail .rail-label
+) {
+  font-size: calc(11px * var(--ui-text-scale)) !important;
+}
+html[data-ui-text]:not([data-ui-text="100"]) :is(.creative-mobile-dock, .touch-navigation) > button {
+  font-size: calc(10px * var(--ui-text-scale)) !important;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+html[data-ui-text]:not([data-ui-text="100"]) #homeView .creative-format-copy strong {
+  font-size: calc(11px * var(--ui-text-scale)) !important;
+}
+html[data-ui-text]:not([data-ui-text="100"]) #homeView #homeTitle {
+  font-size: calc(31px * var(--ui-text-scale)) !important;
+}
+html[data-ui-text]:not([data-ui-text="100"]) #homeView.creative-home-mobile #homeTitle {
+  font-size: calc(clamp(23px,6.3vw,28px) * var(--ui-text-scale)) !important;
+}
+
+/* The dock and floating sheets use the same clearance when labels wrap. */
+@media (max-width: 500px) and (min-height: 501px) {
+  html[data-ui-text]:not([data-ui-text="100"]) body.crystal-balanced.studio-touch {
+    --touch-dock-height: calc(88px + env(safe-area-inset-bottom));
+  }
+}

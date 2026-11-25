@@ -1,0 +1,121 @@
+/* Crystal: quiet surfaces around the artwork. The black contextual task bar is preserved. */
+body.crystal-balanced.crystal-redesign {
+  --shell-ink:#182744;--shell-muted:#5b6b84;--shell-edge:#d8e1ef;
+  --shell-shadow:none;--crystal-panel:#fbfcff;--crystal-active:#e1ebff;
+  background:#f1f4fa;color:var(--shell-ink);overflow:hidden;
+}
+.crystal-redesign:before{display:none}
+body.crystal-redesign .topbar.project-command-bar {
+  --command-ink:var(--shell-ink);--command-panel:var(--crystal-panel);--command-panel-ink:var(--shell-ink);
+  background:linear-gradient(110deg,#f9fbff,#edf2fc);border-bottom:1px solid var(--shell-edge);
+  color:var(--shell-ink);padding-inline:16px;gap:12px;
+}
+body.crystal-redesign .project-command-bar .brand .brand-logo-light{display:block}
+body.crystal-redesign .project-command-bar .brand .brand-logo-dark{display:none}
+body.crystal-redesign .project-command-bar .project-name input{color:var(--shell-ink)}
+body.crystal-redesign .project-command-bar .project-name input:focus{background:#fff;border-color:#2563eb}
+body.crystal-redesign .project-command-bar .project-save-status{color:var(--shell-muted)}
+body.crystal-redesign .project-command-bar :is(.project-command,.icon-btn):hover{background:var(--crystal-active);color:var(--shell-ink)}
+body.crystal-redesign .project-command-bar #commandPreview{border-color:var(--shell-edge);background:var(--crystal-panel)}
+body.crystal-redesign .project-command-bar #exportBtn{background:#245fe8;color:#fff;border:1px solid #245fe8}
+body.crystal-redesign .workspace{gap:10px;padding:10px;flex-direction:row}
+body.crystal-redesign :is(.rail,.library-panel,.inspector){background:var(--crystal-panel);border:1px solid var(--shell-edge);box-shadow:none;backdrop-filter:none;border-radius:14px}
+body.crystal-redesign .rail{width:56px;flex:none;flex-direction:column;padding:8px 5px;gap:4px;overflow-y:auto;overflow-x:hidden;height:auto}
+body.crystal-redesign :is(.rail-item,.rail-toggle){display:flex;flex-direction:row;align-items:center;justify-content:center;flex:none;gap:12px;width:100%;min-height:44px;padding:10px;color:var(--shell-muted);background:transparent;border:1px solid transparent;border-radius:9px;font:600 12px Inter,sans-serif;cursor:pointer}
+body.crystal-redesign .rail-item>span:first-child{display:flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px}
+body.crystal-redesign .rail-label{display:none;font-size:12px;white-space:nowrap;line-height:1.3}
+body.crystal-redesign .rail-item.active{background:var(--crystal-active);color:#245fe8;border-color:transparent;box-shadow:none}
+body.crystal-redesign :is(.rail-item,.rail-toggle):hover{background:var(--crystal-active);color:#245fe8}
+.crystal-redesign .rail-toggle svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.crystal-redesign .rail-toggle{margin-bottom:10px;border-bottom:1px solid var(--shell-edge);border-radius:8px 8px 0 0}
+body.crystal-redesign.navigation-expanded .rail{width:172px}
+body.crystal-redesign.navigation-expanded :is(.rail-item,.rail-toggle){justify-content:flex-start}
+body.crystal-redesign.navigation-expanded .rail-label{display:block}
+body.crystal-redesign.navigation-expanded .rail-toggle svg{transform:rotate(180deg)}
+body.crystal-redesign .rail-spacer{min-height:10px}
+.crystal-redesign :is(button,summary,input,select,textarea):focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel{width:252px;min-width:0}
+body.crystal-redesign .panel-view{padding:18px 14px}
+body.crystal-redesign .panel-heading h2{font-size:20px;font-weight:750;color:var(--shell-ink)}
+body.crystal-redesign .panel-heading p{color:var(--shell-muted);font-size:11px}
+body.crystal-redesign :is(.studio-tile,.tool-shortcut,.element-grid button){background:var(--crystal-panel);border-color:var(--shell-edge);box-shadow:none}
+body.crystal-redesign .editor.canvas-canva-toolbar{background:#e9edf5;border:1px solid var(--shell-edge);border-radius:14px;min-width:0}
+body.crystal-redesign .canvas-canva-toolbar #stageWrap{padding:24px;background:radial-gradient(ellipse at 50% 5%,#f5f7fc,#e9edf5 80%)}
+body.crystal-redesign .artboard{box-shadow:0 8px 28px #24395d26,0 1px 3px #24395d1c}
+body.crystal-redesign .canvas-canva-toolbar :is(.stage-footer,#projectPages){background:var(--crystal-panel);border-color:var(--shell-edge)}
+body.crystal-redesign .project-page-tab{border-radius:9px}
+body.crystal-redesign .inspector{width:286px;min-width:0;overflow:hidden}
+.crystal-redesign .crystal-properties-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 16px 8px}
+.crystal-properties-heading h2{margin:0;font-size:15px;font-weight:750;color:var(--shell-ink)}
+.crystal-properties-heading>span{font-size:8px;font-weight:700;letter-spacing:1px;color:var(--shell-muted)}
+body.crystal-redesign .inspector-context{padding:0 16px 10px;font-size:11px;font-weight:500;color:var(--shell-muted)}
+body.crystal-redesign .properties{padding:0 14px 14px}
+.crystal-property-group{border-top:1px solid var(--shell-edge);padding-block:4px}
+.crystal-property-group>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0;cursor:pointer;font-size:12px;font-weight:700;color:var(--shell-ink)}
+.crystal-property-group>summary::-webkit-details-marker{display:none}
+.crystal-property-group>summary:after{content:'⌄';color:var(--shell-muted);font-size:15px}
+.crystal-property-group:not([open])>summary:after{content:'›'}
+.crystal-property-fields{padding-bottom:10px}
+body.crystal-redesign .properties label{font-size:10px;letter-spacing:0;color:var(--shell-muted);font-weight:500;line-height:1.4;margin:8px 0 5px}
+body.crystal-redesign .properties :is(input:not([type=range]),select,textarea){background:var(--crystal-panel);border:1px solid var(--shell-edge);color:var(--shell-ink);border-radius:7px;min-height:32px;font-size:12px;box-sizing:border-box;width:100%}
+body.crystal-redesign .properties textarea{min-height:62px;resize:vertical}
+body.crystal-redesign .properties input[type=color]{padding:4px;height:34px}
+body.crystal-redesign .properties input[type=range]{accent-color:#245fe8;width:100%}
+body.crystal-redesign .properties .crystal-field{display:flex;flex-direction:column;gap:5px}
+body.crystal-redesign .properties :disabled{opacity:.55;cursor:not-allowed}
+body.crystal-redesign .properties .align-grid button{background:var(--crystal-panel);border-color:var(--shell-edge);color:var(--shell-ink);min-height:30px}
+body.crystal-redesign .layer-row.layer-block{background:transparent;border-color:transparent;min-height:42px;border-radius:8px}
+body.crystal-redesign .layer-row.layer-block.selected{background:var(--crystal-active)!important;border-color:#9bb9ff!important}
+body.crystal-redesign .layer-block-thumb{width:28px;height:30px}
+body.crystal-redesign .layer-block-tools{gap:6px}
+body.crystal-redesign .layer-block-tools :is(input,select,button){background:var(--crystal-panel);color:var(--shell-ink);border-color:var(--shell-edge)}
+@media(min-width:1180px){
+  body.crystal-redesign .stacked-inspector .inspector-tabs{display:none}
+  body.crystal-redesign .stacked-inspector #propertiesPane{max-height:60%;min-height:110px;flex:0 1 auto;overflow:auto;border-bottom:1px solid var(--shell-edge)}
+  body.crystal-redesign .stacked-inspector #layersPane{flex:1 1 200px;min-height:160px}
+  body.crystal-redesign .stacked-inspector .inspector-heading{padding:13px 14px 9px}
+}
+@media(min-width:1600px){body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel{width:274px}body.crystal-redesign .inspector{width:300px}}
+@media(min-width:1001px) and (max-width:1179px){body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel{width:220px}body.crystal-redesign .inspector{width:248px;overflow:auto}}
+@media(max-width:1000px){
+  body.crystal-redesign .inspector{display:none}
+  body.crystal-redesign .inspector.open{display:block;position:fixed;top:76px;right:10px;bottom:10px;width:286px;z-index:45;overflow:auto;background:var(--crystal-panel);box-shadow:0 16px 48px #18274433}
+  body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel{width:216px}
+}
+@media(max-width:760px){
+  body.crystal-redesign .workspace{gap:8px;padding:8px}
+  body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel{display:none;position:fixed;top:76px;left:74px;bottom:8px;width:min(288px,calc(100vw - 90px));z-index:44;background:var(--crystal-panel);box-shadow:0 16px 48px #18274433}
+  body.crystal-redesign.library-open .library-panel{display:block}
+  body.crystal-redesign.navigation-expanded .rail{width:172px}
+  body.crystal-balanced.crystal-redesign.navigation-expanded:has(.rail-item.active) .library-panel{left:190px;width:min(288px,calc(100vw - 206px))}
+}
+@media(max-width:650px){
+  body.crystal-redesign .app{min-height:480px}
+  body.crystal-redesign .rail{width:48px;padding:5px 3px;gap:2px;border-radius:10px}
+  body.crystal-redesign .rail-item{min-width:0;min-height:40px;padding:8px;flex:none}
+  body.crystal-redesign .rail-item svg{width:20px;height:20px}
+  body.crystal-redesign .rail-toggle{min-height:40px;padding:8px}
+  body.crystal-redesign.navigation-expanded .rail{position:absolute;left:8px;top:0;bottom:0;width:172px;z-index:46;box-shadow:8px 0 30px #18274426}
+  body.crystal-redesign .workspace{position:relative}
+  body.crystal-redesign.navigation-expanded .editor{margin-left:56px}
+  body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel,body.crystal-balanced.crystal-redesign.navigation-expanded:has(.rail-item.active) .library-panel{left:64px;right:8px;top:112px;width:auto}
+  body.crystal-redesign .inspector.open{top:112px;width:min(300px,calc(100vw - 24px))}
+  body.crystal-redesign .canvas-canva-toolbar #stageWrap{padding:18px 12px}
+  body.crystal-redesign .canvas-canva-toolbar .context-floating-bar{height:auto;min-height:48px}
+  body.crystal-redesign .canvas-canva-toolbar #selectionToolbar{height:auto;min-height:46px;flex-wrap:wrap;padding:5px 0}
+  body.crystal-redesign .canvas-canva-toolbar #selectionToolbar :is(.toolbar-style-row,.toolbar-action-row){flex-wrap:wrap;justify-content:center}
+}
+html[data-theme=dark] body.crystal-redesign{
+  --shell-ink:#e8edf8;--shell-muted:#a9b6cc;--shell-edge:#354052;--crystal-panel:#202835;--crystal-active:#2b4372;
+  background:#171d28;
+}
+html[data-theme=dark] body.crystal-redesign .topbar.project-command-bar{background:#202835}
+html[data-theme=dark] body.crystal-redesign .project-command-bar .brand .brand-logo-light{display:none}
+html[data-theme=dark] body.crystal-redesign .project-command-bar .brand .brand-logo-dark{display:block}
+html[data-theme=dark] body.crystal-redesign .project-command-bar .project-name input:focus{background:#171d28}
+html[data-theme=dark] body.crystal-redesign .editor.canvas-canva-toolbar{background:#191f2a!important}
+html[data-theme=dark] body.crystal-redesign .canvas-canva-toolbar #stageWrap{background:#191f2a}
+html[data-theme=dark] body.crystal-redesign :is(.rail-item.active,.rail-item:hover,.rail-toggle:hover){color:#a4c1ff}
+html[data-palette=graphite] body.crystal-redesign{--shell-ink:#eceef1;--shell-muted:#b1b4bc;--shell-edge:#40434b;--crystal-panel:#26282e;--crystal-active:#334568;background:#17181b}
+html[data-palette=graphite] body.crystal-redesign .topbar.project-command-bar{background:#26282e}
+html[data-smooth=true] body.crystal-redesign :is(.artboard,.library-panel,.inspector){box-shadow:none!important}

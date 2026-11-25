@@ -1,0 +1,36 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "assets": [
+    {
+      "file": "dist/template-gallery/assets/youtube-retoque-modelo.png",
+      "transparent_background": true,
+      "prompt": "Use case: ads-marketing. Asset type: original photographic portrait cutout for an editable before/after YouTube thumbnail. One fictional adult woman age 30-40 with straight shoulder-length light brown hair, front-facing centered head and shoulders, friendly broad smile, one eye playfully winking and the other eye open toward camera, black sleeveless top. Camera perfectly straight on, face centered on vertical midline, entire hair/head inside frame with margin, chest visible below. Premium realistic studio photography, natural skin, even neutral lighting. Truly transparent background, no glow clouds, no background, no text, no logos, no watermark. Portrait 2:3 aspect ratio. Original fictional person, not any real public figure."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-podcast-estudio.png",
+      "transparent_background": false,
+      "prompt": "Use case: ads-marketing. Asset type: photographic background for an editable YouTube podcast thumbnail. Landscape 16:9, cinematic professional podcast studio in deep navy and teal blue, warm wooden table across bottom, two boom-arm broadcast microphones, fictional Latino male host seated on left in olive casual shirt and fictional Latina female guest on right in gray knit sweater, looking at each other warmly and shaking hands across the middle of the table. Medium wide symmetrical view, their heads near middle third and handshake near lower third. Leave the upper 30 percent as clear atmospheric blue studio wall for an editable big headline to be added later. Photorealistic editorial photograph, expressive natural faces, plausible hands and professional lighting. No text, no letters, no logos, no watermarks, no labels, no graphics."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-viajera.png",
+      "transparent_background": true,
+      "prompt": "Use case: ads-marketing. Asset type: original traveler cutout for an editable YouTube travel thumbnail. Fictional cheerful Latina woman age 25-35, long dark hair, white casual t-shirt, looking up toward viewer left with an excited thoughtful smile, holding a plain dark blue passport with two blank white boarding passes near her shoulder. Standing behind a dark navy carry-on suitcase with visible top handle and front panel. Head, hair, elbows, passport and suitcase entirely inside frame with margins. Three-quarter portrait from head to below suitcase top, realistic premium travel advertising photography, bright clean studio light. Truly transparent background, sharp natural hair edges. No text or logos on passport, suitcase or clothing, no watermarks, no scenery."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-journaling-biblioteca.png",
+      "transparent_background": false,
+      "prompt": "Use case: ads-marketing. Asset type: photographic background for an editable elegant journaling YouTube thumbnail. Landscape 16:9 cozy sunlit home library, wall of warm oak shelves with old books, wooden writing desk in foreground, small glass vase of yellow flowers on right. An open cream journal held upright nearly facing camera on a small wooden book stand, centered and very prominent. Both blank pages occupy roughly x=22% to 82% of frame and y=18% to 85%; flat clean unruled ivory paper with only a faint vertical spine, large blank space on left page for editable serif text, right page also blank. Soft nostalgic warm light, paper and wood textures, shallow depth of field, authentic photorealistic editorial still life. No person, no handwriting, no text, no letters, no printed designs, no logos, no watermark."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-futbolista.png",
+      "transparent_background": true,
+      "prompt": "Use case: ads-marketing. Asset type: reusable athlete cutout for an editable YouTube football thumbnail. One fictional adult male soccer player age 25-30, athletic build, short dark hair, clean generic royal blue jersey and matching shorts with no logos or numbers. Kneeling on both knees in an ecstatic goal celebration, both fists raised beside shoulders, mouth open cheering, looking forward. A classic black and white football resting on the ground directly in front between his knees. Entire head, raised hands, knees and football fully inside image with generous margins. Dramatic professional sports photography, crisp details, cool stadium-like rim lighting. Truly transparent background, no grass, no stadium, no shadows baked onto a ground, no text, logos or watermark."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-estadio.png",
+      "transparent_background": false,
+      "prompt": "Use case: ads-marketing. Asset type: cinematic sports stadium background for an editable football YouTube thumbnail. Landscape 16:9 empty modern soccer stadium at night, realistic detailed green pitch along bottom quarter, dark navy spectator stands behind, subtle white stadium floodlights along the upper edge and atmospheric pale cool blue haze concentrated on the left half. Right half of image intentionally dark navy and uncluttered for a large editable white/cyan headline. Dramatic premium sports photography, clean controlled contrast, no players, no balls, no spectators close-up, no text, no logos, no watermark."
+    }
+  ]
+}

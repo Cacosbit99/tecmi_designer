@@ -1,0 +1,126 @@
+/* A continuous project header and a contextual, horizontal tool palette. */
+body.crystal-balanced .topbar.project-command-bar {
+  height:64px;min-height:64px;margin:0;padding:0 22px;gap:16px;
+  border:0;border-radius:0;box-shadow:none;
+  background:linear-gradient(105deg,#05b6bd 0%,#168fcf 35%,#4d62df 64%,#7934df 100%);
+}
+body.crystal-balanced .project-command-bar .project-command {font-size:13px;font-weight:650;height:38px;min-height:38px;border-radius:8px}
+body.crystal-balanced .project-command-bar .project-name input {font-size:13px}
+body.crystal-balanced .project-command-bar .brand {width:105px;min-width:105px}
+body.crystal-balanced .project-command-bar .unes-brand-lockup {width:105px;max-width:105px}
+body.crystal-balanced .project-command-bar #exportBtn {border-radius:8px;min-height:40px}
+body.crystal-balanced .workspace {padding-top:10px}
+body.crystal-balanced .editor.canvas-canva-toolbar {background:#e9e9ed;border-radius:12px;overflow:visible;isolation:isolate}
+body.crystal-balanced .canvas-canva-toolbar>.editor-toolbar {display:none}
+body.crystal-balanced .canvas-canva-toolbar #stageWrap {background:transparent;box-shadow:none;padding:26px 24px;min-height:180px}
+body.crystal-balanced .canvas-canva-toolbar .context-floating-bar {
+  --context-ink:#f6f6f8;--context-surface:#171719;--context-hover:#ffffff17;
+  position:relative;display:flex;align-items:center;justify-content:center;flex:none;
+  width:max-content;max-width:calc(100% - 24px);height:48px;min-height:48px;
+  box-sizing:border-box;margin:12px auto 0;padding:0 6px;
+  color:var(--context-ink);background:var(--context-surface)!important;
+  border:1px solid #ffffff0f;border-radius:14px;box-shadow:0 4px 14px #00000015;
+  z-index:30;
+}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar {width:auto;max-width:100%;height:46px;min-height:46px;padding:4px 0;gap:2px;flex:none;justify-content:center;background:transparent!important;color:var(--context-ink)}
+.canvas-canva-toolbar .context-floating-bar .canvas-context-kind {display:none}
+body.crystal-balanced .canvas-canva-toolbar .context-floating-bar[data-selection=text] #selectionToolbar #contextEdit {display:inline-flex!important;width:30px!important;min-width:30px!important;padding:6px!important}
+body.crystal-balanced .canvas-canva-toolbar .context-floating-bar[data-selection=text] #selectionToolbar #contextEdit>span {display:none!important}
+body.crystal-balanced .canvas-canva-toolbar .context-floating-bar[data-selection=text] #selectionToolbar #contextEdit>svg {display:block!important}
+body.crystal-balanced .canvas-canva-toolbar .context-floating-bar[data-selection=text] #selectionToolbar #contextEffects {display:none!important}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .toolbar-style-row,
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .toolbar-action-row {display:flex;align-items:center;flex:none;gap:2px;flex-wrap:nowrap;min-width:0}
+.canvas-canva-toolbar .context-floating-bar :is(.toolbar-style-row,.toolbar-action-row)>[hidden],
+.canvas-canva-toolbar .context-floating-bar [hidden] {display:none!important}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(.context-command,.canvas-module>summary,.context-more>summary),
+.canvas-canva-toolbar .context-floating-bar .canvas-context-empty>.context-command {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:36px;height:36px;box-sizing:border-box;padding:7px 10px;flex:none;
+  border:1px solid transparent!important;border-radius:7px;background:transparent!important;
+  color:var(--context-ink)!important;font-size:12px;font-weight:650;line-height:1.2;
+  white-space:nowrap;cursor:pointer;text-align:center;box-shadow:none;
+}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(.context-command,.canvas-module>summary,.context-more>summary):hover,
+.canvas-canva-toolbar .context-floating-bar .canvas-context-empty>.context-command:hover {
+  background:var(--context-hover)!important;
+}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(.context-command,.canvas-module>summary)[aria-pressed=true],
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module[open]>summary {background:#ffffff26!important}
+.canvas-canva-toolbar .context-floating-bar svg {width:19px;height:19px;stroke-width:1.75}
+.canvas-canva-toolbar .context-floating-bar :is(.canvas-module>summary>i,.context-icon-only>span) {display:none}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .context-icon-only {width:34px;padding:7px;gap:0}
+.context-type-tools {display:flex;align-items:center;gap:1px}
+.context-type-tools b {font:700 17px Georgia,serif}
+#contextItalic b {font-style:italic}
+#contextUnderline b {text-decoration:underline}
+.canvas-canva-toolbar .context-floating-bar .context-type-tools {border-left:1px solid #ffffff24;padding-left:4px;margin-left:4px}
+.canvas-canva-toolbar .context-floating-bar .toolbar-action-row {border-left:1px solid #ffffff24;padding-left:5px;margin-left:4px}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFamily {width:120px!important;max-width:120px!important;min-width:70px;height:32px;font-size:12px;font-weight:600;border:1px solid #ffffff24!important;border-radius:6px;background:#262629!important;color:#fff!important;padding:6px 20px 6px 9px}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFont {width:48px;height:32px;font-size:12px;text-align:center;border:1px solid #ffffff24!important;border-radius:6px;background:#262629!important;color:#fff!important;padding:6px 3px;appearance:textfield}
+#selectionToolbar #quickFont::-webkit-inner-spin-button {appearance:none;margin:0}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .context-color-control {position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 3px;font-size:0;flex:none;border-bottom:3px solid var(--selected-color,#7bded2);border-radius:5px;color:#fff;cursor:pointer}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .context-color-control:hover {background:var(--context-hover)}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickColor {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+.context-palette {display:flex;align-items:center;gap:7px;padding:0 7px}
+.canvas-canva-toolbar .context-floating-bar .context-palette-swatch {width:22px;height:22px;min-height:22px;flex:none;border:1px solid #ffffff24;border-radius:50%;padding:0;cursor:pointer;box-shadow:none}
+.context-palette-swatch>span {display:none}
+.canvas-canva-toolbar .context-floating-bar .context-palette-swatch[aria-pressed=true] {outline:2px solid #c6b8ff;outline-offset:2px}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar button:disabled {opacity:.35;cursor:default}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module-panel,
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .toolbar-popover {
+  background:#252528!important;border:1px solid #ffffff24!important;color:#f1f1f5!important;
+  box-shadow:0 14px 36px #0004;border-radius:12px;font-size:12px;
+}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module-panel :is(label,small,strong),
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .toolbar-popover label {color:#d8d8e1!important}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module-panel :is(button,select,input:not([type=color]):not([type=checkbox])),
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .toolbar-popover :is(button,select,input:not([type=color]):not([type=checkbox])) {
+  background:#343439!important;border-color:#ffffff26!important;color:#f4f4f8!important;
+}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module-panel .toolbar-menu {background:transparent!important;border-color:#ffffff20}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module-panel .toolbar-menu .toolbar-popover {border:0!important;box-shadow:none;background:transparent!important}
+#contextOpacityMenu>.canvas-module-panel {width:205px}
+#contextOpacityMenu .canvas-module-panel>strong {font-size:12px;font-weight:600;padding:2px 0 7px}
+body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickOpacity {font-size:13px;width:64px;height:34px;text-align:center}
+.canvas-canva-toolbar .context-floating-bar .canvas-context-empty {display:flex;align-items:center;gap:4px;padding:0;color:#f1f1f5}
+.canvas-canva-toolbar .context-floating-bar .canvas-context-empty[hidden] {display:none!important}
+.canvas-canva-toolbar .canvas-footer-left {gap:3px}
+.canvas-canva-toolbar .canvas-footer-left #canvasDimensions {font-size:9px!important;opacity:.65;padding-left:7px}
+.canvas-canva-toolbar .canvas-footer-left #canvasDocumentMenu .canvas-module-panel,
+.canvas-canva-toolbar .canvas-footer-left #canvasViewMenu .canvas-module-panel {top:auto;bottom:calc(100% + 8px);left:0}
+html[data-theme=dark] body.crystal-balanced .editor.canvas-canva-toolbar {background:#202023!important}
+.canvas-canva-toolbar .context-floating-bar :is(button,summary,input,select):focus-visible {outline:2px solid #b99bff;outline-offset:2px}
+@container(max-width:800px) {
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(.context-command,.canvas-module>summary){padding:7px;font-size:11px;gap:5px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFamily {width:102px!important;max-width:102px!important}
+  #selectionToolbar .context-palette {gap:5px;padding:0 5px}
+  #selectionToolbar .context-palette-swatch {width:20px;height:20px;min-height:20px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #contextEdit>svg {display:none}
+}
+@container(max-width:650px) {
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(#contextUnderline,#contextEffects) {display:none}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFamily {width:96px!important;max-width:96px!important}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFont {width:42px!important}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(#contextReplace,#contextRemoveBackground,#contextEffects,#contextAnimate)>span {display:none}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .canvas-module>summary>span {display:none}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(.context-command,.canvas-module>summary){padding:7px;width:32px;min-width:32px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #contextEdit {width:auto;min-width:48px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #canvasPhotoMenu>summary>span {display:inline}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #canvasPhotoMenu>summary {width:auto}
+  .canvas-canva-toolbar .canvas-footer-left #canvasDimensions {display:none!important}
+}
+@container(max-width:440px) {
+  body.crystal-balanced .canvas-canva-toolbar .context-floating-bar[data-selection=text] #selectionToolbar #contextEdit {display:none!important}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(#contextUnderline,#contextItalic) {display:none}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFamily {width:72px!important;max-width:72px!important;font-size:10px;padding-left:5px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #quickFont {width:36px!important;font-size:11px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar #contextEdit {display:none}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .context-palette {gap:4px;padding:0 3px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .context-palette-swatch {width:18px;height:18px;min-height:18px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar :is(.context-command,.canvas-module>summary){min-width:27px;width:27px;padding:5px}
+  body.crystal-balanced .canvas-canva-toolbar #selectionToolbar .context-more>summary {padding:5px;font-size:10px}
+  .canvas-canva-toolbar .context-floating-bar svg {width:17px;height:17px}
+  .canvas-canva-toolbar .context-floating-bar .toolbar-action-row {padding-left:2px;margin-left:2px}
+}
+@media(max-width:780px) {body.crystal-balanced .topbar.project-command-bar{padding:0 12px;gap:8px}}
+@media(max-width:600px) {body.crystal-balanced .topbar.project-command-bar{height:100px;min-height:100px;margin:0;padding:5px 12px}.project-command-bar .project-command-panel{top:108px}.canvas-canva-toolbar .context-floating-bar .canvas-context-empty>.context-command{padding:7px;font-size:11px;gap:5px}}

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "libro",
+    "name": "Libro",
+    "category": "Aprendizaje",
+    "tags": "open book lectura biblioteca estudiar",
+    "url": "/icons/libro.png"
+  },
+  {
+    "id": "birrete",
+    "name": "Birrete",
+    "category": "Aprendizaje",
+    "tags": "graduation cap graduación universidad estudiante",
+    "url": "/icons/birrete.png"
+  },
+  {
+    "id": "lapiz",
+    "name": "Lápiz",
+    "category": "Aprendizaje",
+    "tags": "pencil escribir dibujo",
+    "url": "/icons/lapiz.png"
+  },
+  {
+    "id": "mochila",
+    "name": "Mochila",
+    "category": "Aprendizaje",
+    "tags": "school backpack escuela estudiante",
+    "url": "/icons/mochila.png"
+  },
+  {
+    "id": "diploma",
+    "name": "Diploma",
+    "category": "Aprendizaje",
+    "tags": "diploma scroll without text certificado graduación",
+    "url": "/icons/diploma.png"
+  },
+  {
+    "id": "atomo",
+    "name": "Átomo",
+    "category": "Ciencia",
+    "tags": "atom física química",
+    "url": "/icons/atomo.png"
+  },
+  {
+    "id": "microscopio",
+    "name": "Microscopio",
+    "category": "Ciencia",
+    "tags": "microscope biología laboratorio",
+    "url": "/icons/microscopio.png"
+  },
+  {
+    "id": "matraz",
+    "name": "Matraz",
+    "category": "Ciencia",
+    "tags": "chemistry flask química laboratorio",
+    "url": "/icons/matraz.png"
+  },
+  {
+    "id": "planeta",
+    "name": "Planeta",
+    "category": "Ciencia",
+    "tags": "planet Saturn espacio astronomía saturno",
+    "url": "/icons/planeta.png"
+  },
+  {
+    "id": "adn",
+    "name": "ADN",
+    "category": "Ciencia",
+    "tags": "DNA double helix genética biología",
+    "url": "/icons/adn.png"
+  },
+  {
+    "id": "portatil",
+    "name": "Portátil",
+    "category": "Tecnología",
+    "tags": "laptop computer computadora ordenador informática",
+    "url": "/icons/portatil.png"
+  },
+  {
+    "id": "robot",
+    "name": "Robot",
+    "category": "Tecnología",
+    "tags": "friendly robot robótica inteligencia artificial",
+    "url": "/icons/robot.png"
+  },
+  {
+    "id": "chip",
+    "name": "Chip",
+    "category": "Tecnología",
+    "tags": "microchip procesador informática",
+    "url": "/icons/chip.png"
+  },
+  {
+    "id": "cohete",
+    "name": "Cohete",
+    "category": "Tecnología",
+    "tags": "rocket espacio lanzamiento",
+    "url": "/icons/cohete.png"
+  },
+  {
+    "id": "nube",
+    "name": "Nube",
+    "category": "Tecnología",
+    "tags": "cloud computing symbol internet almacenamiento",
+    "url": "/icons/nube.png"
+  },
+  {
+    "id": "calendario",
+    "name": "Calendario",
+    "category": "Organización",
+    "tags": "calendar without text fecha agenda evento",
+    "url": "/icons/calendario.png"
+  },
+  {
+    "id": "reloj",
+    "name": "Reloj",
+    "category": "Organización",
+    "tags": "clock hora tiempo",
+    "url": "/icons/reloj.png"
+  },
+  {
+    "id": "lista",
+    "name": "Lista",
+    "category": "Organización",
+    "tags": "checklist without text tareas pendientes",
+    "url": "/icons/lista.png"
+  },
+  {
+    "id": "carpeta",
+    "name": "Carpeta",
+    "category": "Organización",
+    "tags": "document folder documentos archivos",
+    "url": "/icons/carpeta.png"
+  },
+  {
+    "id": "objetivo",
+    "name": "Objetivo",
+    "category": "Organización",
+    "tags": "bullseye target meta diana",
+    "url": "/icons/objetivo.png"
+  },
+  {
+    "id": "megafono",
+    "name": "Megáfono",
+    "category": "Comunicación",
+    "tags": "megaphone publicidad anuncio",
+    "url": "/icons/megafono.png"
+  },
+  {
+    "id": "mensaje",
+    "name": "Mensaje",
+    "category": "Comunicación",
+    "tags": "speech bubble chat diálogo",
+    "url": "/icons/mensaje.png"
+  },
+  {
+    "id": "correo",
+    "name": "Correo",
+    "category": "Comunicación",
+    "tags": "envelope email carta",
+    "url": "/icons/correo.png"
+  },
+  {
+    "id": "camara",
+    "name": "Cámara",
+    "category": "Comunicación",
+    "tags": "camera fotografía imagen",
+    "url": "/icons/camara.png"
+  },
+  {
+    "id": "microfono",
+    "name": "Micrófono",
+    "category": "Comunicación",
+    "tags": "microphone audio podcast voz",
+    "url": "/icons/microfono.png"
+  },
+  {
+    "id": "trofeo",
+    "name": "Trofeo",
+    "category": "Logros",
+    "tags": "trophy premio ganador",
+    "url": "/icons/trofeo.png"
+  },
+  {
+    "id": "medalla",
+    "name": "Medalla",
+    "category": "Logros",
+    "tags": "medal premio reconocimiento",
+    "url": "/icons/medalla.png"
+  },
+  {
+    "id": "estrella",
+    "name": "Estrella",
+    "category": "Logros",
+    "tags": "star favorito destacado",
+    "url": "/icons/estrella.png"
+  },
+  {
+    "id": "bombilla",
+    "name": "Bombilla",
+    "category": "Logros",
+    "tags": "light bulb idea creatividad",
+    "url": "/icons/bombilla.png"
+  },
+  {
+    "id": "corazon",
+    "name": "Corazón",
+    "category": "Logros",
+    "tags": "heart amor salud bienestar",
+    "url": "/icons/corazon.png"
+  }
+]

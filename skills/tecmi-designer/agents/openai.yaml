@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tecmilenio Designer · Diseñar"
+  short_description: "Crea y edita diseños nativos desde Codex"
+  default_prompt: "Usa $tecmi-designer para trabajar con Tecmilenio Designer según mi solicitud."
+policy:
+  allow_implicit_invocation: true

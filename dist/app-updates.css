@@ -1,0 +1,5 @@
+.app-updates-card{padding:14px;border:1px solid var(--line,#aebbd044);border-radius:14px}
+.app-updates-card>summary{cursor:pointer;font-weight:700;list-style-position:inside}
+.app-updates-card .file-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.app-updates-card #appUpdateStatus{line-height:1.5}
+.app-updates-card button:disabled{cursor:default;opacity:.5}

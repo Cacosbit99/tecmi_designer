@@ -1,0 +1,48 @@
+.project-start-dialog{--start-bg:#fbfcff;--start-ink:#182744;--start-muted:#5b6b84;--start-line:#d8e1ef;width:min(670px,calc(100vw - 32px));max-height:calc(100dvh - 40px);box-sizing:border-box;margin:auto;padding:26px;border:1px solid var(--start-line);border-radius:20px;background:var(--start-bg);color:var(--start-ink);box-shadow:0 24px 90px #18274438;overflow:auto}
+.project-start-dialog::backdrop{background:#18274466;backdrop-filter:blur(5px)}
+.project-start-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.project-start-dialog h2{font-size:25px;letter-spacing:-.6px;margin:7px 0}
+.project-start-dialog>header>button{border:1px solid var(--start-line);background:transparent;color:inherit;border-radius:8px;width:36px;height:36px;font-size:23px;cursor:pointer;flex:none}
+.project-start-dialog>p{font-size:12px;line-height:1.6;color:var(--start-muted);margin:8px 0 18px}
+.project-start-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.project-start-choices>button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;border:1px solid var(--start-line);border-radius:14px;background:var(--start-bg);color:inherit;padding:20px;cursor:pointer;min-width:0}
+.project-start-choices>button:hover,.project-start-choices>button[aria-pressed=true]{border-color:#2563eb;background:#2563eb0b;box-shadow:0 0 0 1px #2563eb}
+.project-start-choices svg{width:32px;height:32px;stroke:#2563eb;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.project-start-choices strong{font-size:18px}
+.project-start-choices span{font-size:12px;line-height:1.6;color:var(--start-muted)}
+.project-start-choices small{font-size:10px;line-height:1.6;color:var(--start-muted)}
+#startDesignForm{display:grid;gap:14px;border-top:1px solid var(--start-line);margin-top:22px;padding-top:18px}
+#startDesignForm[hidden],#startCustomSize[hidden]{display:none}
+#startDesignForm label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600}
+#startDesignForm :is(input,select){width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--start-line);border-radius:8px;background:var(--start-bg);color:inherit;min-height:40px;padding:9px 10px}
+#startDesignForm .start-size-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#startDesignForm .btn{height:auto;min-height:42px}
+#projectStartStatus:empty{display:none}
+.project-start-dialog :is(button,input,select):focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+html[data-theme=dark] .project-start-dialog{--start-bg:#202835;--start-ink:#e8edf8;--start-muted:#a9b6cc;--start-line:#465165}
+@media(max-width:520px){.project-start-dialog{padding:20px}.project-start-dialog h2{font-size:22px}.project-start-choices{grid-template-columns:1fr;gap:10px}.project-start-choices>button{padding:16px;gap:6px}.project-start-choices svg{width:26px;height:26px}}
+
+/* Format shortcuts share the same guarded project creation and native slides setup. */
+#homeView .home-intro.with-create-shortcuts{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;background:linear-gradient(115deg,#fbfdff,#eef3ff);border:1px solid #d8e1ef;color:#182744;box-shadow:0 6px 22px #3454b40a}
+.home-intro.with-create-shortcuts:before,.home-intro.with-create-shortcuts:after{display:none}
+#homeView .home-intro.with-create-shortcuts h1{color:inherit;text-shadow:none}
+#homeView .home-intro.with-create-shortcuts p{color:#5b6b84}
+#homeView .home-intro.with-create-shortcuts .eyebrow{color:#536e98}
+#homeView .home-intro.with-create-shortcuts>div{min-width:0}
+#homeView .home-intro.with-create-shortcuts #homeCreate{margin-top:8px;background:#245fe8;color:#fff;border-color:#245fe8;box-shadow:none}
+.home-create-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:720px;margin-top:22px}
+.home-create-shortcuts[hidden]{display:none}
+.home-create-shortcuts>button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border:1px solid #d5e1fa;border-radius:13px;background:#e8efff;color:#142947;text-align:left;min-height:125px;cursor:pointer;min-width:0}
+.home-create-shortcuts>button:hover{background:#dce8ff;border-color:#2563eb}
+.home-create-shortcuts>button svg{width:32px;height:32px;stroke:#245fe8;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.home-create-shortcuts>button strong{font-size:14px;font-weight:700;line-height:1.3}
+.home-create-shortcuts>button small{font-size:10px;line-height:1.5;color:#536c94}
+.home-create-shortcuts>button:focus-visible{outline:2px solid #245fe8;outline-offset:3px}
+html[data-theme=dark] #homeView .home-intro.with-create-shortcuts{background:linear-gradient(115deg,#202835,#263248);border-color:#465165;color:#e8edf8}
+html[data-theme=dark] #homeView .home-intro.with-create-shortcuts :is(p,.eyebrow){color:#a9b6cc}
+html[data-theme=dark] .home-create-shortcuts>button{background:#283950;border-color:#465c80;color:#e8edf8}
+html[data-theme=dark] .home-create-shortcuts>button:hover{background:#304665;border-color:#83adff}
+html[data-theme=dark] .home-create-shortcuts>button small{color:#b0c2df}
+html[data-theme=dark] .home-create-shortcuts>button svg{stroke:#8fb5ff}
+@media(max-width:1000px){#homeView .home-intro.with-create-shortcuts{grid-template-columns:minmax(0,1fr);gap:16px}#homeView .home-intro.with-create-shortcuts #homeCreate{justify-self:start;margin-top:0}}
+@media(max-width:520px){.home-create-shortcuts{gap:8px;margin-top:18px}.home-create-shortcuts>button{padding:12px 8px;align-items:center;text-align:center;min-height:102px}.home-create-shortcuts>button svg{width:26px;height:26px}.home-create-shortcuts>button strong{font-size:11px}.home-create-shortcuts>button small{font-size:9px}}

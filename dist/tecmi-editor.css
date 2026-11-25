@@ -1,0 +1,307 @@
+.tecmi-quick-rail,
+.tecmi-resource-tabs,
+.tecmi-shape-shelf,
+.tecmi-editor-view,
+.tecmi-project-icon,
+.tecmi-inspector-fill {
+  display: none;
+}
+
+.tecmi-desktop-editor {
+  --tecmi-editor-ink: #103b31;
+  --tecmi-editor-text-muted: #50675e;
+  --tecmi-editor-surface: #f9f7f1;
+  --tecmi-editor-sage: #e6ece1;
+  --tecmi-editor-stage: #e4e3df;
+  --tecmi-editor-border: #d7ded4;
+  --tecmi-editor-accent: #07553e;
+  --tecmi-editor-mint: #d2ebd7;
+  --tecmi-editor-canvas-accent: #009e8b;
+  --shell-ink: var(--tecmi-editor-ink);
+  --shell-muted: var(--tecmi-editor-text-muted);
+  --shell-edge: var(--tecmi-editor-border);
+  --crystal-panel: var(--tecmi-editor-surface);
+  --crystal-active: var(--tecmi-editor-mint);
+  background: var(--tecmi-editor-surface);
+  color: var(--tecmi-editor-ink);
+}
+
+html[data-theme='dark'] .tecmi-desktop-editor {
+  --tecmi-editor-ink: #e0efdf;
+  --tecmi-editor-text-muted: #b1c4ba;
+  --tecmi-editor-surface: #192721;
+  --tecmi-editor-sage: #243b30;
+  --tecmi-editor-stage: #222d27;
+  --tecmi-editor-border: #3b5146;
+  --tecmi-editor-accent: #08674c;
+  --tecmi-editor-mint: #2e503f;
+  --tecmi-editor-canvas-accent: #70e2c4;
+}
+
+.tecmi-editor-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tecmi-desktop-editor .tecmi-editor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 34px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tecmi-editor-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tecmi-desktop-editor .tecmi-editor-button:hover { background: var(--tecmi-editor-mint); }
+.tecmi-desktop-editor .tecmi-editor-button:disabled { opacity: .55; cursor: default; }
+.tecmi-desktop-editor :is(button, summary, input, select, textarea):focus-visible {
+  outline-color: var(--tecmi-editor-canvas-accent);
+}
+
+body.crystal-redesign .tecmi-desktop-editor .topbar.project-command-bar {
+  height: 72px;
+  min-height: 72px;
+  margin: 0;
+  gap: clamp(10px, 1.25vw, 20px);
+  padding: 0 18px;
+  background: var(--tecmi-editor-surface);
+  border-bottom: 1px solid var(--tecmi-editor-border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.tecmi-desktop-editor .project-command-bar .brand { order: 0; }
+.tecmi-desktop-editor .project-command-bar .project-name { order: 1; }
+.tecmi-desktop-editor .project-command-bar .project-command-nav { order: 2; }
+.tecmi-desktop-editor .project-command-bar .top-actions { order: 3; margin-left: auto; }
+
+body.crystal-redesign .tecmi-desktop-editor .project-command-bar .project-name {
+  display: grid;
+  grid-template-columns: 21px minmax(0, 1fr);
+  grid-template-rows: 28px 14px;
+  flex: 0 1 250px;
+  margin: 0;
+  gap: 0 5px;
+}
+
+.tecmi-desktop-editor .project-name .tecmi-project-icon { display: block; grid-column: 1; grid-row: 1; }
+body.crystal-redesign .tecmi-desktop-editor .project-name #projectName {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--tecmi-editor-ink);
+  font-size: clamp(13px, 1.25vw, 18px);
+  font-weight: 720;
+}
+body.crystal-redesign .tecmi-desktop-editor .project-name .project-save-status { grid-column: 2; grid-row: 2; padding-left: 6px; }
+.tecmi-desktop-editor .project-command-bar .project-command-nav { gap: 2px; }
+.tecmi-desktop-editor .project-command-nav :is(.project-command-nav > button, summary, #openCanvasFormats) { padding-inline: 8px; }
+.tecmi-desktop-editor .project-command-nav > :is(button, details) > .project-command > span,
+.tecmi-desktop-editor .project-command-nav > #openCanvasFormats > span,
+.tecmi-desktop-editor #commandPreview > span { display: none; }
+
+body.crystal-redesign .tecmi-desktop-editor .project-command-bar #exportBtn {
+  background: var(--tecmi-editor-accent);
+  border-color: var(--tecmi-editor-accent);
+  color: #fff;
+  box-shadow: none;
+  border-radius: 10px;
+  padding-inline: 14px;
+}
+
+.tecmi-desktop-editor .tecmi-editor-view { display: inline-flex; align-items: center; gap: 7px; margin-left: 4px; }
+.tecmi-editor-view > button,
+.tecmi-editor-view .tecmi-editor-zoom > summary { background: var(--tecmi-editor-sage); border-color: var(--tecmi-editor-border); padding-inline: 9px; white-space: nowrap; }
+.tecmi-editor-view > button[aria-pressed='true'] { background: var(--tecmi-editor-accent); color: #fff; }
+.tecmi-editor-zoom { position: relative; }
+.tecmi-editor-zoom > summary { list-style: none; }
+.tecmi-editor-zoom > summary::-webkit-details-marker { display: none; }
+.tecmi-editor-zoom > summary svg { width: 14px; height: 14px; }
+.tecmi-zoom-values {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% + 6px) 0 auto auto;
+  min-width: 105px;
+  padding: 5px;
+  background: var(--tecmi-editor-surface);
+  border: 1px solid var(--tecmi-editor-border);
+  box-shadow: 0 12px 28px #0c201c26;
+  border-radius: 10px;
+}
+.tecmi-zoom-values button { width: 100%; }
+
+body.crystal-redesign .tecmi-desktop-editor .workspace { gap: 0; padding: 0; }
+body.crystal-redesign .tecmi-desktop-editor :is(.rail, .library-panel, .inspector, .editor.canvas-canva-toolbar) {
+  box-shadow: none;
+  border-radius: 0;
+}
+body.crystal-redesign .tecmi-desktop-editor .rail {
+  width: 60px;
+  flex: none;
+  padding: 12px 7px;
+  border: 0;
+  border-right: 1px solid var(--tecmi-editor-border);
+  background: var(--tecmi-editor-sage);
+}
+.tecmi-desktop-editor .tecmi-quick-rail { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+.tecmi-quick-rail > button:first-child { min-height: 44px; background: var(--tecmi-editor-accent); color: #fff; }
+.tecmi-quick-rail > button:first-child:hover { background: #137457; }
+.tecmi-quick-rail > button:first-child svg { width: 25px; height: 25px; }
+body.crystal-redesign .tecmi-desktop-editor .rail > :is([data-panel='templates'], [data-panel='elements'], [data-panel='assets']) { display: none; }
+body.crystal-redesign .tecmi-desktop-editor .rail #railToggle { margin: 8px 0 0; order: 2; }
+body.crystal-redesign .tecmi-desktop-editor .rail .rail-item { color: var(--tecmi-editor-ink); }
+body.crystal-redesign .tecmi-desktop-editor .rail .rail-item.active { background: var(--tecmi-editor-mint); }
+body.crystal-redesign.navigation-expanded .tecmi-desktop-editor .rail { width: 148px; }
+body.crystal-redesign.navigation-expanded .tecmi-desktop-editor .tecmi-quick-rail { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+body.crystal-balanced.crystal-redesign:has(.rail-item.active) .tecmi-desktop-editor .library-panel {
+  width: clamp(210px, 23vw, 362px);
+  border: 0;
+  border-right: 1px solid var(--tecmi-editor-border);
+  background: var(--tecmi-editor-surface);
+}
+.tecmi-desktop-editor .library-panel .tecmi-resource-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 14px 10px 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--tecmi-editor-sage);
+}
+.tecmi-resource-tabs .tecmi-editor-button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 2px;
+  font-size: clamp(9px, .87vw, 13px);
+  font-weight: 650;
+}
+.tecmi-resource-tabs .tecmi-editor-button[aria-pressed='true'] { background: var(--tecmi-editor-accent); color: #fff; }
+.tecmi-resource-tabs .tecmi-editor-icon { width: 19px; height: 19px; }
+body.crystal-redesign .tecmi-desktop-editor #panel-elements.elements-studio > .panel-heading { display: none; }
+.tecmi-desktop-editor .elements-studio .element-navigation { background: var(--tecmi-editor-surface); border-color: var(--tecmi-editor-border); }
+.tecmi-desktop-editor .elements-studio .icon-search-label { background: var(--tecmi-editor-surface); border-color: var(--tecmi-editor-border); }
+.tecmi-desktop-editor .elements-studio .icon-search-label input { color: var(--tecmi-editor-ink); }
+.tecmi-desktop-editor .element-search-row > button { border-color: var(--tecmi-editor-border); background: var(--tecmi-editor-sage); }
+
+.tecmi-desktop-editor .tecmi-shape-shelf:not([hidden]) { display: grid; gap: 14px; margin: 12px 0 18px; }
+.tecmi-shape-group h3 { font-size: clamp(13px, 1.1vw, 16px); margin: 0 0 6px; color: var(--tecmi-editor-ink); }
+.tecmi-shape-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.tecmi-shape-tiles button { padding: 5px 2px; min-width: 0; min-height: 47px; }
+.tecmi-shape-sample {
+  display: block;
+  width: 100%;
+  max-width: 89px;
+  aspect-ratio: 1.48;
+  border-radius: 10%;
+  background: #064d38;
+  border: 1.5px solid transparent;
+}
+.tecmi-shape-sample[data-kind='circle'] { aspect-ratio: 1; border-radius: 50%; max-width: 80px; }
+.tecmi-shape-sample[data-kind='arc'] { aspect-ratio: 2; border-radius: 100% 100% 0 0 / 200% 200% 0 0; }
+.tecmi-shape-sample[data-variant='1'] { background: #90dbc8; }
+.tecmi-shape-sample[data-variant='2'] { background: #f8f4e8; border-color: #064d38; }
+
+body.crystal-redesign .tecmi-desktop-editor .editor.canvas-canva-toolbar {
+  background: var(--tecmi-editor-stage);
+  border: 0;
+}
+body.crystal-redesign .tecmi-desktop-editor .canvas-canva-toolbar #stageWrap {
+  background: var(--tecmi-editor-stage);
+  box-shadow: none;
+}
+body.crystal-redesign .tecmi-desktop-editor .artboard { box-shadow: 0 3px 12px #1d2f2926; }
+.tecmi-desktop-editor .design-layer.selected { outline-color: var(--tecmi-editor-canvas-accent); }
+.tecmi-desktop-editor .resize-handle { border-color: var(--tecmi-editor-canvas-accent); }
+body.crystal-balanced .tecmi-desktop-editor .canvas-canva-toolbar .context-floating-bar {
+  --context-ink: var(--tecmi-editor-ink);
+  --context-surface: var(--tecmi-editor-surface);
+  --context-hover: var(--tecmi-editor-sage);
+  border: 1px solid var(--tecmi-editor-border);
+  box-shadow: 0 2px 9px #17372d16;
+}
+body.crystal-balanced .tecmi-desktop-editor #selectionToolbar { color: var(--tecmi-editor-ink); }
+body.crystal-redesign .tecmi-desktop-editor .canvas-canva-toolbar :is(.stage-footer, #projectPages) { background: var(--tecmi-editor-surface); }
+
+body.crystal-redesign .tecmi-desktop-editor .inspector {
+  width: clamp(232px, 22.2vw, 352px);
+  border: 0;
+  border-left: 1px solid var(--tecmi-editor-border);
+  background: var(--tecmi-editor-surface);
+}
+body.crystal-redesign .tecmi-desktop-editor .inspector .inspector-tabs {
+  display: flex;
+  position: sticky;
+  top: 0;
+  gap: 4px;
+  align-items: stretch;
+  height: 39px;
+  min-height: 39px;
+  flex: none;
+  margin: 14px 11px 4px;
+  padding: 3px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tecmi-editor-sage);
+}
+body.crystal-redesign .tecmi-desktop-editor .inspector-tabs button { background: transparent; border: 0; border-radius: 7px; color: var(--tecmi-editor-ink); font-size: 12px; }
+body.crystal-redesign .tecmi-desktop-editor .inspector-tabs button.active { color: #fff; background: var(--tecmi-editor-accent); }
+body.crystal-redesign .tecmi-desktop-editor .inspector :is(.crystal-properties-heading, #propertiesPane > .inspector-heading) { display: none; }
+body.crystal-redesign .tecmi-desktop-editor #inspectorContext { padding: 9px 14px 6px; }
+body.crystal-redesign .tecmi-desktop-editor #propertiesContent .properties { display: flex; flex-direction: column; }
+.tecmi-desktop-editor .properties .crystal-property-group[data-section='geometry'] { order: -3; }
+.tecmi-desktop-editor .properties .crystal-property-group[data-section='appearance'] { order: -1; }
+.tecmi-desktop-editor .properties .crystal-property-group[data-section='geometry'] > summary { font-size: 14px; }
+.tecmi-desktop-editor .properties [data-dimension] { display: grid; grid-template-columns: 1.05rem minmax(0, 1fr); align-items: center; gap: 3px; }
+.tecmi-desktop-editor .properties [data-dimension]::before { content: attr(data-dimension); color: var(--tecmi-editor-ink); }
+.tecmi-desktop-editor .properties [data-dimension] > label { display: none; }
+.tecmi-desktop-editor .properties [data-dimension] > input { padding: 2px 4px; text-align: right; }
+.tecmi-desktop-editor .properties [data-dimension] > input::-webkit-inner-spin-button { appearance: none; }
+.tecmi-desktop-editor .properties .prop-pair + .prop-pair { margin-top: 5px; }
+.tecmi-desktop-editor .tecmi-existing-color { display: none; }
+.tecmi-desktop-editor .tecmi-inspector-fill { display: block; order: -2; margin: 8px 0; padding: 0; border: 0; }
+.tecmi-inspector-fill legend { font-size: 14px; font-weight: 700; padding: 0 0 7px; color: var(--tecmi-editor-ink); }
+.tecmi-inspector-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.tecmi-desktop-editor .tecmi-inspector-swatches button { background: var(--tecmi-swatch); border-color: #1a46312b; min-width: 0; color: #082b20; }
+.tecmi-inspector-swatches button:first-child { color: #fff; }
+.tecmi-inspector-swatches button:is(:hover, [aria-pressed='true']) { border-color: var(--tecmi-editor-canvas-accent); }
+.tecmi-inspector-swatches button[aria-pressed='true']::after { content: '✓'; font-size: 16px; font-weight: 800; }
+body.crystal-redesign .tecmi-desktop-editor .properties label.tecmi-color-picker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  border: 1px solid var(--tecmi-editor-border);
+  border-radius: 8px;
+}
+.tecmi-color-picker:focus-within { outline: 2px solid var(--tecmi-editor-canvas-accent); }
+.tecmi-color-picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.tecmi-color-picker:has(:disabled) { opacity: .55; }
+body.crystal-redesign .tecmi-desktop-editor .layer-row.layer-block { border-color: var(--tecmi-editor-border); margin-bottom: 4px; }
+body.crystal-redesign .tecmi-desktop-editor .layer-row.layer-block.selected { background: var(--tecmi-editor-mint) !important; border-color: var(--tecmi-editor-border) !important; }
+
+@media (max-width: 1120px) {
+  .tecmi-desktop-editor .project-command-nav > #openCanvasFormats > span,
+  .tecmi-desktop-editor .tecmi-editor-view > button > span { display: none; }
+  .tecmi-desktop-editor .tecmi-editor-view { gap: 4px; margin-left: 0; }
+}
+
+@media (max-width: 1000px) {
+  body.crystal-redesign .tecmi-desktop-editor .inspector.open { border: 1px solid var(--tecmi-editor-border); top: 74px; border-radius: 12px; }
+  body.crystal-redesign .tecmi-desktop-editor .project-command-bar .brand { display: flex; }
+}

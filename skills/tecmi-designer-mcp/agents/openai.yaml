@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tecmilenio Designer · Conexión MCP"
+  short_description: "Conecta y diagnostica el MCP local de UNES"
+  default_prompt: "Usa $tecmi-designer-mcp para trabajar con Tecmilenio Designer según mi solicitud."
+policy:
+  allow_implicit_invocation: true

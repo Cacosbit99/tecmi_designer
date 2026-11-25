@@ -1,0 +1,21 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const {JSDOM}=require('jsdom');
+const C=require('../dist/core.js'),P=require('../dist/project-core.js'),D=require('../dist/presentation-core.js');
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+test('Page strip reuses unchanged previews and updates only the edited page',async t=>{
+ const dom=new JSDOM('<section class="editor"><div class="stage-footer"></div></section>',{runScripts:'outside-only'}),w=dom.window;t.after(()=>w.close());
+ let doc=D.deck(),calls=0;const clone=d=>JSON.parse(JSON.stringify(d));
+ w.UnesCore=C;w.UnesProject=P;w.UnesEditor={ready:Promise.resolve(),document:()=>clone(doc),toast(){},applyDocument:d=>{doc=d;w.dispatchEvent(new w.Event('unes:document'))}};
+ w.UnesPreviews={document:(root,page)=>{calls++;root.textContent=page.layers.map(l=>l.text||'').join(' ')}};
+ w.eval(readFileSync(join(__dirname,'../dist/project-pages.js'),'utf8'));await settle();
+ assert.equal(calls,3);const first=w.document.querySelector('.project-page-tab');
+ w.dispatchEvent(new w.Event('unes:document'));assert.equal(calls,3);assert.equal(w.document.querySelector('.project-page-tab'),first);
+ doc.layers[2].text='Nuevo título';w.dispatchEvent(new w.Event('unes:document'));assert.equal(calls,4);assert.equal(w.document.querySelector('.project-page-tab'),first);
+ doc=P.switchPage(doc,doc.pages[0].id);w.dispatchEvent(new w.Event('unes:document'));assert.equal(calls,4);
+ const name=w.document.querySelector('#pageName');name.focus();name.value='Nombre pendiente';w.dispatchEvent(new w.Event('unes:document'));assert.equal(name.value,'Nombre pendiente');
+ doc=P.movePage(doc,-1);w.dispatchEvent(new w.Event('unes:document'));assert.equal(calls,4);assert.equal(w.document.querySelector('.project-page-tab[aria-current=true]').dataset.pageId,doc.pageId);
+ doc=P.removePage(doc,doc.pages[0].id);w.dispatchEvent(new w.Event('unes:document'));assert.equal(w.document.querySelectorAll('.project-page-tab').length,2);assert.ok(C.validProject(doc));
+});

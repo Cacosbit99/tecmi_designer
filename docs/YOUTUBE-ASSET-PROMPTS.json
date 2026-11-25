@@ -1,0 +1,26 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "assets": [
+    {
+      "file": "dist/template-gallery/assets/youtube-presentador-negocios.png",
+      "transparent_background": true,
+      "prompt": "Use case: ads-marketing. Asset type: reusable photorealistic presenter cutout for editable YouTube thumbnail templates. Create one ORIGINAL fictional Hispanic male business presenter age 35-45, short dark hair, neatly trimmed beard, navy blazer and open white shirt, confident warm broad smile looking directly at the viewer. Waist-up close portrait, full hair and head visible with clear margin at top, shoulders and torso entirely inside the frame, arms relaxed, bottom of torso can be cropped. Professional premium studio photography, sharp eyes, realistic skin, crisp lighting and subtle cool blue rim light. Isolated on a truly transparent background. No text, no logos, no watermark, no scenery, no other people. Portrait aspect ratio. The person is fictional and must not resemble any specific public figure. Make the silhouette clean for compositing."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-presentador-creador.png",
+      "transparent_background": true,
+      "prompt": "Use case: ads-marketing. Asset type: reusable photorealistic presenter cutout for editable YouTube thumbnail templates. One ORIGINAL fictional Latino male content creator age 25-35, closely shaved head, short stubble, plain black crew-neck t-shirt, expressive wide eyes and surprised slightly open mouth, face turned a little to his left (viewer right) as though reacting to a headline. Waist-up portrait, full hair/head with clear top margin, shoulders and torso inside frame. Premium studio photography, strong natural skin detail, bright soft face light, very subtle warm edge light. Isolated on a truly transparent background. No text, no logos, no watermark, no scenery or extra people. Portrait aspect ratio. Original fictional person, no resemblance to any named public figure."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-presentadora-ideas.png",
+      "transparent_background": true,
+      "prompt": "Use case: ads-marketing. Asset type: reusable photorealistic creator cutout for editable YouTube thumbnails. One ORIGINAL fictional Latina woman age 25-35, shoulder-length dark curly hair, casual pale lilac sweatshirt, energetic surprised smile and raised eyebrows, pointing with her right index finger to the viewer's left toward a future headline. Waist-up portrait, both shoulders, pointing hand and entire hair/head visible inside frame with clear top margin; fingers anatomically correct. Studio photography with sharp eyes and realistic natural skin, soft professional light and subtle purple rim light. Truly transparent background, clean silhouette including hair, no text, logos, watermarks, objects or scenery. Portrait aspect ratio, fictional original person."
+    },
+    {
+      "file": "dist/template-gallery/assets/youtube-papel.png",
+      "transparent_background": false,
+      "prompt": "Use case: ads-marketing. Asset type: subtle reusable photographic background texture for bold editable YouTube thumbnail designs. A full-bleed charcoal black paper background, natural fine fibrous grain, sparse tiny worn hairline scratches and speckles, subtle low contrast vintage tactile feel, even soft illumination, almost black anthracite throughout with NO bright areas. No objects, no people, no text, no letters, no logos, no frames, no borders. Landscape 16:9 composition. The texture must be understated so large white and yellow typography can remain highly legible over it."
+    }
+  ]
+}

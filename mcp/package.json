@@ -1,0 +1,21 @@
+{
+  "name": "tecmi-designer-mcp",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Adaptador MCP stdio para el backend local de Tecmilenio Designer",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

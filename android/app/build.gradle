@@ -1,0 +1,84 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+android {
+    namespace 'mx.tecmi.designer'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'mx.tecmi.designer'
+        minSdk 23
+        targetSdk 36
+        versionCode 10500
+        versionName '1.5.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.core:core:1.13.1'
+}
+
+def dist = rootProject.file('../dist')
+def generatedAssets = layout.buildDirectory.dir('generated/tecmi/assets')
+def stageWeb = tasks.register('stageStudioTouchAssets', Sync) {
+    into(generatedAssets)
+    from(dist) {
+        into 'web'
+        exclude 'index.html'
+    }
+    inputs.file(new File(dist, 'index.html'))
+    doLast {
+        final File target = generatedAssets.get().asFile
+        String html = new File(dist, 'index.html').getText('UTF-8')
+        final String backend = '<script src="./backend.js'
+        final String app = '<script src="./app.js'
+        if (!html.contains(backend) || !html.contains(app)) {
+            throw new GradleException('No se encontraron los scripts de inicio de Tecmilenio Designer en dist/index.html.')
+        }
+        html = html.replace(backend, '<script src="/android-data.js"></script>' +
+                '<script src="/android-backup.js"></script><script src="/android-library.js"></script>' +
+                '<script src="/project-svg.js"></script><script src="/android-jobs.js"></script>' +
+                '<script src="/android-backend.js"></script>' + backend)
+        html = html.replace(app, '<script src="/android-native.js"></script>' + app)
+        new File(target, 'web/index.html').setText(html, 'UTF-8')
+        final File packIndex = new File(target, 'android-packs/index.json')
+        packIndex.parentFile.mkdirs()
+        final List<File> packFiles = new File(dist, 'packs').listFiles()
+                .findAll { it.isFile() && it.name ==~ /[a-z0-9-]+\.json/ }
+                .sort { it.name }
+        final List<String> metadata = ['id', 'name', 'category', 'type', 'family', 'style', 'tags', 'palette', 'configurable']
+        final List<Map> packs = packFiles.collect { file ->
+            def pack = new JsonSlurper().parse(file, 'UTF-8')
+            def items = pack.items.collect { item ->
+                def info = item.subMap(metadata.findAll { item.containsKey(it) })
+                info.putAll(width: item.document.width, height: item.document.height, layers: item.document.layers.size())
+                info
+            }
+            [file: file.name, id: pack.id, name: pack.name, version: pack.version, items: items]
+        }
+        packIndex.setText(JsonOutput.toJson(packs), 'UTF-8')
+    }
+}
+
+def generatedResources = layout.buildDirectory.dir('generated/tecmi/res')
+def stageIcon = tasks.register('stageStudioTouchIcon', Sync) {
+    into(generatedResources)
+    from(new File(dist, 'assets/tecmi-designer-icon.png')) {
+        into 'drawable-nodpi'
+        rename { 'tecmi_designer_icon.png' }
+    }
+}
+
+android.sourceSets.main.assets.srcDir(generatedAssets)
+android.sourceSets.main.res.srcDir(generatedResources)
+tasks.named('preBuild') { dependsOn stageWeb, stageIcon }

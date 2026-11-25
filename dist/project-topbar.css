@@ -1,0 +1,90 @@
+/* Project commands keep their native handlers; only the interface is restyled. */
+body.crystal-balanced .topbar.project-command-bar {
+  --command-ink:#f8fbff; --command-panel:#f8fbff; --command-panel-ink:#193858;
+  height:68px; min-height:68px; box-sizing:border-box; margin:10px 12px; padding:0 16px; gap:16px;
+  overflow:visible; position:relative; z-index:40; border:1px solid #ffffff38; border-radius:16px;
+  background:linear-gradient(110deg,#075d93 0%,#2563b5 37%,#5944b8 79%,#7144bd 100%);
+  color:var(--command-ink); box-shadow:0 7px 24px #193c6720,inset 0 1px #ffffff20;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+body.crystal-balanced .project-command-bar .brand {width:112px;min-width:112px;flex:none;margin:0;padding:0;border:0}
+body.crystal-balanced .project-command-bar .unes-brand-lockup {width:112px;max-width:112px}
+body.crystal-balanced .project-command-bar .brand .brand-logo-light {display:none}
+body.crystal-balanced .project-command-bar .brand .brand-logo-dark {display:block;height:42px}
+.project-command-nav {display:flex;align-items:center;gap:4px;flex:none}
+body.crystal-balanced .project-command-bar .project-command,
+body.crystal-balanced .project-command-bar .icon-btn {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;height:36px;width:auto;padding:7px 10px;box-sizing:border-box;white-space:nowrap;flex:none;font-size:12px;font-weight:600;line-height:1.3;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--command-ink);box-shadow:none;cursor:pointer;text-decoration:none}
+.project-command-bar svg {width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+body.crystal-balanced .project-command-bar .project-command:hover,
+body.crystal-balanced .project-command-bar .project-command-menu[open]>summary {background:#ffffff1f;border-color:#ffffff25}
+body.crystal-balanced .project-command-bar .project-command:disabled {opacity:.35;cursor:default}
+body.crystal-balanced .project-command-bar .command-icon-only {width:34px;padding:7px}
+.project-command-bar .command-icon-only>span {display:none}
+body.crystal-balanced .project-command-bar .project-name {flex:1;min-width:90px;max-width:340px;gap:4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;margin:0 0 0 auto}
+.project-command-bar .project-dot {display:none}
+body.crystal-balanced .project-command-bar .project-name input {width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:12px;font-weight:650;color:#fff;background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 6px;margin:0;height:27px;text-overflow:ellipsis}
+body.crystal-balanced .project-command-bar .project-name input:hover {border-color:#ffffff40}
+body.crystal-balanced .project-command-bar .project-name input:focus {background:#ffffff18;border-color:#ffffff85;outline:none}
+.project-save-status {display:flex;align-items:center;gap:4px;padding-left:6px;min-width:0;color:#e1eaffb8}
+.project-save-status svg {width:12px;height:12px}
+body.crystal-balanced .project-command-bar #saveState {display:block;font-size:9px;line-height:1.3;color:inherit;max-width:210px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+body.crystal-balanced .project-command-bar .top-actions {display:flex;align-items:center;gap:3px;flex:none;margin:0}
+body.crystal-balanced .project-command-bar #exportBtn {background:#f8fbff;color:#294d91;border-color:#ffffffb0;padding:8px 14px;margin-left:5px;box-shadow:0 2px 7px #102c5215}
+body.crystal-balanced .project-command-bar #exportBtn:hover {background:#e6efff}
+body.crystal-balanced .project-command-bar #commandPreview {border-color:#ffffff40;background:#ffffff0a}
+.project-command-menu {position:relative;flex:none}
+.project-command-menu>summary {list-style:none}
+.project-command-menu>summary::-webkit-details-marker {display:none}
+.project-command-panel {position:absolute;top:calc(100% + 13px);left:0;z-index:80;width:270px;max-width:calc(100vw - 28px);max-height:min(70vh,540px);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;border:1px solid #94aed13b;border-radius:13px;background:var(--command-panel);color:var(--command-panel-ink);box-shadow:0 16px 48px #102b5740}
+#projectSettingsMenu .project-command-panel {left:auto;right:0;width:290px}
+body.crystal-balanced .project-command-bar .project-command-panel .project-command {width:100%;justify-content:flex-start;min-height:38px;height:auto;white-space:normal;text-align:left;color:var(--command-panel-ink);font-size:12px}
+body.crystal-balanced .project-command-bar .project-command-panel .project-command:hover {background:#2563eb0c;border-color:#2563eb20}
+body.crystal-balanced .project-command-panel .command-icon-only>span {display:inline}
+.command-project-info {font-size:11px;color:#607a96;margin:0 4px 4px;padding:8px 5px 12px;border-bottom:1px solid #94aed130}
+.project-command-panel .appearance-controls {display:flex;flex-wrap:wrap;gap:6px;margin:5px 3px;padding-top:10px;border-top:1px solid #94aed130}
+body.crystal-balanced .project-command-panel .appearance-controls :is(select,button) {flex:1;min-width:100px;color:var(--command-panel-ink);background:#8eaee214;border:1px solid #94aed13b;border-radius:7px;padding:8px;font-size:11px}
+.project-command-panel #desktopConnection {display:block;font-size:10px;color:#607a96;padding:8px;margin:0}
+.project-command-bar :is(button,summary):focus-visible {outline:2px solid #a3e5ff;outline-offset:2px}
+
+/* A preview and explicit adaptation choices, without changing the current design. */
+.project-resize-dialog {--resize-bg:#f8fbff;--resize-ink:#193858;--resize-muted:#607792;--resize-line:#a8bdd74d;width:min(850px,calc(100vw - 36px));max-width:850px;max-height:calc(100vh - 56px);padding:0;border:1px solid var(--resize-line);border-radius:20px;background:var(--resize-bg);color:var(--resize-ink);box-shadow:0 30px 100px #102a5660;overflow:auto}
+.project-resize-dialog::backdrop {background:#0c1d3c80;backdrop-filter:blur(4px)}
+.project-resize-dialog>header {display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:26px 28px 22px;border-bottom:1px solid var(--resize-line)}
+.resize-eyebrow {font-size:9px;letter-spacing:2px;font-weight:800;color:#4577c5}
+.project-resize-dialog h2 {font-size:26px;letter-spacing:-.7px;margin:8px 0}
+.project-resize-dialog>header p {font-size:12px;line-height:1.6;color:var(--resize-muted);margin:0}
+.project-resize-dialog #closeCanvasFormats {border:0;background:#829cc314;color:var(--resize-ink);border-radius:9px;width:32px;min-width:32px;height:32px;font-size:22px;cursor:pointer}
+.resize-layout {display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:24px 28px}
+.project-resize-dialog .resize-options {display:flex;flex-direction:column;gap:16px;min-width:0}
+.project-resize-dialog label {display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:650;color:var(--resize-ink);margin:0}
+.project-resize-dialog :is(input,select) {box-sizing:border-box;min-width:0;width:100%;height:39px;border:1px solid var(--resize-line);border-radius:8px;background:#fff;color:var(--resize-ink);padding:8px 10px;font:inherit;font-weight:500;font-size:12px}
+.project-resize-dialog input:focus,.project-resize-dialog select:focus {outline:2px solid #447fe34d;border-color:#6188db}
+.resize-quick-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.resize-quick-presets button {padding:9px 5px;border:1px solid var(--resize-line);border-radius:8px;font-size:10px;font-weight:650;background:#89abe80a;color:var(--resize-ink);cursor:pointer}
+.resize-quick-presets button[aria-pressed=true] {background:#e8efff;border-color:#6686dc;color:#3057a8}
+.project-resize-dialog .canvas-format-dimensions {display:grid;grid-template-columns:1fr 30px 1fr;align-items:end;gap:8px;margin:0}
+#swapCanvasSize {height:39px;width:30px;border:0;border-radius:8px;background:#8da9d417;color:var(--resize-ink);font-size:19px;cursor:pointer}
+.resize-hint {font-size:11px;line-height:1.6;color:var(--resize-muted);margin:-7px 0 0;min-height:35px}
+.resize-status {font-size:11px;color:#ba4e37;line-height:1.6;margin:0;min-height:16px}
+.resize-preview {min-width:0;display:flex;flex-direction:column;justify-content:center;gap:13px;padding:18px;border-radius:14px;background:linear-gradient(145deg,#e5edfb,#f1effb);border:1px solid var(--resize-line);text-align:center}
+.resize-preview-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--resize-muted);font-size:9px;letter-spacing:.6px}
+.resize-preview-heading span:first-child {font-weight:800}
+.resize-preview-board {position:relative;width:100%;height:230px;min-height:180px;overflow:hidden;border-radius:8px;background:repeating-conic-gradient(#9db2d314 0 25%,transparent 0 50%) 0 0 / 14px 14px;isolation:isolate;pointer-events:none}
+.resize-preview-board .studio-preview-page {box-shadow:0 0 0 1px #6685ae35,0 12px 28px #233d641f;overflow:hidden}
+.resize-preview strong {font-size:13px}
+.resize-preview p {font-size:10px;color:var(--resize-muted);line-height:1.6;margin:0}
+.project-resize-dialog>footer {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 28px;border-top:1px solid var(--resize-line)}
+.project-resize-dialog>footer>span {font-size:10px;color:var(--resize-muted)}
+.project-resize-dialog>footer>div {display:flex;gap:9px}
+.project-resize-dialog>footer button {min-height:38px;padding:9px 14px;border-radius:9px;border:1px solid var(--resize-line);background:transparent;color:var(--resize-ink);font-size:12px;cursor:pointer}
+.project-resize-dialog #applyCanvasFormat {background:linear-gradient(110deg,#2563b5,#6146bf);color:#fff;border-color:transparent}
+.project-resize-dialog button:disabled {opacity:.45;cursor:default}
+html[data-theme=dark] .project-command-bar {--command-panel:#252a33;--command-panel-ink:#e3eaf6}
+html[data-theme=dark] .project-resize-dialog {--resize-bg:#242a34;--resize-ink:#e3eaf6;--resize-muted:#a5b4c9;--resize-line:#889db13d}
+html[data-theme=dark] .project-resize-dialog :is(input,select) {background:#303845!important;color:#e3eaf6!important;border-color:#889db14d!important}
+html[data-theme=dark] .resize-preview {background:linear-gradient(145deg,#26374e,#333043)}
+html[data-theme=dark] .resize-quick-presets button[aria-pressed=true] {background:#334b7d;color:#e4edff}
+@media(max-width:1280px) {body.crystal-balanced .topbar.project-command-bar{gap:10px;padding:0 12px}.project-command-bar #commandPreview>span{display:none}body.crystal-balanced .project-command-bar .brand,body.crystal-balanced .project-command-bar .unes-brand-lockup{width:92px;min-width:92px;max-width:92px}body.crystal-balanced .project-command-bar .project-command{padding:7px 8px;font-size:11px}}
+@media(max-width:1050px) {body.crystal-balanced .project-command-bar .brand{display:none}.project-command-nav{gap:2px}body.crystal-balanced .project-command-bar .project-name{max-width:230px}body.crystal-balanced .project-command-bar #exportBtn{padding:8px 10px}}
+@media(max-width:780px) {body.crystal-balanced .topbar.project-command-bar{height:62px;min-height:62px;margin:8px;gap:7px}.project-command-nav #projectEditMenu>summary>span{display:none}body.crystal-balanced .project-command-bar .project-name{min-width:70px}.project-command-bar #commandPreview{display:none!important}body.crystal-balanced .project-command-bar #saveState{max-width:130px}.project-command-bar #exportBtn>span{display:none}}
+@media(max-width:600px) {body.crystal-balanced .topbar.project-command-bar{flex-wrap:wrap;height:104px;min-height:104px;padding:7px 10px;gap:3px 8px}.project-command-nav{order:3;width:100%;justify-content:flex-start}.project-command-bar .project-name{margin:0!important;max-width:none!important}.project-command-bar .top-actions{margin-left:auto!important}.project-command-nav .project-command-menu>summary>span{display:inline!important}.project-command-bar .project-command-panel{position:fixed;top:112px;left:12px;right:12px;max-width:calc(100vw - 24px);width:auto}#projectSettingsMenu .project-command-panel{width:auto;left:12px;right:12px}.resize-layout{grid-template-columns:1fr;padding:18px;gap:16px}.resize-preview{display:none}.project-resize-dialog>header{padding:20px 18px}.project-resize-dialog>footer{padding:16px 18px}.project-resize-dialog>footer>span{display:none}}

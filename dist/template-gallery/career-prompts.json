@@ -1,0 +1,25 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "assets/carrera-contaduria.png",
+      "prompt": "Realistic premium university advertising photograph, young adult male accounting student with glasses analyzing financial charts and calculator at a desk. Hispanic Latin American adult, natural authentic appearance. Portrait 4:5 composition, person on right half, face in upper middle right, activity visible at waist level. Left upper quarter is softly lit pale empty wall with plenty of negative space for headline overlay. Bright warm natural daylight, navy and neutral palette, polished editorial photography. No text, no logos, no watermarks, no typography. Full bleed photographic scene."
+    },
+    {
+      "file": "assets/carrera-derecho.png",
+      "prompt": "Realistic premium university advertising photograph, young adult female law student reading legal books at a desk in a bright university library. Hispanic Latin American adult, natural authentic appearance. Portrait 4:5 composition, person on right half, face in upper middle right, activity visible at waist level. Left upper quarter is softly lit pale empty wall with plenty of negative space for headline overlay. Bright warm natural daylight, navy and neutral palette, polished editorial photography. No text, no logos, no watermarks, no typography. Full bleed photographic scene."
+    },
+    {
+      "file": "assets/carrera-psicologia.png",
+      "prompt": "Realistic premium university advertising photograph, young adult female psychology student listening thoughtfully to another adult in a bright university counseling practice room. Hispanic Latin American adult, natural authentic appearance. Portrait 4:5 composition, person on right half, face in upper middle right, activity visible at waist level. Left upper quarter is softly lit pale empty wall with plenty of negative space for headline overlay. Bright warm natural daylight, navy and neutral palette, polished editorial photography. No text, no logos, no watermarks, no typography. Full bleed photographic scene."
+    },
+    {
+      "file": "assets/carrera-administracion.png",
+      "prompt": "Realistic premium university advertising photograph, young adult male business student presenting a business plan with laptop at a bright university collaboration room. Hispanic Latin American adult, natural authentic appearance. Portrait 4:5 composition, person on right half, face in upper middle right, activity visible at waist level. Left upper quarter is softly lit pale empty wall with plenty of negative space for headline overlay. Bright warm natural daylight, navy and neutral palette, polished editorial photography. No text, no logos, no watermarks, no typography. Full bleed photographic scene."
+    },
+    {
+      "file": "assets/carrera-sistemas.png",
+      "prompt": "Realistic premium university advertising photograph, young adult female software engineering student working with a laptop and electronics in a modern university computer lab. Hispanic Latin American adult, natural authentic appearance. Portrait 4:5 composition, person on right half, face in upper middle right, activity visible at waist level. Left upper quarter is softly lit pale empty wall with plenty of negative space for headline overlay. Bright warm natural daylight, navy and neutral palette, polished editorial photography. No text, no logos, no watermarks, no typography. Full bleed photographic scene."
+    }
+  ]
+}

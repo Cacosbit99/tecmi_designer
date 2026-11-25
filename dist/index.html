@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Tecmilenio Designer: lienzo inteligente de diseño por capas y bloques.">
+  <title>Tecmilenio Designer · Estudio creativo</title>
+  <link rel="icon" type="image/png" href="./assets/tecmi-designer-icon.png">
+  <link rel="stylesheet" href="./fonts/local.css">
+  <link rel="stylesheet" href="./style.css?v=0.8.0">
+  <link rel="stylesheet" href="./enhancements.css?v=0.8.0">
+  <link rel="stylesheet" href="./crystal.css?v=0.8.0">
+  <link rel="stylesheet" href="./workspace.css?v=0.8.0">
+  <link rel="stylesheet" href="./compact-ui.css">
+  <link rel="stylesheet" href="./home-dashboard.css">
+  <link rel="stylesheet" href="./organized-library.css">
+  <link rel="stylesheet" href="./studio-panels.css">
+  <link rel="stylesheet" href="./studio-shell.css?v=0.9.0">
+  <link rel="stylesheet" href="./design-tools.css"><link rel="stylesheet" href="./layer-blocks.css"><link rel="stylesheet" href="./automation-ui.css">
+  <link rel="stylesheet" href="./dark-theme.css">
+  <script src="./appearance.js?v=20261120-2"></script>
+<link rel="stylesheet" href="./project-tools.css"><link rel="stylesheet" href="./presentation.css"><link rel="stylesheet" href="./workspace-experience.css"><link rel="stylesheet" href="./design-aids.css"><link rel="stylesheet" href="./project-files.css"><link rel="stylesheet" href="./content-packs.css">  <link rel="stylesheet" href="./fill-tools.css"><link rel="stylesheet" href="./elements-studio.css"><link rel="stylesheet" href="./panel-browser.css"><link rel="stylesheet" href="./panel-polish.css"><link rel="stylesheet" href="./canvas-workspace.css"><link rel="stylesheet" href="./projects-studio.css"><link rel="stylesheet" href="./graphite-theme.css"><link rel="stylesheet" href="./brand-identity.css"><link rel="stylesheet" href="./app-updates.css"><link rel="stylesheet" href="./project-topbar.css"><link rel="stylesheet" href="./context-toolbar.css"><link rel="stylesheet" href="./settings-unified.css?v=1.1.4"><link rel="stylesheet" href="./block-text-edit.css"><link rel="stylesheet" href="./editor-context-menu.css"><link rel="stylesheet" href="./crystal-redesign.css?v=20261111"><link rel="stylesheet" href="./project-start.css?v=20261111"><link rel="stylesheet" href="./studio-touch.css?v=20261120"><link rel="stylesheet" href="./creative-home.css?v=20261120"><link rel="stylesheet" href="./interface-preferences.css"><link rel="stylesheet" href="./tecmi-editor.css"></head>
+<body class="crystal-balanced">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="tecmi-brand-lockup"><img src="/assets/tecmi-designer-icon.png" width="48" height="48" alt=""><span>Tecmilenio Designer</span></div></div>
+      <div class="project-name"><span class="project-dot"></span><input id="projectName" value="Mi primer diseño" aria-label="Nombre del proyecto"><span id="saveState">Guardado local</span></div>
+      <div class="top-actions"><span class="crystal-badge">CRYSTAL STUDIO</span><button id="undoBtn" class="icon-btn" title="Deshacer (Ctrl+Z)" aria-label="Deshacer">↶</button><button id="redoBtn" class="icon-btn" title="Rehacer (Ctrl+Y)" aria-label="Rehacer">↷</button><span class="divider"></span><button id="newBtn" class="btn quiet">Nuevo</button><button id="toggleInspector" class="icon-btn" title="Capas y propiedades" aria-label="Capas y propiedades">☷</button><button id="exportBtn" class="btn primary">↥ &nbsp;Exportar</button></div>
+    </header>
+    <div class="workspace">
+      <aside class="rail" aria-label="Herramientas">
+        <button class="rail-item" data-panel="templates"><span>▦</span>Plantillas</button>
+        <button class="rail-item active" data-panel="elements"><span>▧</span>Elementos</button>
+        <button class="rail-item" data-panel="tools"><span>⚒</span>Herramientas</button>
+        <button class="rail-item" data-panel="effects"><span>✧</span>Efectos</button>
+        <button class="rail-item" data-panel="ai"><span>✦</span>IA</button>
+        <button class="rail-item" data-panel="assets"><span>▣</span>Biblioteca</button>
+        <button class="rail-item" data-panel="brand"><span>◈</span>Marca</button>
+        <button class="rail-item" data-panel="projects"><span>▤</span>Proyecto</button>
+        <div class="rail-spacer"></div><button class="rail-item" id="helpBtn"><span>?</span>Ayuda</button>
+      </aside>
+      <aside class="library-panel">
+        <button id="panelClose" class="panel-close" aria-label="Cerrar panel">×</button>
+        <div class="panel-view" id="panel-templates">
+          <div class="panel-heading"><div class="eyebrow">EMPIEZA A CREAR</div><h2>Plantillas</h2><p>Elige una base y cambia cada capa a tu estilo.</p></div>
+          <div class="template-list">
+            <button data-template="thumbnail"><span class="template-preview thumb-preview"><b>LA GRAN<br>IDEA</b><i>▶</i></span><span class="template-detail"><b>Miniatura documental</b><small>YouTube · 16:9</small></span></button>
+            <button data-template="poster"><span class="template-preview poster-preview"><b>EL FUTURO<br>EMPIEZA AQUÍ</b><i>✦</i></span><span class="template-detail"><b>Cartel institucional</b><small>Vertical · 9:16</small></span></button>
+            <button data-template="social"><span class="template-preview social-preview"><b>IMAGINA.<br>CREA.</b><i>◯</i></span><span class="template-detail"><b>Publicación creativa</b><small>Redes · 1:1</small></span></button>
+          </div>
+          <div class="info-box">Al elegir una plantilla, sus textos y formas quedan como capas independientes.</div>
+        </div>
+        <div class="panel-view" id="panel-effects"><div class="panel-heading"><div class="eyebrow">ESTILO Y ACABADO</div><h2>Efectos</h2><p>Contornos y sombras editables para tus capas y grupos.</p></div><div id="effectsControls"></div></div>
+        <div class="panel-view" id="panel-tools"><div class="panel-heading"><div class="eyebrow">ACABADOS Y UTILIDADES</div><h2>Herramientas</h2><p id="toolsSelectionHint" role="status">Selecciona una foto, texto o forma del lienzo.</p></div><div id="toolsQr"></div><div id="toolsPhoto"></div><div id="toolsAdvanced"></div></div>
+        <div class="panel-view active" id="panel-elements">
+          <div class="panel-heading"><div class="eyebrow">TU ESTUDIO</div><h2>Elementos</h2><p>Crea piezas y combínalas libremente.</p></div>
+          <div class="section-label">AGREGAR AL LIENZO</div>
+          <div class="element-grid">
+            <button data-add="text"><span class="tile-icon">T</span><b>Texto</b><small>Títulos y frases</small></button>
+            <button data-add="rect"><span class="tile-icon blue">▭</span><b>Forma</b><small>Bloques y tarjetas</small></button>
+            <button data-add="circle"><span class="tile-icon violet">◯</span><b>Círculo</b><small>Detalles gráficos</small></button>
+            <button data-add="image"><span class="tile-icon mint">▣</span><b>Imagen</b><small>Desde tu equipo</small></button>
+          </div>
+          <div class="section-label spaced">ESTILOS DE TEXTO</div>
+          <div class="text-presets"><button data-text-preset="title">Agregar un título</button><button data-text-preset="subtitle">Agregar un subtítulo</button><button data-text-preset="body">Agregar texto de cuerpo</button></div>
+          <div class="section-label spaced">FORMATOS RÁPIDOS</div>
+          <div class="preset-list"><button data-format="1920,1080">▭ &nbsp; Video / YouTube <span>16:9</span></button><button data-format="1080,1920">▯ &nbsp; Historia / Reel <span>9:16</span></button><button data-format="1080,1080">□ &nbsp; Publicación <span>1:1</span></button></div>
+          <div class="tip-card"><span>✦</span><div><b>Diseña por capas</b><p>Selecciona un elemento para ajustar posición, tamaño, color y transparencia.</p></div></div>
+        </div>
+        <div class="panel-view" id="panel-ai">
+          <div class="panel-heading"><div class="eyebrow">FLUJO CREATIVO</div><h2>Bloques de IA</h2><p>Define cada paso y envía su resultado al lienzo.</p></div>
+        <section class="flow-area" aria-label="Flujo anterior del proyecto"><div class="flow-header"><div><span class="flow-spark">✦</span><b>Flujo anterior del proyecto</b><button id="apiStatus" class="api-status">Imagen gratis</button></div><div><button id="addFlowBtn">＋ Bloque</button><button id="cancelFlowBtn" hidden>Cancelar</button><button id="runFlowBtn" class="run-button">▶ &nbsp; Ejecutar flujo</button></div></div><div id="flowCards" class="flow-cards"></div></section>
+          <div class="section-label">AÑADIR BLOQUE</div>
+          <div class="block-catalog">
+            <button data-block="prompt"><span class="catalog-icon violet">✎</span><div><b>Idea / prompt</b><small>Describe la escena</small></div><span>＋</span></button>
+            <button data-block="image"><span class="catalog-icon blue">✦</span><div><b>Generar imagen</b><small>Texto → nueva capa</small></div><span>＋</span></button>
+            <button data-block="edit"><span class="catalog-icon amber">◈</span><div><b>Editar imagen</b><small>Capa + instrucción</small></div><span>＋</span></button>
+            <button data-block="video"><span class="catalog-icon coral">▶</span><div><b>Generar video</b><small>Imagen + movimiento</small></div><span>＋</span></button>
+            <button data-block="compose"><span class="catalog-icon mint">▣</span><div><b>Componer</b><small>Combina las capas</small></div><span>＋</span></button>
+          </div>
+          <div class="tip-card"><span>⌘</span><div><b>Proveedores de IA</b><p>Elige AI Horde, Google, OpenAI o Higgsfield en cada bloque. Las opciones disponibles dependen del modelo, las claves y la cuota.</p><button id="openConnectors">Ver conexiones →</button></div></div>
+        </div>
+        <div class="panel-view" id="panel-assets">
+          <div class="panel-heading"><div class="eyebrow">RECURSOS</div><h2>Mis archivos</h2><p>Usa tus propias imágenes y videos.</p></div>
+          <button class="upload-card" id="uploadBtn"><span>⇧</span><b>Subir archivo</b><small>PNG, JPG, WEBP o MP4</small></button>
+          <div class="section-label spaced">EN ESTE DISEÑO</div><div id="assetList" class="asset-list"></div>
+        </div>
+        <div class="panel-view" id="panel-brand">
+          <div class="panel-heading"><div class="eyebrow">IDENTIDAD VISUAL</div><h2>Marca Tecmilenio</h2><p>Aplica el logotipo, la paleta y la tipografía a tu diseño.</p></div>
+          <div class="section-label">LOGOTIPO DE LA APLICACIÓN</div><button id="designerLogoBtn" class="approved-logo-card designer-logo-card" title="Añadir el logotipo de Tecmilenio Designer al lienzo"><img src="./assets/tecmi-designer-icon.png" alt="Ícono de Tecmilenio Designer" width="420" height="420"><span>＋ Añadir al lienzo · También puedes arrastrarlo</span></button><div class="section-label spaced">LOGOTIPO DE TU MARCA</div><button id="approvedLogoBtn" class="approved-logo-card" title="Añadir el logo de tu marca al lienzo"><img src="./assets/tecmi-designer-icon.png" alt="Logotipo de marca"><span>＋ Añadir al lienzo · También puedes arrastrarlo</span></button>
+          <div class="section-label spaced">PALETA INSTITUCIONAL</div>
+          <div class="brand-swatches"><button type="button" data-brand-color="#064d38" style="background:#064d38" title="Verde bosque" aria-label="Verde bosque"></button><button type="button" data-brand-color="#91dc47" style="background:#91dc47" title="Verde lima" aria-label="Verde lima"></button><button type="button" data-brand-color="#90dbc8" style="background:#90dbc8" title="Menta" aria-label="Menta"></button><button type="button" data-brand-color="#f8f4e8" style="background:#f8f4e8" title="Marfil" aria-label="Marfil"></button><button type="button" data-brand-color="#ffffff" style="background:#ffffff" title="Blanco" aria-label="Blanco"></button></div>
+          <p class="brand-instruction">Selecciona una forma o texto para aplicar un color. Sin selección, cambia el fondo.</p>
+          <div class="section-label spaced">FONDO DEL DOCUMENTO</div><label class="background-field">Color personalizado <input id="backgroundColor" type="color" value="#f7faff"></label>
+          <div class="section-label spaced">TIPOGRAFÍA</div><div class="brand-font"><b>Inter</b><span>Aa</span><small>Institucional, clara y flexible</small></div>
+          <button id="brandLogoBtn" class="brand-logo-btn">＋ &nbsp; Añadir logo o recurso</button>
+        </div>
+        <div class="panel-view" id="panel-projects">
+          <div class="panel-heading"><div class="eyebrow">ESPACIO DE TRABAJO</div><h2>Proyecto</h2><p>Guarda el diseño y retómalo después.</p></div>
+          <div class="project-buttons"><button id="saveJsonBtn">↓ &nbsp; Descargar proyecto JSON</button><button id="importJsonBtn">↑ &nbsp; Abrir proyecto JSON</button><button id="clearBtn">↺ &nbsp; Restaurar ejemplo</button></div>
+          <div class="info-box">Los cambios se guardan automáticamente en este navegador. Descarga el JSON para conservar una copia transferible.</div>
+          <div class="section-label spaced">DOCUMENTO</div><div id="documentInfo" class="document-info"></div>
+          <div class="document-size"><label>Ancho<input id="docWidth" type="number" min="100" max="8192" value="1920"></label><label>Alto<input id="docHeight" type="number" min="100" max="8192" value="1080"></label></div><button id="applySize" class="btn quiet wide">Aplicar tamaño</button>
+        </div>
+      </aside>
+      <main class="editor">
+        <div class="editor-toolbar"><div><span class="status-pill"><span></span> LIENZO</span><span class="toolbar-sep"></span><span id="canvasDimensions">1920 × 1080 px</span></div><div><button id="snapBtn" title="Ajuste al centro" aria-pressed="true">⌖ Ajuste</button><button id="gridBtn" title="Mostrar cuadrícula" aria-pressed="false">▦ Guías</button><button id="zoomFit" title="Ajustar lienzo a la vista">Encajar</button><button id="zoomOut" title="Reducir">−</button><span id="zoomLabel">100%</span><button id="zoomIn" title="Ampliar">＋</button></div></div>
+        <div id="selectionToolbar" class="selection-toolbar" hidden=""><div class="toolbar-style-row"><span id="selectionType">Elemento</span><label>Color <input id="quickColor" type="color" aria-label="Color del elemento"></label><label id="quickFamilyWrap">Fuente <select id="quickFamily" aria-label="Fuente del texto"></select></label><label id="quickFontWrap">Tamaño <input id="quickFont" type="number" min="8" max="600" aria-label="Tamaño de letra"></label><label>Opacidad <input id="quickOpacity" type="number" min="0" max="100" step="1" aria-label="Opacidad del elemento (%)">%</label></div><div class="toolbar-action-row"><details class="toolbar-menu"><summary>↔ Tamaño</summary><div class="toolbar-popover"><label title="Porcentaje respecto al tamaño actual">Escala <input id="selectionScale" type="number" min="1" max="1000" value="100" aria-label="Escala de la selección (%)">%</label><button id="applyScale" title="Aplicar escala proporcional">Aplicar</button><button id="quickPositionLock" aria-pressed="false" title="Bloquear posición">Bloquear posición</button></div></details><details class="toolbar-menu"><summary>☷ Alinear</summary><div class="toolbar-popover"><select id="arrangeReference" aria-label="Referencia de alineación"><option value="selection">A la selección</option><option value="canvas">Al lienzo</option></select><select id="arrangeAction" aria-label="Alinear o distribuir"><option value="left">Alinear izquierda</option><option value="center">Centrar horizontal</option><option value="right">Alinear derecha</option><option value="top">Alinear arriba</option><option value="middle">Centrar vertical</option><option value="bottom">Alinear abajo</option><option value="horizontal">Distribuir horizontal</option><option value="vertical">Distribuir vertical</option></select><button id="applyArrange">Ordenar</button></div></details><details class="toolbar-menu"><summary>✦ Efectos</summary><div class="toolbar-popover"><label><input id="shadowEnabled" type="checkbox"> Sombra</label><label>Color <input id="shadowColor" type="color" value="#172554"></label><label>Opacidad % <input id="shadowOpacity" type="number" min="0" max="100" value="30"></label><label>Desenfoque <input id="shadowBlur" type="number" min="0" max="100" value="16"></label><label>Horizontal <input id="shadowX" type="number" min="-200" max="200" value="8"></label><label>Vertical <input id="shadowY" type="number" min="-200" max="200" value="8"></label><button id="applyShadow">Aplicar a selección</button><button id="removeShadow">Quitar sombra</button></div></details><button id="groupBtn">Agrupar</button><button id="ungroupBtn">Desagrupar</button><details class="toolbar-menu"><summary>••• Más</summary><div class="toolbar-popover"><button id="uploadFontBtn" title="Subir tipografía TTF, OTF, WOFF o WOFF2">Subir fuente</button><input id="fontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" hidden=""><button id="quickDuplicate" title="Duplicar capa">▢ &nbsp; Duplicar</button><button id="quickForward" title="Mover delante">↑ &nbsp; Adelante</button><button id="quickDelete" title="Eliminar capa">⌫</button></div></details></div></div>
+        <div class="stage-wrap" id="stageWrap"><div id="dropHint" class="drop-hint" aria-hidden="true">＋ Suelta aquí para colocar</div><div id="artboard" class="artboard"><div id="gridOverlay"></div><div id="layerSurface"></div></div></div>
+        <div class="stage-footer"><span>✦ &nbsp; Arrastra elementos o archivos al lienzo.</span><span>Shift: proporción · Alt: sin ajuste · Ctrl+Z: deshacer</span></div>
+
+      </main>
+      <aside class="inspector"><div class="inspector-tabs"><button class="active" data-inspector="layers">Capas</button><button data-inspector="properties">Propiedades</button></div><div id="layersPane"><div class="inspector-heading"><b>Capas del diseño</b><span id="layerCount"></span></div><div class="layer-actions"><button id="moveUp" title="Subir capa">↑</button><button id="moveDown" title="Bajar capa">↓</button><button id="duplicateBtn" title="Duplicar">▢</button><button id="deleteBtn" title="Eliminar">⌫</button></div><div id="layerList" class="layer-list"></div><div class="layers-hint">Las capas superiores se muestran delante.</div></div><div id="propertiesPane" hidden><div class="inspector-heading"><b>Propiedades</b></div><div id="propertiesContent"></div></div></aside>
+    </div>
+  </div>
+  <input type="file" multiple id="assetInput" accept="image/png,image/jpeg,image/webp,video/mp4" hidden><input type="file" id="projectInput" accept="application/json,.json" hidden>
+  <div id="modalBackdrop" class="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="closeModal" class="modal-close">×</button><div class="modal-icon">✦</div><h2 id="modalTitle">Conexiones de IA</h2><p>Pruebas de imagen con AI Horde, sin cuenta y con cola gratuita. Las generaciones anónimas se comparten con LAION: usa material de prueba. Google y video requieren credenciales.</p><div class="connection-row"><span class="connection-icon">◈</span><div><b>Imagen / edición</b><small>AI Horde · anónimo · compartido</small></div><span class="pending">Gratis</span></div><div class="connection-row"><span class="connection-icon">▶</span><div><b>Video</b><small>API propia · requiere credenciales y saldo</small></div><span class="pending">Pendiente</span></div><div class="modal-note">El lienzo, las capas, las importaciones y las exportaciones funcionan ahora. Ningún botón simula una generación.</div><button id="modalOk" class="btn primary wide">Entendido</button></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="exportBackdrop" class="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle"><button id="closeExport" class="modal-close" aria-label="Cerrar exportación">×</button><div class="eyebrow">TU DISEÑO, LISTO PARA SALIR</div><h2 id="exportTitle">Exportar diseño</h2><p id="exportDimensions"></p><label class="dialog-field">Formato<select id="exportFormat"><option value="png">PNG · Máxima calidad</option><option value="jpeg">JPG · Archivo ligero</option><option value="pdf">PDF · Documento</option></select></label><label class="dialog-field">Páginas<select id="exportScope"><option value="current">Página actual</option><option value="all">Todas las páginas · PDF o ZIP de imágenes</option></select></label><label class="dialog-check"><input id="transparentExport" type="checkbox">Fondo transparente (PNG)</label><p class="export-note">La transparencia quita el fondo del documento; oculta también cualquier capa de fondo. Los videos se exportan como un fotograma.</p><button id="downloadExport" class="btn primary wide">Descargar diseño</button></div></div>
+  <script src="./core.js?v=0.8.0"></script><script src="./vendor/qrcode.js"></script><script src="./vendor/qrcode_UTF8.js"></script><script src="./project-file-core.js"></script><script src="./pro-core.js"></script><script src="./fill-core.js"></script><script src="./project-core.js"></script><script src="./archive.js"></script>
+  <script src="./canvas-formats.js"></script><script src="./studio-core.js"></script><script src="./backend.js?v=0.8.0"></script>
+  <script src="./storage.js?v=0.8.0"></script>
+  <script src="./editor/persistence-core.js"></script><script src="./workspace-store.js?v=0.8.0"></script>
+  <script src="./providers.js?v=0.8.0" ></script>
+  <script src="./fonts.js"></script>
+  <script src="./pdf.js"></script><script src="./media-cache.js"></script><script src="./canvas-renderer.js"></script><script src="./layer-renderer.js"></script><script src="./history-core.js"></script><script src="./layer-blocks.js"></script><script src="./layer-actions-core.js"></script><script src="./app.js?v=0.8.0"></script><script src="./icon-library.js"></script>
+  <script src="./workspace-ui.js?v=0.8.0"></script>
+  <script src="./home.js?v=0.8.0"></script>
+  <script src="./flyers.js?v=0.8.0"></script>
+  <script src="./flyer-studio.js?v=0.8.0"></script>
+<script src="./template-gallery.js"></script><script src="./canvas-format-ui.js"></script><script src="./pro-tools.js"></script><script src="./photo-tools.js"></script><script src="./brush-core.js"></script><script src="./photo-brush.js"></script><script src="./compact-ui.js"></script><script src="./tool-browser.js"></script><script src="./studio-panels.js"></script><script src="./ai-cards.js"></script><script src="./studio-shell.js?v=0.9.0"></script><script src="./selection-core.js"></script><script src="./design-tools.js"></script><script src="./effects.js"></script><script src="./text-studio.js"></script><script src="./project-pages.js"></script><script src="./project-tools.js"></script><script src="./component-library.js"></script><script src="./presentation-core.js"></script><script src="./motion-core.js"></script><script src="./parallax-core.js"></script><script src="./presentation.js"></script><script src="./motion-ui.js"></script><script src="./workspace-experience.js"></script><script src="./design-aids.js"></script><script src="./project-files.js"></script><script src="./project-directory.js"></script><script src="./content-packs-ui.js"></script><script src="./editor/automation-bridge.js"></script><script src="./automation-ui.js"></script><script src="./fill-tools.js"></script><script src="./panel-browser.js"></script><script src="./panel-polish.js"></script><script src="./canvas-workspace.js"></script><script src="./projects-studio.js"></script><script src="./local-services-ui.js"></script><script src="./brand-identity.js"></script><script src="./app-updates.js"></script><script src="./project-topbar.js"></script><script src="./context-toolbar.js"></script><script src="./editor-context-menu.js"></script><script src="./crystal-redesign.js?v=20261111"></script><script src="./project-start.js?v=20261111"></script><script src="./studio-touch.js?v=20261120"></script><script src="./creative-home.js?v=20261120"></script><script src="./tecmi-editor.js"></script></body></html>

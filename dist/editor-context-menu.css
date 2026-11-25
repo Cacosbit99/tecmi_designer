@@ -1,0 +1,48 @@
+.editor-context-menu {
+  --context-menu-bg:#fcfdff;--context-menu-ink:#23394e;--context-menu-muted:#6c7e92;
+  --context-menu-border:#92a8c334;--context-menu-hover:#eaf0fb;
+  position:fixed;z-index:10050;box-sizing:border-box;width:274px;max-width:calc(100vw - 16px);
+  max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain;
+  padding:6px;border:1px solid var(--context-menu-border);border-radius:12px;
+  background:var(--context-menu-bg);color:var(--context-menu-ink);box-shadow:0 12px 44px #102a5438;
+  font-family:Inter,system-ui,sans-serif;font-size:12px;text-align:left;
+}
+.editor-context-menu[hidden] {display:none!important}
+.editor-context-heading {padding:8px 8px 11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:750;color:var(--context-menu-muted)}
+.editor-context-section {border-top:1px solid var(--context-menu-border);padding:5px 0}
+.editor-context-section:first-of-type {border-top:0}
+.editor-context-section:last-child {padding-bottom:0}
+.editor-context-section-title {margin:3px 8px 6px;color:var(--context-menu-muted);font-size:9px;letter-spacing:1px;font-weight:750;text-transform:uppercase}
+.editor-context-items {display:flex;flex-direction:column;gap:1px}
+.editor-context-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.editor-context-align {grid-template-columns:repeat(3,minmax(0,1fr))}
+body.crystal-balanced #editorContextMenu button {
+  display:flex;align-items:center;gap:9px;width:100%;min-width:0;box-sizing:border-box;min-height:31px;
+  padding:7px 8px;margin:0;border:1px solid transparent;border-radius:7px;
+  background:transparent;color:var(--context-menu-ink);font:500 11px/1.3 Inter,system-ui,sans-serif;
+  box-shadow:none;text-align:left;cursor:pointer;white-space:normal;
+}
+body.crystal-balanced #editorContextMenu button>svg {width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--context-menu-muted)}
+body.crystal-balanced #editorContextMenu button>span {flex:1;min-width:0}
+body.crystal-balanced #editorContextMenu button>kbd {flex:none;white-space:nowrap;font:9px/1.3 Inter,system-ui,sans-serif;color:var(--context-menu-muted);margin-left:8px}
+body.crystal-balanced #editorContextMenu button:hover:not(:disabled),body.crystal-balanced #editorContextMenu button:focus-visible {background:var(--context-menu-hover);outline:none}
+body.crystal-balanced #editorContextMenu button:focus-visible {border-color:#6d96e38c}
+body.crystal-balanced #editorContextMenu button:disabled {opacity:.38;cursor:default}
+body.crystal-balanced #editorContextMenu .editor-context-grid>button {gap:6px;padding:7px 6px;font-size:10px}
+body.crystal-balanced #editorContextMenu .editor-context-align>button {justify-content:center;gap:4px;padding:7px 4px}
+body.crystal-balanced #editorContextMenu .editor-context-align>button>span {display:none}
+body.crystal-balanced #editorContextMenu .editor-context-align>button>svg {width:18px;height:18px}
+body.crystal-balanced #editorContextMenu .context-delete {color:#b74643}
+body.crystal-balanced #editorContextMenu .context-delete>svg {color:inherit}
+html[data-theme=dark] body.crystal-balanced #editorContextMenu {
+  --context-menu-bg:#272a31;--context-menu-ink:#e7ecf5;--context-menu-muted:#a7b3c6;
+  --context-menu-border:#abb9d22b;--context-menu-hover:#373e4d;
+}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced #editorContextMenu {
+  --context-menu-bg:#282a2e;--context-menu-ink:#e5e8ef;--context-menu-muted:#aeb6c4;
+  --context-menu-border:#b7c1d528;--context-menu-hover:#373a42;
+}
+html[data-theme=dark] body.crystal-balanced #editorContextMenu button {background:transparent;color:var(--context-menu-ink);border-color:transparent}
+html[data-theme=dark] body.crystal-balanced #editorContextMenu button:hover:not(:disabled),html[data-theme=dark] body.crystal-balanced #editorContextMenu button:focus-visible {background:var(--context-menu-hover)}
+html[data-theme=dark] body.crystal-balanced #editorContextMenu .context-delete {color:#f2a6a2}
+@media(max-height:650px) {.editor-context-menu{width:264px}.editor-context-section{padding:4px 0}body.crystal-balanced #editorContextMenu button{min-height:28px;padding-top:5px;padding-bottom:5px}}

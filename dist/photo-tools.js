@@ -1,0 +1,29 @@
+(async()=>{
+ const E=window.UnesEditor,P=window.UnesPro;await E.ready;const $=s=>document.querySelector(s);let busy=false;
+ const menu=document.createElement('details');menu.id='photoTools';menu.className='toolbar-menu';menu.innerHTML=`<summary>Color y fondo</summary><div class="toolbar-popover pro-popover">
+ <label>Brillo <output id="photoBrightnessValue">100%</output><input id="photoBrightness" type="range" min="0" max="200" value="100"></label>
+ <label>Contraste <output id="photoContrastValue">100%</output><input id="photoContrast" type="range" min="0" max="200" value="100"></label>
+ <label>Saturación <output id="photoSaturationValue">100%</output><input id="photoSaturation" type="range" min="0" max="200" value="100"></label>
+ <button id="removePhotoBackground">Quitar fondo · local</button><div class="photo-reset-actions" role="group" aria-label="Restaurar fotografía"><button id="resetPhotoAdjustments" title="Restablecer brillo, contraste y saturación">Restablecer color</button><button id="restorePhotoBackground" title="Recuperar el fondo conservando los ajustes de color">Restaurar fondo</button><button id="restoreOriginalPhoto" title="Recuperar la foto completa y restablecer color y encuadre">Recuperar original</button></div>
+ <small id="photoToolStatus" role="status">Conserva la foto original. El recorte se procesa en este equipo.</small></div>`;
+ $('#toolsPhoto').append(menu);menu.open=true;
+ const background=document.createElement('details');background.id='backgroundTools';background.className='toolbar-menu';background.innerHTML='<summary>Quitar fondo</summary><div class="toolbar-popover pro-popover"></div>';const backgroundBody=background.lastElementChild;for(const selector of ['#removePhotoBackground','.photo-reset-actions','#photoToolStatus'])backgroundBody.append(menu.querySelector(selector));$('#toolsPhoto').append(background);
+
+ const selected=()=>{const l=E.selected();return E.selection().length===1&&l?.type==='image'&&!l.qr?l:null};
+ function sync(){const l=selected();menu.hidden=background.hidden=!l;[...menu.querySelectorAll('input,button'),...background.querySelectorAll('input,button')].forEach(el=>el.disabled=!l||l.locked||busy);if(!l)return;for(const key of ['brightness','contrast','saturation']){const id='photo'+key[0].toUpperCase()+key.slice(1),v=l.adjustments?.[key]??100;$('#'+id).value=v;$('#'+id+'Value').textContent=v+'%'}$('#restorePhotoBackground').disabled=!l.originalSrc||l.locked||busy;$('#removePhotoBackground').textContent=busy?'Procesando…':'Quitar fondo · local';}
+ function patch(value){const l=selected();if(l&&!l.locked)try{E.updateLayer(l.id,value)}catch(e){E.toast(e.message);sync()}}
+ for(const key of ['brightness','contrast','saturation']){const id='photo'+key[0].toUpperCase()+key.slice(1);$('#'+id).oninput=e=>{const l=selected();if(!l||l.locked)return;$('#'+id+'Value').textContent=e.target.value+'%';const a={brightness:100,contrast:100,saturation:100,...l.adjustments,[key]:Number(e.target.value)};const node=[...document.querySelectorAll('.design-layer')].find(n=>n.dataset.id===l.id)?.querySelector('img');if(node)node.style.filter=P.imageFilter({adjustments:a})};$('#'+id).onchange=e=>{const l=selected();if(l)patch({adjustments:{brightness:100,contrast:100,saturation:100,...l.adjustments,[key]:Number(e.target.value)}})}}
+ $('#resetPhotoAdjustments').onclick=()=>patch({adjustments:undefined});
+ $('#restorePhotoBackground').onclick=()=>{const l=selected();if(l?.originalSrc){patch({src:l.originalSrc,originalSrc:undefined});$('#photoToolStatus').textContent='Fondo original restaurado. Los ajustes de color se conservan.'}};
+ $('#restoreOriginalPhoto').onclick=()=>{const l=selected();if(l){patch({src:l.originalSrc||l.src,originalSrc:undefined,adjustments:undefined,crop:undefined});$('#photoToolStatus').textContent='Foto original recuperada, con color y encuadre restablecidos.'}};
+ function dataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('No se pudo leer la foto.'));reader.readAsDataURL(blob)})}
+ $('#removePhotoBackground').onclick=async()=>{const l=selected();if(!l||l.locked||busy)return;const startSrc=l.src;busy=true;sync();$('#photoToolStatus').textContent='Procesando en este equipo. Puede tardar hasta tres minutos…';try{
+  if(!window.UnesBackend?.available)throw Error('Inicia el servidor local para quitar el fondo. Los ajustes de color funcionan sin servidor.');
+  let source=l.originalSrc||l.src;if(!source.startsWith('data:')){const url=new URL(source,location.href);if(url.origin!==location.origin)throw Error('Importa primero la imagen a tu biblioteca.');const response=await fetch(url);if(!response.ok)throw Error('No se pudo leer la foto original.');source=await dataUrl(await response.blob())}
+  let result;if(window.UnesBackend.process){const job=await window.UnesBackend.process({kind:'remove-background',src:source},undefined,message=>{$('#photoToolStatus').textContent=message;});const response=await fetch(job.url);if(!response.ok)throw Error('No se pudo recuperar el recorte.');result={src:await dataUrl(await response.blob())};}else result=await window.UnesBackend.request('/images/remove-background','POST',{src:source},undefined,190000);
+  if(E.selected()!==l||l.src!==startSrc||l.locked){$('#photoToolStatus').textContent='Cambiaste de selección o de foto. El recorte no se aplicó.';return;}
+  if(!window.UnesCore.validSource(result.src)||!result.src.startsWith('data:image/png;'))throw Error('El motor no devolvió una imagen válida.');
+  E.updateLayer(l.id,{src:result.src,originalSrc:source});$('#photoToolStatus').textContent='Fondo eliminado. Puedes restaurarlo o deshacer el cambio.';E.toast('Fondo eliminado; original conservado.');
+ }catch(e){$('#photoToolStatus').textContent=e.message;E.toast(e.message)}finally{busy=false;sync()}};
+ window.addEventListener('unes:selection',sync);sync();
+})();

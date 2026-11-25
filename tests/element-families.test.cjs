@@ -1,0 +1,58 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{JSDOM}=require('jsdom');
+const Core=require('../dist/core.js'),Project=require('../dist/project-core.js'),{validate,createContentPacks}=require('../server/content-packs.cjs');
+const read=name=>fs.readFileSync(path.join(__dirname,'../dist',name),'utf8'),pack=()=>JSON.parse(read('packs/extended-families.json'));
+const empty=()=>({version:1,name:'Diseño existente',width:1600,height:1000,background:'#ffffff',layers:[],flow:[]});
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+const wait=async condition=>{for(let n=0;n<100;n++){if(condition())return;await new Promise(r=>setTimeout(r,10))}assert.fail('La operación no terminó')};
+test('Four additional families contain six editable native elements each and preserve insertion source',()=>{
+ const source=pack();validate(source);assert.equal(source.items.length,24);assert.deepEqual([...new Set(source.items.map(i=>i.category))],['Negocios','Tecnología','Naturaleza','Celebraciones']);
+ for(const category of ['Negocios','Tecnología','Naturaleza','Celebraciones'])assert.equal(source.items.filter(i=>i.category===category).length,6);
+ for(const item of source.items){assert.ok(item.tags.length>=3);assert.equal(item.configurable.color,true);assert.equal(item.configurable.size,true);assert.ok(item.palette.length>=3);assert.ok(item.document.layers.length>=3);assert.ok(item.document.layers.every(l=>['rect','circle','text'].includes(l.type)));const before=JSON.stringify(item.document),result=Project.insertComponent(empty(),item.document);assert.ok(Core.validProject(result.document));assert.equal(new Set(result.document.layers.map(l=>l.groupId)).size,1);assert.ok(result.document.layers.every(l=>!l.locked&&!l.positionLocked));assert.equal(JSON.stringify(item.document),before);}
+ assert.equal(JSON.parse(read('packs/creative-starter.json')).items.filter(i=>i.type==='element').length,18);
+});
+test('Pack cache reads a valid file once, detects same-size edits and projects safe family metadata',t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'unes-family-cache-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));const bundled=path.join(root,'bundled'),local=path.join(root,'local');fs.mkdirSync(bundled);const definition=pack();definition.items=definition.items.slice(0,1);const file=path.join(bundled,'pack.json');fs.writeFileSync(file,JSON.stringify(definition));const packs=createContentPacks({directory:local,bundled}),original=fs.readFileSync;let reads=0;
+ fs.readFileSync=function(name,...args){if(name===file)reads++;return original.call(this,name,...args)};t.after(()=>{fs.readFileSync=original});
+ const metadata=packs.list().items[0].items[0];assert.deepEqual(metadata.tags,definition.items[0].tags);assert.equal(metadata.family,definition.items[0].family);assert.equal(metadata.style,definition.items[0].style);assert.equal(metadata.configurable.size,true);assert.deepEqual(metadata.palette,definition.items[0].palette);packs.get(definition.id);packs.list();assert.equal(reads,1);
+ definition.version='1.0.1';fs.writeFileSync(file,JSON.stringify(definition));const later=new Date(Date.now()+3000);fs.utimesSync(file,later,later);assert.equal(packs.get(definition.id).version,'1.0.1');assert.equal(reads,2);assert.ok(Object.isFrozen(packs.get(definition.id).items[0].document));
+ definition.version='1.0.2';packs.install(definition);assert.equal(packs.get(definition.id).version,'1.0.2');fs.unlinkSync(path.join(local,definition.id+'.json'));assert.equal(packs.get(definition.id).version,'1.0.1');fs.unlinkSync(file);assert.throws(()=>packs.get(definition.id),/no encontrado/);
+});
+test('Metadata rejects invalid tags, colors and configuration while allowing legacy packages',()=>{
+ const original=pack();for(const patch of [{tags:'una etiqueta'},{tags:['x'.repeat(41)]},{palette:['javascript:alert(1)']},{configurable:{script:true}},{family:'x'.repeat(81)}]){const changed=structuredClone(original);Object.assign(changed.items[0],patch);assert.throws(()=>validate(changed));}
+ validate(JSON.parse(read('packs/creative-starter.json')));
+});
+async function fixture(lazy=true,thumbnailGate=null){
+ const source=pack(),dom=new JSDOM('<div id="panel-elements"><div class="panel-heading"></div><div class="element-grid"><button data-add="rect"></button><button data-add="circle"></button><button data-add="image"></button></div><button data-text-preset="title"></button><button data-text-preset="subtitle"></button><button data-text-preset="body"></button></div><div id="panel-templates"><div class="panel-heading"></div></div><dialog id="projectFilesDialog"><div class="file-heading"></div></dialog>',{url:'http://localhost',runScripts:'outside-only'}),w=dom.window;let current=empty(),selected=[],sourceCalls=0,thumbnailCalls=0,observer;w.structuredClone=structuredClone;w.UnesCore=Core;w.UnesProject=Project;w.URL.createObjectURL=()=> 'blob:test';w.URL.revokeObjectURL=()=>{};
+ if(lazy)w.IntersectionObserver=class{constructor(fn){this.fn=fn;this.nodes=new Set();observer=this}observe(node){this.nodes.add(node)}unobserve(node){this.nodes.delete(node)}disconnect(){this.nodes.clear()}show(node){this.fn([{target:node,isIntersecting:true}])}};
+ w.UnesEditor={ready:Promise.resolve(),document:()=>structuredClone(current),applyDocument:doc=>{current=doc},selectLayers:ids=>{selected=ids},toast(){},thumbnail:async()=>{thumbnailCalls++;if(thumbnailGate)await thumbnailGate;return new w.Blob(['thumbnail'],{type:'image/jpeg'})}};
+ const metadata=source.items.map(({document,...item})=>({...item,width:document.width,height:document.height,layers:document.layers.length}));
+ w.UnesBackend={available:true,ready:Promise.resolve(true),request:async url=>{if(url==='/content-packs')return {directory:'test',errors:[],items:[{id:source.id,name:source.name,version:source.version,items:metadata}]};if(url==='/assets')return {items:[]};if(url.startsWith('/content-packs/')){sourceCalls++;const id=url.split('/').at(-1);return {document:structuredClone(source.items.find(i=>i.id===id).document)}}throw Error(url)}};
+ w.fetch=async url=>({ok:true,json:async()=>url==='/icons/catalog.json'?JSON.parse(read('icons/catalog.json')):[]});w.eval(read('icon-library.js'));await settle();w.eval(read('content-packs-ui.js'));await settle();await w.UnesContent.ready;
+ return {w,source,$:s=>w.document.querySelector(s),click:s=>w.document.querySelector(s).click(),observer:()=>observer,current:()=>current,selection:()=>selected,calls:()=>({sourceCalls,thumbnailCalls}),close:()=>w.close()};
+}
+test('Shared element search finds family tags and accents, filters types and expands collections',async t=>{
+ const f=await fixture(),w=f.w;t.after(f.close);assert.equal(f.$('#packSearch').hidden,true);assert.equal(f.w.document.querySelectorAll('.pack-category').length,0);assert.equal(f.w.document.querySelectorAll('#packFamilies .pack-tile').length,6);assert.equal(f.calls().sourceCalls,0,'Offscreen icons do not load source documents');
+ const input=f.$('#iconSearch');input.value='tecnologia';input.dispatchEvent(new w.Event('input'));assert.equal(w.document.querySelectorAll('#packFamilies .pack-tile').length,6);input.value='hosting';input.dispatchEvent(new w.Event('input'));assert.equal(w.document.querySelectorAll('#packFamilies .pack-tile').length,1);assert.equal(f.$('#packFamilies .pack-tile').dataset.item,'servidor');
+ f.click('#clearElementFilters');f.click('#elementTypes [data-type="shape"]');assert.equal(f.$('.local-packs').hidden,true);f.click('#elementTypes [data-type="component"]');assert.equal(f.$('.local-packs').hidden,false);f.click('.pack-family-heading button');assert.ok(f.$('.pack-family-expanded'));assert.match(f.$('.pack-family-heading button').textContent,/compacta/);
+});
+test('Visible family thumbnails cache source reads; color and size insertion create native independent layers',async t=>{
+ const f=await fixture(),w=f.w;t.after(f.close);const button=f.$('#packFamilies .pack-tile');f.observer().show(button);await wait(()=>button.querySelector('img').hasAttribute('src'));assert.equal(f.calls().sourceCalls,1);assert.equal(f.calls().thumbnailCalls,1);
+ const old=JSON.stringify(f.source),item=w.UnesContent.items().find(i=>i.id==='tienda');await w.UnesContent.insert(item,{size:480,accent:'#ff0000'});assert.equal(f.calls().sourceCalls,1,'Insertion reuses the loaded definition');assert.ok(f.current().layers.some(l=>l.color==='#ff0000'));assert.ok(f.current().layers.some(l=>l.w===320));assert.equal(f.selection().length,f.current().layers.length);assert.equal(new Set(f.current().layers.map(l=>l.groupId)).size,1);assert.equal(JSON.stringify(f.source),old);assert.ok(Core.validProject(f.current()));
+ const ids=f.current().layers.map(l=>l.id);await w.UnesContent.insert(item,{size:120});assert.ok(f.current().layers.slice(ids.length).every(l=>!ids.includes(l.id)));assert.equal(JSON.stringify(f.source),old);
+});
+test('Family thumbnail fallback works without IntersectionObserver and stale filters do not duplicate entries',async t=>{
+ const f=await fixture(false);t.after(f.close);await wait(()=>f.calls().thumbnailCalls===6);assert.equal(f.calls().sourceCalls,6);f.click('#elementTypes [data-type=component]');await wait(()=>f.calls().thumbnailCalls===24);assert.equal(f.w.document.querySelectorAll('.pack-category').length,4);f.click('#clearElementFilters');await settle();assert.equal(f.calls().sourceCalls,24);assert.equal(f.w.document.querySelectorAll('#packFamilies .pack-tile').length,6);
+});
+
+test('A thumbnail completing during a filter repaint is reused by the current tile',async t=>{
+ let finish;const gate=new Promise(resolve=>{finish=resolve}),f=await fixture(true,gate);t.after(f.close);const first=f.$('#packFamilies .pack-tile');f.observer().show(first);await wait(()=>f.calls().thumbnailCalls===1);f.$('#packSize').dispatchEvent(new f.w.Event('change'));const current=f.$('#packFamilies .pack-tile');assert.notEqual(current,first);f.observer().show(current);finish();await wait(()=>current.querySelector('img').hasAttribute('src'));assert.equal(f.calls().thumbnailCalls,1);assert.equal(f.calls().sourceCalls,1);
+});
+
+test('Search stays above late-mounted tools and collections remain available after browsing',async t=>{
+ const f=await fixture(),w=f.w;t.after(f.close);const panel=f.$('#panel-elements'),component=w.document.createElement('details'),frames=w.document.createElement('details');component.id='componentStudio';frames.id='frameGallery';panel.prepend(component,frames);await settle();
+ assert.equal(f.$('#elementSavedSlot').contains(component),true);assert.equal(component.open,false);assert.equal(frames.hidden,true);assert.equal(f.$('.element-browser').firstElementChild.className,'element-navigation');assert.equal(f.$('#elementFilters').hidden,true);
+ f.click('#elementFilterToggle');assert.equal(f.$('#elementFilters').hidden,false);assert.equal(f.$('#elementFilterToggle').getAttribute('aria-expanded'),'true');f.click('#elementTypes [data-type=frame]');assert.equal(w.document.querySelectorAll('#iconGrid [data-insert^=frame-]').length,4);
+ f.click('#elementTypes [data-type=saved]');assert.equal(f.$('#elementSavedSlot').hidden,false);assert.equal(component.open,true);f.click('#elementBack');assert.equal(f.$('#elementSavedSlot').hidden,true);assert.equal(f.$('#packFamilies').isConnected,true);assert.equal(w.document.querySelectorAll('#packFamilies .pack-tile').length,6);
+ f.click('#browseElementFamilies');assert.equal(w.document.querySelectorAll('#packFamilies .pack-tile').length,24);assert.equal(f.$('#elementTypes [data-type=component]').getAttribute('aria-pressed'),'true');
+});

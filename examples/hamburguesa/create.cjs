@@ -1,0 +1,17 @@
+const fs=require('fs'),Core=require('../../dist/core.js');
+(async()=>{const base='http://127.0.0.1:8765/api';const session=await(await fetch(base+'/session')).json();const post=async(route,body)=>{const r=await fetch(base+route,{method:'POST',headers:{'Content-Type':'application/json','X-UNES-Token':session.token},body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());return r.json()};
+const source='data:image/png;base64,'+fs.readFileSync(__dirname+'/hamburguesa-ia.png').toString('base64');const asset=await post('/assets',{name:'Hamburguesa gourmet · IA transparente',data:source});
+const doc={version:1,name:'Hamburguesa · Tu próximo antojo',width:1080,height:1350,background:'#24110d',layers:[],flow:[]};let id=0;
+const add=(type,name,x,y,w,h,extra)=>doc.layers.push({id:'burger-'+(++id),type,name,x,y,w,h,opacity:1,visible:true,locked:false,...extra});
+const text=(name,value,x,y,w,h,size,color,font='Arial',weight=700)=>add('text',name,x,y,w,h,{text:value,fontSize:size,color,fontFamily:font,weight});
+add('rect','Franja superior',72,68,62,8,{color:'#ff7b2e',radius:4});text('Categoría','HAMBURGUESA GOURMET',155,51,800,45,27,'#ffe5bb');
+text('Titular superior','TU PRÓXIMO',68,142,950,132,103,'#fff0d5','Arial Black',900);
+text('Titular principal','ANTOJO.',65,265,950,185,158,'#ff8538','Arial Black',900);
+text('Subtítulo','Una mordida. Todas las ganas.',76,455,900,50,33,'#fff0d5');
+add('circle','Halo naranja',100,552,880,500,{color:'#db4b1f',opacity:.95});
+add('circle','Acento amarillo',909,512,31,31,{color:'#ffc870'});add('circle','Acento izquierdo',67,904,19,19,{color:'#ffab58'});
+add('image','Hamburguesa · Imagen IA',55,465,970,680,{src:asset.url,fit:'contain',shadow:{enabled:true,color:'#000000',opacity:.5,x:0,y:24,blur:40}});
+add('rect','Sello de sabor',773,1003,230,78,{color:'#ffca70',radius:39,rotation:-8});text('Texto del sello','¡QUÉ SABOR!',799,1022,190,42,26,'#321710','Arial Black',900);doc.layers.at(-1).rotation=-8;
+add('rect','Tarjeta de pedido',72,1153,936,104,{color:'#fff0d5',radius:23});text('Llamada a la acción','PÍDELA HOY',105,1179,500,58,44,'#321710','Arial Black',900);text('Flecha','→',889,1162,90,76,65,'#d94f21');
+text('Marca y contacto','TU MARCA  ·  TU CONTACTO',76,1282,930,37,23,'#e4baa0');
+if(!Core.validProject(doc))throw Error('Documento inválido');const record=await post('/projects',{document:doc});const portable=structuredClone(doc);portable.layers.find(l=>l.type==='image').src=source;fs.writeFileSync(__dirname+'/publicidad-editable.json',JSON.stringify(portable,null,2));fs.writeFileSync(__dirname+'/project.json',JSON.stringify({id:record.id,name:doc.name}));console.log(JSON.stringify({id:record.id,name:doc.name,layers:doc.layers.length}));})();

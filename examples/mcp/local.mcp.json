@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tecmi_designer": {
+      "command": "node",
+      "args": ["C:/ruta/Tecmilenio Designer-repo/mcp/server.mjs"],
+      "env": { "TECMI_MCP_URL": "http://127.0.0.1:8765" }
+    }
+  }
+}

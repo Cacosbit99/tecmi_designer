@@ -1,0 +1,81 @@
+/* Shared density and clear hierarchy; the canvas and document geometry stay unchanged. */
+.workspace{gap:10px;padding:0 12px 12px}
+.rail{width:66px;padding:8px 4px;gap:2px}
+.rail-item{min-height:52px;gap:4px}
+.rail-item span{font-size:18px}
+.panel-view{padding:16px 14px}
+.panel-heading{margin-bottom:14px}
+.panel-heading h2{font-size:20px;margin:4px 0 6px;letter-spacing:-.5px}
+.panel-heading p{margin:0;font-size:11px;line-height:1.45}
+.panel-heading .eyebrow{font-size:8px;letter-spacing:1.1px}
+.section-label.spaced{margin-top:16px}
+.element-grid{gap:7px}
+.element-grid button{min-height:78px;padding:9px 6px;border-radius:10px}
+.text-presets{gap:5px}
+.text-presets button{padding:9px 10px}
+.info-box,.tip-card{padding:11px;font-size:11px;line-height:1.45}
+.icon-library{margin-top:16px;padding-top:12px}
+.icon-categories{gap:4px;margin-top:8px}
+.icon-categories button{padding:5px 8px}
+.properties{gap:10px;padding:14px}
+.properties label{gap:5px;font-size:10px}
+.properties input,.properties select{min-height:32px;padding:7px 8px}
+.layer-row{padding:8px 10px;gap:8px}
+.layer-detail b{font-size:11px}
+.layer-detail small{font-size:10px}
+
+/* Reserve a compact toolbar so selecting a layer does not move the artboard. */
+#selectionToolbar{height:72px;min-height:72px;padding:5px 10px;gap:4px;flex-wrap:nowrap}
+#selectionToolbar .toolbar-style-row,#selectionToolbar .toolbar-action-row{min-height:28px;gap:5px}
+#selectionToolbar button,#selectionToolbar summary,#selectionToolbar select{min-height:28px;padding:5px 8px;font-size:11px}
+#selectionToolbar label{font-size:10px}
+#selectionToolbar .toolbar-popover{gap:8px;padding:12px;max-width:calc(100vw - 40px)}
+#selectionToolbar .toolbar-popover label{white-space:normal}
+#selectionToolbar .toolbar-popover button{min-height:32px}
+#selectionToolbar button:focus-visible,#selectionToolbar summary:focus-visible,
+#panel-tools button:focus-visible,#panel-tools summary:focus-visible{outline:2px solid #377beb;outline-offset:2px}
+
+/* Contextual tools use compact accordions and consistent label/value/range rows. */
+#panel-tools .panel-heading{margin-bottom:12px}
+#toolsSelectionHint{min-height:32px;color:#536c8c}
+#panel-tools #addQr{padding:9px 12px;margin:0 0 12px;min-height:34px;font-size:12px;text-align:left}
+#panel-tools .toolbar-menu{border-radius:10px;overflow:clip}
+#panel-tools .toolbar-menu>summary{display:flex;justify-content:space-between;align-items:center;min-height:38px;padding:9px 11px;font-size:12px;box-sizing:border-box}
+#panel-tools .toolbar-menu>summary:after{content:'⌄';color:#7086a2;font-size:15px;margin-left:8px}
+#panel-tools .toolbar-menu[open]>summary:after{transform:rotate(180deg)}
+#panel-tools .toolbar-popover{padding:10px;gap:9px}
+#panel-tools #toolsPhoto>.toolbar-menu+.toolbar-menu{margin-top:8px}
+#panel-tools .pro-controls{gap:8px;margin-top:8px}
+#photoTools .pro-popover>label,#photoBrush .pro-popover>label{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center;margin:0;font-size:11px;color:#385273}
+#photoTools .pro-popover>label input[type=range],#photoBrush .pro-popover>label input[type=range]{grid-column:1/-1;margin:0;min-height:24px;accent-color:#2867d7;cursor:pointer}
+#panel-tools output{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:#245fc7}
+#panel-tools .toolbar-popover button{padding:7px 9px;min-height:32px;font-size:11px;line-height:1.25}
+#panel-tools .toolbar-popover small{font-size:10px;line-height:1.4;max-width:none}
+.photo-reset-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.photo-reset-actions #restoreOriginalPhoto{grid-column:1/-1}
+.brush-session-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+#panel-tools .brush-modes{gap:4px;padding:3px;background:#edf3fc;border-radius:9px}
+#panel-tools .brush-modes button{border:0;background:transparent;min-height:30px}
+#panel-tools #brushStart:enabled{background:#245fd4;border-color:#245fd4;color:white}
+#panel-tools .brush-help{padding:7px 8px;border-radius:7px;background:#f2f6fc}
+#photoToolStatus,#brushStatus{display:block;min-height:28px;color:#536c8c}
+
+@media(min-width:1650px){
+ #selectionToolbar{height:48px;min-height:48px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+ #selectionToolbar .toolbar-style-row{flex:1;min-width:0}
+ #selectionToolbar .toolbar-action-row{flex-shrink:0}
+}
+@media(max-width:1050px){
+ #selectionToolbar button{font-size:11px}
+ #selectionToolbar .toolbar-action-row{flex-wrap:wrap;gap:4px}
+ #selectionToolbar{height:100px;min-height:100px}
+ #selectionToolbar summary{font-size:11px}
+ .workspace{padding:0 8px 8px;gap:8px}
+}
+@media(max-width:700px){
+ #selectionToolbar{padding:5px 7px}
+ #selectionToolbar #quickDuplicate,#selectionToolbar #quickFontWrap{display:flex}
+ #selectionToolbar .toolbar-style-row{max-width:100%}
+ .panel-view{padding:14px 12px}
+}
+.topbar{height:64px;margin:10px 12px 10px;padding:0 14px;gap:12px}.topbar .brand-approved{max-height:52px}.project-name{min-width:0}.project-name input{width:clamp(110px,14vw,180px);min-width:0}.project-name #saveState{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-actions{gap:6px}.properties label{margin:9px 0 5px}.properties textarea{min-height:64px}@media(max-width:1400px){.topbar .crystal-badge{display:none}}@media(max-width:700px){.topbar{height:62px;margin:8px;padding:0 8px;gap:6px}.project-name #saveState{display:none}}

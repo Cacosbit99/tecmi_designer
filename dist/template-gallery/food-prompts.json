@@ -1,0 +1,21 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "assets/comida-pizza.png",
+      "prompt": "Premium commercial food photography of a whole artisan margherita pizza with mozzarella, tomato and basil viewed from above. Single isolated food arrangement, genuinely transparent background, no table, no text, no logo. Entire food fully visible with safe margins. Realistic appetizing studio light, sharp textures. Square composition."
+    },
+    {
+      "file": "assets/comida-tacos.png",
+      "prompt": "Premium commercial food photography of three appetizing Mexican grilled beef tacos with onion cilantro and lime, neatly arranged. Single isolated food arrangement, genuinely transparent background, no table, no text, no logo. Entire food fully visible with safe margins. Realistic appetizing studio light, sharp textures. Square composition."
+    },
+    {
+      "file": "assets/comida-ensalada.png",
+      "prompt": "Premium commercial food photography of a colorful fresh salad bowl with greens avocado cherry tomatoes cucumber and chickpeas, three quarter overhead view. Single isolated food arrangement, genuinely transparent background, no table, no text, no logo. Entire food fully visible with safe margins. Realistic appetizing studio light, sharp textures. Square composition."
+    },
+    {
+      "file": "assets/comida-sushi.png",
+      "prompt": "Premium commercial food photography of a neat arrangement of salmon sushi rolls with avocado and sesame. Single isolated food arrangement, genuinely transparent background, no table, no text, no logo. Entire food fully visible with safe margins. Realistic appetizing studio light, sharp textures. Square composition."
+    }
+  ]
+}

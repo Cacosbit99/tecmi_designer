@@ -1,0 +1,26 @@
+/* View helpers are siblings of #layerSurface, outside every layer and export. */
+#safeAreaOverlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:9990;user-select:none}
+#safeAreaOverlay[hidden],#safeAreaOverlay [hidden]{display:none}
+.safe-area-boundary{position:absolute;border:1px dashed #a46cfa;box-shadow:0 0 0 20000px #a46cfa0d}
+.safe-area-center{position:absolute;display:block;border-color:#a46cfab8;border-style:dashed;border-width:0}
+.safe-area-center.vertical{left:50%;top:0;height:100%;border-left-width:1px}
+.safe-area-center.horizontal{left:0;top:50%;width:100%;border-top-width:1px}
+.safe-area-tool{position:relative;color:#34577e;font-size:11px}
+.safe-area-tool>summary{list-style:none;padding:6px 8px;border:1px solid transparent;border-radius:8px;white-space:nowrap;cursor:pointer;user-select:none}
+.safe-area-tool>summary::-webkit-details-marker{display:none}
+.safe-area-tool>summary:hover,.safe-area-tool[open]>summary{background:#ffffff80;border-color:#96b9e45c}
+.safe-area-tool[data-active=true]>summary{background:#7c65ed18;color:#6746bb;border-color:#9678df55}
+.safe-area-panel{position:absolute;top:calc(100% + 9px);right:0;width:min(300px,calc(100vw - 32px));z-index:10010;padding:16px;display:grid;gap:9px;background:#f2f7fff5;backdrop-filter:blur(24px);border:1px solid #c3d7edbd;border-radius:15px;box-shadow:0 12px 34px #1a3e682e;color:#34577e}
+.safe-area-panel label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;font-weight:600}
+.safe-area-panel label:not(.safe-area-toggle):has(select){display:grid;gap:6px}
+.safe-area-panel .safe-area-toggle{justify-content:flex-start}
+.safe-area-panel :is(input[type=range],select){width:100%;min-width:0;accent-color:#8062db}
+.safe-area-panel select{padding:7px;border:1px solid #9dbce061;border-radius:7px;background:#ffffffb8;color:inherit;font-size:11px}
+.safe-area-panel p,.safe-area-panel small{margin:0;line-height:1.55;font-size:10px;font-weight:400;opacity:.8}
+#safeAreaDimensions{font-size:10px;line-height:1.5;padding-top:7px;border-top:1px solid #9dbce044}
+html[data-theme=dark] .safe-area-tool{color:#c1d6ee}
+html[data-theme=dark] .safe-area-panel{background:#142a43f5;border-color:#80a7cc44;color:#d8e7fa}
+html[data-theme=dark] .safe-area-panel select{background:#213d59;color:#d8e7fa}
+html[data-theme=dark] .safe-area-tool>summary:hover,html[data-theme=dark] .safe-area-tool[open]>summary{background:#6998d11a}
+html[data-theme=dark] .safe-area-tool[data-active=true]>summary{background:#9573eb25;color:#d9c2ff}
+@media print{#safeAreaOverlay,.safe-area-tool{display:none!important}}

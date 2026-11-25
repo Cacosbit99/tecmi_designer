@@ -1,0 +1,72 @@
+/* One settings entry point; native controls and their state remain mounted. */
+body.crystal-balanced #projectSettingsMenu {
+  --settings-bg:#f8fbff;--settings-ink:#213c59;--settings-muted:#697e96;
+  --settings-border:#8ba5c62b;--settings-hover:#e9f0fb;--settings-accent:#3f6dbd;
+}
+body.crystal-balanced #projectSettingsMenu>summary {border-radius:9px;min-width:38px;width:38px;height:38px}
+body.crystal-balanced #projectSettingsMenu>summary svg {width:21px;height:21px;stroke-width:1.6}
+body.crystal-balanced #projectSettingsMenu>.project-command-panel {
+  width:318px;max-width:calc(100vw - 28px);padding:0 8px 8px;gap:0;
+  background:var(--settings-bg);color:var(--settings-ink);border:1px solid var(--settings-border);
+  box-shadow:0 16px 48px #102b5738;border-radius:14px;
+}
+#projectSettingsMenu .settings-menu-heading {display:flex;align-items:center;gap:9px;padding:16px 12px 13px;border-bottom:1px solid var(--settings-border);margin:0 0 2px}
+#projectSettingsMenu .settings-menu-heading>svg {width:20px;height:20px;color:var(--settings-accent)}
+#projectSettingsMenu .settings-menu-heading>h2 {font-size:14px;font-weight:750;line-height:1.3;margin:0;color:var(--settings-ink)}
+#projectSettingsMenu .settings-group {padding:11px 3px 8px;border-bottom:1px solid var(--settings-border)}
+#projectSettingsMenu .settings-group:last-child {border-bottom:0;padding-bottom:2px}
+#projectSettingsMenu .settings-group[hidden] {display:none!important}
+#projectSettingsMenu .settings-group>h3 {font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--settings-muted);margin:0 8px 5px}
+#projectSettingsMenu .settings-group-body {display:flex;flex-direction:column;gap:2px}
+#projectSettingsMenu #commandProjectInfo {margin:0;padding:0 8px 6px;border:0;font-size:10px;line-height:1.5;color:var(--settings-muted)}
+body.crystal-balanced #projectSettingsMenu .settings-group-body .project-command {
+  width:100%;justify-content:flex-start;text-align:left;gap:10px;
+  min-height:36px;height:auto;padding:9px 8px;margin:0;font-size:11px;line-height:1.3;
+  color:var(--settings-ink);background:transparent;border:1px solid transparent;
+  border-radius:8px;box-shadow:none;white-space:normal;
+}
+body.crystal-balanced #projectSettingsMenu .settings-group-body .project-command:hover {background:var(--settings-hover);border-color:transparent}
+#projectSettingsMenu .settings-group-body .project-command>svg {width:18px;height:18px;stroke-width:1.7;color:var(--settings-muted)}
+#projectSettingsMenu .settings-group-body .project-command>span {display:inline}
+body.crystal-balanced #projectSettingsMenu .appearance-controls {display:flex;flex-direction:column;gap:3px;margin:0;padding:0;border:0}
+body.crystal-balanced #projectSettingsMenu .settings-preference-row {display:flex;align-items:center;gap:10px;min-height:38px;padding:5px 8px;margin:0;font-size:11px;font-weight:600;color:var(--settings-ink)}
+#projectSettingsMenu .settings-preference-row>svg {width:18px;height:18px;color:var(--settings-muted)}
+#projectSettingsMenu .settings-preference-row>span {flex:1}
+body.crystal-balanced #projectSettingsMenu .appearance-controls select[data-ui-theme] {
+  min-width:112px;max-width:140px;width:112px;flex:none;margin:0;padding:7px 8px;height:32px;
+  font-size:11px;font-weight:500;background:var(--settings-hover);color:var(--settings-ink);
+  border:1px solid var(--settings-border);border-radius:7px;
+}
+body.crystal-balanced #projectSettingsMenu .appearance-controls [data-ui-smooth] {position:relative;flex:none;padding-right:48px}
+#projectSettingsMenu [data-ui-smooth]::after {content:'';position:absolute;right:10px;top:50%;transform:translateY(-50%);width:27px;height:15px;border-radius:12px;background:#a0aec0;box-shadow:inset 0 0 0 1px #0000000a}
+#projectSettingsMenu [data-ui-smooth]::before {content:'';position:absolute;right:23px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:#fff;z-index:1}
+#projectSettingsMenu [data-ui-smooth][aria-pressed=true]::after {background:#4475c6}
+#projectSettingsMenu [data-ui-smooth][aria-pressed=true]::before {right:12px}
+#projectSettingsMenu .settings-service-row {position:relative}
+#projectSettingsMenu .settings-service-row>svg {position:absolute;z-index:1;left:9px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--settings-muted);pointer-events:none}
+body.crystal-balanced #projectSettingsMenu #mcpEditorStatus {position:relative;padding-left:36px;padding-right:27px}
+#projectSettingsMenu #mcpEditorStatus::after {content:'';position:absolute;right:12px;top:50%;transform:translateY(-50%);width:6px;height:6px;background:#9ca8ba;border-radius:50%}
+#projectSettingsMenu #mcpEditorStatus[data-connected=true]::after {background:#27a379}
+#projectSettingsMenu .settings-connection {display:flex;align-items:flex-start;gap:8px;padding:9px 8px 3px;color:var(--settings-muted);font-size:10px;line-height:1.5}
+#projectSettingsMenu .settings-connection>svg {width:14px;height:14px;margin-top:1px;stroke:#269a78}
+body.crystal-balanced #projectSettingsMenu #desktopConnection {display:block;flex:1;min-width:0;max-width:none;margin:0;padding:0;font-size:10px;line-height:1.5;color:var(--settings-muted);border:0;background:transparent;white-space:normal}
+body.crystal-balanced #projectSettingsMenu #desktopConnection.file-connection-offline {color:#b98743}
+body.crystal-balanced #projectSettingsMenu :is(button,select,summary):focus-visible {outline:2px solid #83a8f0;outline-offset:2px}
+/* Keep Graphite's high-specificity component palette off this interface-only panel. */
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu {
+  --settings-bg:#25282f;--settings-ink:#e5eaf3;--settings-muted:#a6b2c5;
+  --settings-border:#a5b6cd24;--settings-hover:#343b48;--settings-accent:#9bbcff;
+}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced #projectSettingsMenu {
+  --settings-bg:#27292e;--settings-ink:#e7e9ee;--settings-muted:#b0b7c4;
+  --settings-border:#b4bdcf24;--settings-hover:#35383f;--settings-accent:#a6dbe0;
+}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu>.project-command-panel {background:var(--settings-bg);color:var(--settings-ink);border-color:var(--settings-border)}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu :is(h2,h3,.settings-preference-row,.project-command) {color:var(--settings-ink)}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu :is(.settings-group>h3,#commandProjectInfo) {color:var(--settings-muted)}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu .appearance-controls select[data-ui-theme] {background:var(--settings-hover);color:var(--settings-ink);border-color:var(--settings-border)}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu .appearance-controls [data-ui-smooth] {background:transparent;border-color:transparent;color:var(--settings-ink)}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu .appearance-controls [data-ui-smooth]:hover {background:var(--settings-hover)}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu .settings-group-body .project-command {background:transparent;border-color:transparent;color:var(--settings-ink)}
+html[data-theme=dark] body.crystal-balanced #projectSettingsMenu .settings-group-body .project-command:hover {background:var(--settings-hover)}
+@media(max-width:600px) {body.crystal-balanced #projectSettingsMenu>.project-command-panel {width:auto;max-height:calc(100vh - 124px)}}

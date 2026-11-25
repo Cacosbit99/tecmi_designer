@@ -1,0 +1,50 @@
+/* Graphite is an interface palette on top of the existing dark mode.
+   Keep artwork, thumbnails, color swatches and the approved logo unchanged. */
+html[data-theme=dark][data-palette=graphite]{
+ --ink:#eceef1;--muted:#b1b4bc;--line:#73778045;
+ --glass:#24262bed;--glass-soft:#303238cc;--shadow:0 12px 36px #0004;
+ background:#17181b;color-scheme:dark;
+}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced{
+ --shell-ink:#eceef1;--shell-muted:#b1b4bc;--shell-edge:#777b8440;
+ --shell-shadow:0 8px 24px #0002,inset 0 1px 0 #ffffff08;
+ background:radial-gradient(ellipse at 4% 3%,#303237,transparent 58%),linear-gradient(125deg,#1a1b1f,#202125);
+ color:var(--shell-ink);
+}
+html[data-theme=dark][data-palette=graphite] body:before{opacity:.025}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.topbar,.rail,.library-panel,.inspector,.home-header,.home-sidebar){background:linear-gradient(135deg,#27292ded,#222428f5);border-color:var(--shell-edge)}
+html[data-theme=dark][data-palette=graphite][data-smooth=true] .crystal-balanced :is(.topbar,.rail,.library-panel,.inspector,.home-header,.home-sidebar){background:#24262a}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced #stageWrap{background:radial-gradient(ellipse at 45% 15%,#303237,transparent 72%),linear-gradient(140deg,#1c1d20,#202125);box-shadow:inset 0 1px 0 #ffffff05}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.editor,.editor-toolbar,.stage-footer,.canvas-context,#projectPages,#selectionToolbar,.inspector-tabs){background:#232529cc;border-color:#73778033;color:#e0e2e7}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.panel-heading h2,.inspector-heading,.layer-detail b,.panel-shelf-heading h3,.home-intro h1,.home-section-heading h2,.home-project-title,.home-template-card h3,.ai-card h3,.studio-tile b){color:#eceef1}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.eyebrow,.section-label,.panel-heading p,.layer-detail small,.properties label,.property-empty,.inspector-context,.server-note,.studio-note,.home-intro p,.home-card>p,.home-template-card>p,.home-sidebar>p,.home-section-heading p,.home-overview span,.home-tools button,.layers-hint,#saveState,#canvasDimensions,.rail-item,.projects-status,.panel-result-bar p){color:#b1b4bc}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(button,summary,select,input,textarea):not(#artboard *){color:#dce0e6}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(input:not([type=color]):not([type=range]):not([type=checkbox]),select,textarea):not(#artboard *){background:#1c1e22;border-color:#73778066;color:#e3e6eb}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.btn,.icon-btn,#studioAiShortcut,#selectionToolbar button,#selectionToolbar summary,.appearance-controls button,.appearance-controls select,.studio-tile,.studio-actions button,.studio-controls,.server-row,.server-list button,.ai-card,.ai-scene-planner,.design-tools,.element-grid>button,.element-grid-results>button,.preset-list button,.project-buttons button,.text-presets button,.layer-actions button,.inspector-heading span,.tool-unavailable,.panel-search,.panel-filter-button,.tool-quick-card,.tool-category-card,.panel-effect-tile,.asset-gallery-card,.brand-identity-card,.brand-type-card,.brand-kit-controls,.project-design-card,.project-process-card,.project-system-card,.projects-document-tools,.catalog-results article){background:#2b2d32;border-color:#73778044;box-shadow:none;color:#e1e4ea}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.toolbar-popover,dialog,.modal,.canvas-module-panel,.ai-workbench.is-studio,.ai-reference,.ai-result,.ai-prompt-result,.ai-workbench-controls,.project-card-menu,.asset-card-menu,.home-more-list){background:#292b30f7;border-color:#73778066;color:#e3e6eb}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.toolbar-popover label,dialog p,dialog label,.modal p,.modal h2,.connection-row,.connection-row span){color:#c1c5ce}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.rail-item.active,.layer-row.selected,.inspector-tabs button.active,.home-sidebar nav button.active){background:#35494e;border-color:#72d5de66;color:#cdf7fa}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.btn.primary,.home-categories button[aria-pressed=true],.catalog-types button[aria-pressed=true],.icon-categories button[aria-pressed=true],.design-tools button[aria-pressed=true],.canvas-selection-tools button[aria-pressed=true],[data-ui-smooth][aria-pressed=true]){background:#315e66;border-color:#6dcfda88;color:#ecfcfd}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.panel-type-tabs button[aria-pressed=true],.tool-quick-card:hover,.tool-category-card:hover){color:#9ce9ed;border-color:#71d5df85;background:#303d42}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.home-intro,.home-overview button,.home-card,.home-template-card){background:linear-gradient(135deg,#303237,#292b30);border-color:#73778044;color:#eceef1}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.home-template-preview,.studio-preview,.provider-preview,.home-categories button,.home-sidebar nav button){background:#27292e;color:#c7ccd5;border-color:#73778044}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced .home-intro:after{background:radial-gradient(ellipse,#82a8ad20,transparent 68%);opacity:.3}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.canvas-module>summary,.canvas-command-right button,.canvas-module-panel>button,.canvas-selection-tools>button,.project-design-body>select,.project-design-actions>button,.project-design-actions summary,.project-card-menu button,.brand-kit-controls select,.brand-kit-controls button,.catalog-results article button){background:#303238;color:#e0e4ea;border-color:#73778055}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced .canvas-module[open]>summary{background:#35494e;color:#cdf7fa;border-color:#70ced775}
+html[data-theme=dark][data-palette=graphite] .canvas-modular :is(.canvas-context,.canvas-module-panel) :is(input:not([type=range]):not([type=color]):not([type=checkbox]),select){background:#222429!important;color:#e3e6eb!important;border-color:#73778066!important}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.canvas-context-kind,.mcp-editor-status,.inspector-heading span){background:#34373d;color:#c3c9d4;border-color:#73778055}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.project-design-cover,.project-background-export){background:linear-gradient(135deg,#36393f,#2c3136)!important;color:#c6eef1!important}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced .canvas-zoom-controls #canvasZoom{accent-color:#75ccd6}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.canvas-zoom-controls #zoomLabel,.canvas-footer-left .canvas-module-panel>span){color:#b1b4bc}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced .canvas-module-panel #safeAreaTool .safe-area-panel{background:transparent}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.toolbar-menu,.canvas-module-panel .toolbar-menu){border-color:#73778044;background:#2c2f3455}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced ::placeholder{color:#9297a2}
+html[data-theme=dark][data-palette=graphite] .crystal-balanced :focus-visible{outline:2px solid #8adbe3;outline-offset:3px}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced :is(.element-navigation,.panel-navigation){background:#24262af5}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced #panel-elements :is(.icon-search-label,.element-search-row>button,.element-suggestions button,.element-grid-results>.element-tile,.pack-tile){background:#2b2d32;border-color:#73778044;color:#e1e4ea}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced #panel-elements .element-grid-results>.element-tile:hover{background:#363e43;border-color:#72cbd3}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced #panel-elements #elementTypes button{background:transparent;color:#b1b4bc;border-color:transparent}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced :is(#panel-elements #elementTypes button[aria-pressed=true],.sidebar-browser-panel .panel-type-tabs>button[aria-pressed=true]){color:#9ce9ed;border-bottom-color:#72cbd3}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced .sidebar-browser-panel :is(.panel-search-row>button,.effect-face){background:#303238;color:#e1e4ea;border-color:#73778044}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced :is(.layer-row.layer-block,.layer-group-block,.layer-block-tools button,.layer-block-name){background:#2c2f34;color:#e1e4ea;border-color:#73778044}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced :is(.layer-block.selected,.layer-group-block.selected){background:#35494e!important;border-color:#72d5de66;color:#cdf7fa}

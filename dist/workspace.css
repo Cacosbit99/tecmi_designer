@@ -1,0 +1,58 @@
+.server-list{display:grid;gap:9px;margin-top:12px;padding-bottom:12px}
+.server-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px;border:1px solid #ffffffc4;border-radius:10px;background:#ffffff65}
+.server-row>span{flex:1 1 100%;font-size:11px;overflow-wrap:anywhere;color:#23436a}
+.server-row img{width:64px;height:48px;object-fit:contain}
+.server-list button,.server-list input,.panel-view>button{border:1px solid #dce6f3;border-radius:8px;padding:8px;background:#ffffffa6;color:#23436a;font-size:11px}
+.server-list input{width:100%;min-width:0}
+.server-note{font-size:11px;line-height:1.6;color:#56708e}
+.app[hidden],#homeView[hidden]{display:none!important}
+#homeView{height:100vh;overflow:auto;color:#183553;font-family:Inter,sans-serif}
+.home-header{display:flex;align-items:center;gap:30px;margin:16px;padding:16px 28px;background:#ffffffa6;border:1px solid white;border-radius:20px}
+.home-header img{width:132px;height:65px;object-fit:contain}
+.home-header nav{display:flex;gap:10px;flex:1}
+.home-header button,.home-tools button,.home-card-actions button,.home-card-actions select{border:1px solid #dce6f3;padding:10px 14px;border-radius:10px;background:#ffffff9c;color:#23436a;cursor:pointer}
+.home-header button.active{background:#2563eb;color:white}
+.home-body{max-width:1360px;margin:auto;padding:30px 40px 70px}
+.home-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.home-intro h1{font-size:36px;letter-spacing:-1px;margin:8px 0 12px}
+.home-intro p{font-size:14px;color:#53708d}
+.home-tools{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.home-tools input,.home-tools select{border:1px solid #ffffff;border-radius:12px;padding:14px;background:#ffffff99;color:#23436a}
+.home-tools input{flex:1;min-width:200px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.home-card{overflow:hidden;border:1px solid #ffffffdd;background:#ffffff94;border-radius:18px;box-shadow:0 10px 30px #184cba0b}
+.home-preview{height:170px;padding:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#e9f1fb}
+.home-preview>span{color:white;font-size:24px;font-weight:800;white-space:pre-line;overflow:hidden;max-height:140px;text-shadow:0 1px 8px #0008}
+.home-preview img,.home-preview video{width:100%;height:100%;object-fit:contain}
+.home-card h2{font-size:16px;margin:18px 18px 8px;overflow-wrap:anywhere}
+.home-card>p{font-size:12px;line-height:1.6;color:#536e8d;margin:0 18px 16px}
+.home-card-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
+.home-card-actions button,.home-card-actions select{font-size:11px;padding:8px}
+.home-card-actions ul{padding-left:16px;font-size:12px;line-height:1.8}
+.provider-preview{height:80px;font-size:18px;font-weight:700;color:#2b62b9}
+#homeStatus{font-size:13px;color:#774f25;white-space:pre-wrap}
+.home-empty{line-height:1.8;color:#536e8d}
+@media(max-width:700px){.home-header{gap:12px;padding:12px;flex-wrap:wrap}.home-header nav{order:3;flex:1 1 100%;overflow:auto}.home-header img{width:95px}.home-body{padding:20px}.home-intro{align-items:flex-start;flex-direction:column}.home-intro h1{font-size:28px}.home-grid{grid-template-columns:1fr}.top-actions #homeButton{display:inline-block}}
+
+/* Advertising studio: native editable layers, matching the existing glass UI. */
+.brand-approved{background:transparent!important;border:0!important;box-shadow:none!important}
+.approved-logo-card img{background:transparent}
+.flyer-studio{margin-bottom:26px}.flyer-studio p{font-size:12px;line-height:1.6;color:#5d7191}
+.flyer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.flyer-card{border:1px solid #ffffff;border-radius:13px;padding:7px;background:#ffffff8c;text-align:left;color:#29456c;overflow:hidden}
+.flyer-card>span:last-child{display:block;font-size:10px;font-weight:700;padding:9px 2px;line-height:1.4}
+.flyer-preview{display:block;aspect-ratio:4/5;border-radius:8px;position:relative;padding:13px 9px;overflow:hidden}
+.flyer-preview b{position:relative;z-index:1;font-size:17px;white-space:pre-line;line-height:1.05;letter-spacing:-.7px}
+.flyer-preview i{display:block;position:absolute;width:76%;height:39%;bottom:13%;right:10%;border-radius:35% 12% 40% 8%}
+.flyer-dialog{width:min(760px,94vw);max-height:90vh;overflow:auto;border:1px solid #fff;border-radius:24px;background:#f3f6ff;color:#19375d;padding:26px;box-shadow:0 24px 90px #172c5945}
+.flyer-dialog::backdrop{background:#13234070;backdrop-filter:blur(5px)}
+.flyer-dialog header{display:flex;align-items:center;justify-content:space-between}.flyer-dialog h2{margin:5px 0 12px}.flyer-dialog small{font-weight:800;letter-spacing:1px;color:#607ca0}
+.flyer-dialog p{line-height:1.6;color:#5b7191}.flyer-dialog label{display:block;font-size:12px;font-weight:700;margin:12px 0}
+.flyer-dialog textarea,.flyer-dialog select{display:block;width:100%;padding:12px;border:1px solid #cad8ee;border-radius:10px;margin-top:8px;color:#1b385f;background:#fff}
+.flyer-dialog textarea{resize:vertical;line-height:1.5}.flyer-dialog #flyerCode{font-family:Consolas,monospace;font-size:12px;tab-size:2;margin-bottom:12px}
+.flyer-controls{display:flex;gap:12px;flex-wrap:wrap}.flyer-controls label{flex:1;min-width:200px}
+.flyer-dialog .flyer-check{display:flex;gap:8px;align-items:center}.flyer-dialog details{border-top:1px solid #cad8ee;margin-top:20px;padding-top:18px}.flyer-dialog summary{cursor:pointer;font-weight:700}
+#closeFlyerStudio{border:0;background:transparent;font-size:24px;color:#46658b}#flyerStatus{min-height:22px;font-weight:600}
+.flyer-preview b{font-size:12px;letter-spacing:-.35px;overflow-wrap:anywhere;line-height:1.15}
+.app.flyer-focus .flow-area{display:none}
+@media(max-width:780px){#flyerFocus{font-size:10px;padding:0 7px}}

@@ -1,0 +1,51 @@
+name: Integrate Windows installer into main
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/integrate-installer.yml'
+permissions:
+  contents: write
+concurrency:
+  group: integrate-windows-installer
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download published installer and verify SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version package.json)"
+          installer="Tecmilenio-Designer-${version}-Windows-x64-Setup.exe"
+          tmp="$(mktemp -d)"
+          gh release download "v$version" --repo "$GITHUB_REPOSITORY" --pattern "$installer" --pattern release-manifest.json --dir "$tmp"
+          expected="$(jq -er '.installer.sha256' "$tmp/release-manifest.json")"
+          [[ "$(jq -r '.installer.name' "$tmp/release-manifest.json")" == "$installer" ]]
+          printf '%s  %s\n' "$expected" "$tmp/$installer" | sha256sum --check
+          mkdir -p Instalador
+          mv "$tmp/$installer" Instalador/
+          mv "$tmp/release-manifest.json" Instalador/
+          echo "INSTALLER=$installer" >> "$GITHUB_ENV"
+      - name: Commit the actual executable via Git LFS
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs track 'Instalador/*.exe'
+          git add .gitattributes "Instalador/$INSTALLER" Instalador/release-manifest.json
+          git show ":Instalador/$INSTALLER" | head -c 200 | grep -q 'https://git-lfs.github.com/spec/v1'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Add verified Windows installer to Instalador via Git LFS"
+            git push origin HEAD:main
+          fi

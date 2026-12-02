@@ -1,0 +1,26 @@
+{
+  "product": "Tecmilenio Designer",
+  "version": "1.5.0",
+  "platform": "win32",
+  "architecture": "x64",
+  "distribution": "internal-unsigned",
+  "bundledMcpDependencies": 3,
+  "bundledTemplates": 69,
+  "bundledContentPacks": 7,
+  "verifiedEditorResources": 175,
+  "runtime": {
+    "version": "24.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "sha256": "86fc4785327db5f5c7558dc6156c543b433c313e813a222e088086222ab4afa6",
+    "source": "https://nodejs.org/dist/v24.22.3/"
+  },
+  "installer": {
+    "name": "Tecmilenio-Designer-1.5.0-Windows-x64-Setup.exe",
+    "bytes": 401133173,
+    "sha256": "606ae3bc557a661bffbdf7966c82b6f81565d902be1bfcadee81b7d1f7cbe84d"
+  },
+  "privateDataIncluded": false,
+  "imageBackgroundRuntime": "external-configurable",
+  "verified": "2026-12-02T14:37:13.048Z"
+}

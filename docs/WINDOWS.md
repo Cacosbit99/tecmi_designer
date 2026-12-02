@@ -1,6 +1,6 @@
 # Tecmilenio Designer para Windows
 
-La aplicación conserva el editor Crystal Glass y ejecuta su propio servidor Node/SQLite en `127.0.0.1`. El instalador x64 incluye Electron y Node; no requiere instalar Node ni abrir una terminal para diseñar. Esta compilación es interna y no está firmada digitalmente.
+La aplicación conserva el editor Crystal Glass y ejecuta su servidor Node/SQLite en `127.0.0.1`. El [instalador para Windows 10 y 11 de 64 bits](../Instalador/README.md) selecciona x64 o ARM64 e incluye Electron y Node.js de esa arquitectura. Funciona sin conexión una vez descargado. Esta compilación se distribuye sin firma digital.
 
 ## Archivos que puedes conservar y modificar
 
@@ -67,6 +67,7 @@ Desde la raíz del repositorio, con Node 24:
 
 ```powershell
 npm ci
+npm ci --prefix mcp
 npm test
 npm run test:smoke
 npm run desktop
@@ -74,7 +75,9 @@ npm run desktop:build
 npm run desktop:verify
 ```
 
-`desktop:prepare` copia el Node de desarrollo y su licencia al runtime. `desktop:build` produce el instalador NSIS en `desktop-release/`; `desktop:verify` genera un manifiesto con tamaño, versión y SHA-256 y comprueba que el paquete no incluya datos, secretos ni entornos Python. Estos directorios generados se excluyen de Git.
+`desktop:prepare` obtiene el ejecutable oficial de Node.js para la arquitectura de desarrollo y lo valida con SHA-256. `desktop:build` prepara los runtimes x64 y ARM64 y genera un único instalador NSIS en `desktop-release/`. `desktop:verify` comprueba las arquitecturas de Electron y Node.js, compara los recursos de ambos paquetes con el repositorio y registra el tamaño y el SHA-256 del instalador. Los directorios de compilación se excluyen de Git.
+
+GitHub Actions instala y abre el editor en Windows x64 y Windows 11 ARM64 antes de publicar el mismo ejecutable en Releases.
 
 Para convertir todos los diseños de una carpeta de respaldo verificada en archivos `.tecmi` independientes y un catálogo de control editable:
 

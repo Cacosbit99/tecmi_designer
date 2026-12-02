@@ -12,6 +12,7 @@ const Development=require('./local-development.cjs');
 const Updates=require('./local-updates.cjs');
 const MCP=require('./mcp.cjs');
 
+const runtime=app.isPackaged?path.join(process.resourcesPath,'runtime','node.exe'):path.join(__dirname,'runtime',process.arch,'node.exe');
 const closeSmoke=process.argv.includes('--desktop-close-smoke');
 const smoke=process.argv.includes('--desktop-smoke')||closeSmoke;
 if(smoke&&process.env.UNES_DESKTOP_TEST_PROFILE)app.setPath('userData',path.resolve(process.env.UNES_DESKTOP_TEST_PROFILE));
@@ -45,10 +46,9 @@ async function log(text){try {const file=path.join(profile,'desktop.log');if((aw
 async function startService() {
   const base=config.useLocalProject?await Development.validateRoot(config.localProjectRoot):(app.isPackaged?path.join(process.resourcesPath,'service'):path.resolve(__dirname,'..'));
   activeSourceRoot=config.useLocalProject?base:(app.isPackaged?null:base);
-  const runtime=app.isPackaged?path.join(process.resourcesPath,'runtime','node.exe'):path.join(__dirname,'runtime','node.exe');
   const manifest=JSON.parse(await fs.readFile(path.join(path.dirname(runtime),'manifest.json'),'utf8'));
   const digest=createHash('sha256').update(await fs.readFile(runtime)).digest('hex');
-  if(digest!==manifest.sha256)throw Error('El motor local está incompleto. Reinstala Tecmilenio Designer sin borrar tus datos.');
+  if(digest!==manifest.sha256||manifest.platform!==process.platform||manifest.arch!==process.arch)throw Error('El motor local está incompleto o es incompatible. Reinstala Tecmilenio Designer sin borrar tus datos.');
   const env={...process.env,UNES_APP_VERSION:app.getVersion(),TECMI_DATA_DIR:path.join(profile,'data'),UNES_BACKUP_DIR:config.backupDirectory,UNES_CONTENT_DIR:path.join(profile,'content-packs'),UNES_DESKTOP_PORT:String(config.port),UNES_DESKTOP_STABLE_ORIGIN:config.port?'1':'0',UNES_IMAGE_PYTHON:config.imagePython||'',U2NET_HOME:config.imageModelDirectory,UNES_RENDER_EXECUTABLE:process.execPath,UNES_RENDER_ENTRY:app.isPackaged?'':path.join(__dirname,'render-worker.cjs'),NODE_ENV:'production'};
   delete env.NODE_OPTIONS;delete env.ELECTRON_RUN_AS_NODE;
   const child=spawn(runtime,[path.join(base,'desktop','sidecar.cjs')],{cwd:profile,env,windowsHide:true,stdio:['ignore','pipe','pipe','ipc']});service=child;
@@ -117,7 +117,7 @@ async function prepareLocalUpdate(expected){
 function registerBridge() {
   handle('unes:check-local-update',updateStatus);
   handle('unes:apply-local-update',prepareLocalUpdate);
-  handle('unes:mcp-configuration',()=>MCP.configuration({origin,runtime:app.isPackaged?path.join(process.resourcesPath,'runtime','node.exe'):path.join(__dirname,'runtime','node.exe'),directory:activeSourceRoot?path.join(activeSourceRoot,'mcp'):path.join(process.resourcesPath,'mcp')}));
+  handle('unes:mcp-configuration',()=>MCP.configuration({origin,runtime,directory:activeSourceRoot?path.join(activeSourceRoot,'mcp'):path.join(process.resourcesPath,'mcp')}));
   handle('unes:local-development',()=>({enabled:config.useLocalProject,root:config.localProjectRoot,contentDirectory:path.join(profile,'content-packs'),version:app.getVersion()}));
   handle('unes:choose-local-development',async()=>{const selected=await chooseFolder('Vincular código fuente de Tecmilenio Designer · Se aplicará al reiniciar');if(!selected)return null;const root=await Development.validateRoot(selected),previous={...config};config.localProjectRoot=root;config.useLocalProject=true;try{await saveSettings();}catch(error){config=previous;throw error;}return {root,requiresRestart:true};});
   handle('unes:disable-local-development',async()=>{const previous=config.useLocalProject;config.useLocalProject=false;try{await saveSettings();}catch(error){config.useLocalProject=previous;throw error;}return {requiresRestart:true};});
@@ -196,7 +196,7 @@ async function start() {
     const health=await (await fetch(origin+'/api/health')).json();
     const renderer=await window.webContents.executeJavaScript('({bridge:window.UnesDesktop?.available===true,node:typeof window.require,crystal:!!document.querySelector(".editor"),settings:!!document.querySelector("#projectSettingsMenu"),context:!!document.querySelector(".context-floating-bar"),contextMenu:!!document.querySelector("#editorContextMenu[role=menu]"),blockEditor:typeof window.UnesEditor.editBlockText==="function"&&!!document.querySelector("#layerBlockCanvasEdit"),layerActions:typeof window.UnesEditor.layerAction==="function"&&typeof window.UnesLayerActions?.change==="function",ready:document.readyState,documentName:window.UnesEditor.document().name,localDirty:!!window.UnesStore.current?.dirty})');
     const menuBarVisible=window.isMenuBarVisible();
-    const report={status:health.status==='ok'&&renderer.bridge&&renderer.node==='undefined'&&renderer.crystal&&renderer.settings&&renderer.context&&renderer.contextMenu&&renderer.blockEditor&&renderer.layerActions&&!menuBarVisible?'ok':'failed',health:health.status,renderer,menuBarVisible,profileIsolated:!!process.env.UNES_DESKTOP_TEST_PROFILE,port:config.port,version:app.getVersion()};
+    const report={status:health.status==='ok'&&renderer.bridge&&renderer.node==='undefined'&&renderer.crystal&&renderer.settings&&renderer.context&&renderer.contextMenu&&renderer.blockEditor&&renderer.layerActions&&!menuBarVisible?'ok':'failed',health:health.status,renderer,menuBarVisible,profileIsolated:!!process.env.UNES_DESKTOP_TEST_PROFILE,port:config.port,version:app.getVersion(),architecture:process.arch};
     await fs.writeFile(path.join(profile,'desktop-smoke.json'),JSON.stringify(report,null,2));
     if(process.env.UNES_DESKTOP_TEST_SCREENSHOT)await fs.writeFile(path.join(profile,'desktop-smoke.png'),(await window.webContents.capturePage()).toPNG());
     console.log(JSON.stringify(report));app.exitCode=report.status==='ok'?0:1;closeApproved=true;app.quit();

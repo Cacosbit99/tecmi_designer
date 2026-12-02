@@ -1,13 +1,13 @@
 # Instalar Tecmilenio Designer en Windows
 
-**[Descargar instalador Windows x64 (.exe)](https://github.com/Cacosbit99/tecmi_designer/releases/download/v1.5.0/Tecmilenio-Designer-1.5.0-Windows-x64-Setup.exe)**
+**[Descargar Tecmilenio Designer 1.5.1 para Windows (.exe)](https://github.com/Cacosbit99/tecmi_designer/releases/download/v1.5.1/Tecmilenio-Designer-1.5.1-Windows-Setup.exe)**
 
-Versión 1.5.0. Incluye Node.js, Electron y las dependencias esenciales. No necesitas instalar Node.js por separado ni usar una terminal.
+El mismo instalador funciona en Windows 10 y 11 de 64 bits. Detecta si el equipo usa x64 (Intel/AMD) o ARM64 (por ejemplo, Snapdragon) e instala los componentes nativos. Incluye Electron, Node.js y SQLite. Una vez descargado, puedes instalarlo sin conexión ni herramientas adicionales.
 
 1. Descarga el instalador desde el enlace anterior.
 2. Ejecuta el archivo y sigue las instrucciones.
-3. Abre Tecmilenio Designer.
+3. Abre Tecmilenio Designer. Si ya tenías la aplicación, el instalador conserva los proyectos y la configuración.
 
-El instalador no está firmado digitalmente. Comprueba su integridad con el [manifiesto SHA-256](https://github.com/Cacosbit99/tecmi_designer/releases/download/v1.5.0/release-manifest.json). Algunas funciones opcionales requieren configuración adicional.
+La edición de escritorio requiere Windows 10 o posterior y un sistema de 64 bits. En Windows de 32 bits o Windows 7, 8 y 8.1 puedes consultar los requisitos de la edición web en el [README del proyecto](../README.md).
 
-El archivo supera el límite normal de GitHub. Si se incorpora a esta carpeta mediante Git LFS, el ZIP del código fuente podría contener solamente su puntero; utiliza el enlace de descarga directa.
+Esta edición se distribuye sin firma digital. Puedes comprobar su integridad con el [manifiesto SHA-256](https://github.com/Cacosbit99/tecmi_designer/releases/download/v1.5.1/release-manifest.json). Usa la descarga de la versión publicada si el ZIP del repositorio contiene un puntero de Git LFS.

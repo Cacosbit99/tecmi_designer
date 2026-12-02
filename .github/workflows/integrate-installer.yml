@@ -1,10 +1,11 @@
 name: Integrate Windows installer into main
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/integrate-installer.yml'
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -21,31 +22,38 @@ jobs:
       - name: Download published installer and verify SHA-256
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
         shell: bash
         run: |
           set -euo pipefail
           version="$(jq -r .version package.json)"
-          installer="Tecmilenio-Designer-${version}-Windows-x64-Setup.exe"
+          if [[ -n "$RELEASE_VERSION" && "$RELEASE_VERSION" != "$version" ]]; then
+            echo "main now targets v$version. Skipping integration for v$RELEASE_VERSION."
+            exit 0
+          fi
+          installer="Tecmilenio-Designer-${version}-Windows-Setup.exe"
           tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
           gh release download "v$version" --repo "$GITHUB_REPOSITORY" --pattern "$installer" --pattern release-manifest.json --dir "$tmp"
           expected="$(jq -er '.installer.sha256' "$tmp/release-manifest.json")"
           [[ "$(jq -r '.installer.name' "$tmp/release-manifest.json")" == "$installer" ]]
+          jq -e --arg version "$version" '.version == $version and .architectures == ["x64", "arm64"]' "$tmp/release-manifest.json"
           printf '%s  %s\n' "$expected" "$tmp/$installer" | sha256sum --check
           mkdir -p Instalador
           mv "$tmp/$installer" Instalador/
           mv "$tmp/release-manifest.json" Instalador/
           echo "INSTALLER=$installer" >> "$GITHUB_ENV"
       - name: Commit the actual executable via Git LFS
+        if: env.INSTALLER != ''
         shell: bash
         run: |
           set -euo pipefail
           git lfs install --local
-          git lfs track 'Instalador/*.exe'
-          git add .gitattributes "Instalador/$INSTALLER" Instalador/release-manifest.json
-          git show ":Instalador/$INSTALLER" | head -c 200 | grep -q 'https://git-lfs.github.com/spec/v1'
+          git add "Instalador/$INSTALLER" Instalador/release-manifest.json
+          git show ":Instalador/$INSTALLER" | git lfs pointer --check --stdin
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then
-            git commit -m "Add verified Windows installer to Instalador via Git LFS"
+            git commit -m "Add verified x64 and ARM64 Windows installer via Git LFS"
             git push origin HEAD:main
           fi

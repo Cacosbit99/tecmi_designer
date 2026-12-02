@@ -66,7 +66,7 @@ test('Windows package explicitly excludes real data, credentials and Python envi
 });
 test('Packaged Node sidecar binds a free loopback port and persists an isolated SQLite project across restart',async t=>{
   const folder=await fs.mkdtemp(path.join(os.tmpdir(),'unes-sidecar-'));t.after(()=>fs.rm(folder,{recursive:true,force:true}));
-  const runtime=path.join(__dirname,'../desktop/runtime/node.exe');
+  const runtime=path.join(__dirname,'../desktop/runtime',process.arch,'node.exe');
   const executable=await fs.access(runtime).then(()=>runtime,()=>process.execPath);
   let child;
   async function launch(port=0){

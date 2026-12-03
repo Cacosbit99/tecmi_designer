@@ -13,15 +13,15 @@
  items=[native('rect','Rectángulo','shape','Básicos','forma cuadrado bloque tarjeta rectangle square','▭',()=>panel.querySelector('[data-add=rect]').click()),native('circle','Círculo','shape','Básicos','forma circulo redondo circle','◯',()=>panel.querySelector('[data-add=circle]').click()),native('line','Línea','shape','Básicos','linea separador trazo horizontal','━',()=>shape('Línea','rect',480,6)),native('pill','Cápsula','shape','Básicos','boton etiqueta pastilla ovalo','⬭',()=>shape('Cápsula','rect',340,100,{radius:50})),native('rounded','Tarjeta redondeada','shape','Básicos','tarjeta marco rectangulo esquinas','▢',()=>shape('Tarjeta redondeada','rect',420,260,{radius:28}))];
 
  const shapeVariants=[
-  ['rect','Rectángulo',.68,{radius:26}],
-  ['circle','Círculo',1,{}],
-  ['arc','Arco',.5,{vector:{d:'M0 50 A50 50 0 0 1 100 50 Z',width:100,height:50}}]
+  ['rect','Rectángulo',.68,'cuadrado tarjeta bloque',{radius:26}],
+  ['circle','Círculo',1,'redondo disco',{}],
+  ['arc','Arco',.5,'semicírculo curva',{vector:{d:'M0 50 A50 50 0 0 1 100 50 Z',width:100,height:50}}]
  ];
- for(const [kind,name,ratio,options] of shapeVariants){
+ for(const [kind,name,ratio,tags,options] of shapeVariants){
   for(const [style,color] of [['verde','#064d38'],['menta','#90dbc8'],['con contorno','#f8f4e8']]){
    const label=name+' '+style;
    const extra=style==='con contorno'?{outline:{enabled:true,color:'#064d38',width:4,opacity:1}}:{};
-   const preset=native(kind+'-'+style.replaceAll(' ','-'),label,'shape','Básicos','forma arco redondo verde menta contorno','',()=>{
+   const preset=native(kind+'-'+style.replaceAll(' ','-'),label,'shape','Básicos','forma '+tags,'',()=>{
     const d=E.document(),width=Math.round(Math.min(d.width,d.height)*.3);
     shape(name,kind==='circle'?'circle':'rect',width,Math.round(width*ratio),{...options,color,...extra});
    });

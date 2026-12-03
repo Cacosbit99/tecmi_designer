@@ -59,5 +59,8 @@ test('Element browser combines type, words, themes and uploaded media without mi
  $('#elementTypes [data-type=image]').click();$('#iconSearch').value='fotografia ciencias';$('#iconSearch').dispatchEvent(new w.Event('input'));assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,1);$('#iconGrid [data-insert]').click();await new Promise(r=>setImmediate(r));assert.equal(added.type,'image');
  $('#clearElementFilters').click();$('#elementTypes [data-type=video]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,1);$('#iconGrid [data-insert]').click();await new Promise(r=>setImmediate(r));assert.equal(added.type,'video');
  $('#clearElementFilters').click();$('#elementTypes [data-type=shape]').click();$('#iconSearch').value='linea';$('#iconSearch').dispatchEvent(new w.Event('input'));$('#iconGrid [data-insert]').click();await new Promise(r=>setImmediate(r));assert.equal(added.type,'rect');assert.equal(added.h,6);
- $('#clearElementFilters').click();$('#elementTypes [data-type=recent]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,3);dom.window.close();
+ $('#iconSearch').value='arco menta';$('#iconSearch').dispatchEvent(new w.Event('input'));
+ assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,1);
+ $('#iconGrid [data-insert="arc-menta"]').click();await new Promise(r=>setImmediate(r));assert.equal(added.name,'Arco');assert.ok(added.vector);
+ $('#clearElementFilters').click();$('#elementTypes [data-type=recent]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,4);dom.window.close();
 });

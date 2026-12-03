@@ -182,7 +182,7 @@ body.crystal-redesign .tecmi-desktop-editor .artboard { box-shadow: 0 3px 12px #
 #pasteboard { display: block; flex: none; }
 #stageWrap #artboard { overflow: visible; }
 .editor { position: relative; }
-.editor-version { position: absolute; right: 12px; bottom: 43px; z-index: 4; color: var(--shell-muted, rgb(var(--tecmi-ui-green-700))); background: var(--crystal-panel, #f9f7f1); border-radius: 6px; padding: 3px 6px; pointer-events: none; font-size: 10px; font-variant-numeric: tabular-nums; }
+.editor-version { position: absolute; right: 12px; top: 10px; z-index: 20; color: var(--shell-muted, rgb(var(--tecmi-ui-green-700))); background: var(--crystal-panel, #f9f7f1); border-radius: 6px; padding: 3px 6px; pointer-events: none; font-size: 10px; font-variant-numeric: tabular-nums; }
 .tecmi-desktop-editor .design-layer.selected { outline-color: var(--tecmi-editor-canvas-accent); }
 .tecmi-desktop-editor .resize-handle { border-color: var(--tecmi-editor-canvas-accent); }
 body.crystal-balanced .tecmi-desktop-editor .canvas-canva-toolbar .context-floating-bar {

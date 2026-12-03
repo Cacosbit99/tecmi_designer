@@ -8,7 +8,7 @@ test('Icon library filters accents and categories and inserts a portable resourc
  w.UnesEditor={ready:Promise.resolve(),addAsset:(a,options)=>{added=a;placement=options;resolveAdded()},toast:()=>{}};
  w.fetch=async url=>url.endsWith('.json')?{ok:true,json:async()=>catalog}:{ok:true,blob:async()=>new w.Blob(['icon'],{type:'image/png'})};
  w.eval(fs.readFileSync('dist/icon-library.js','utf8'));await new Promise(r=>setImmediate(r));
- const input=w.document.querySelector('#iconSearch');input.value='lapiz';input.dispatchEvent(new w.Event('input'));assert.equal(w.document.querySelectorAll('#iconGrid button[data-insert]').length,1);
+ const input=w.document.querySelector('#iconSearch');input.value='lapiz';input.dispatchEvent(new w.Event('input'));assert.ok(w.document.querySelector('[data-insert="icon-lapiz"]'));assert.ok(w.document.querySelector('[data-insert="icon-lapiz-optico"]'));
  input.value='';input.dispatchEvent(new w.Event('input'));[...w.document.querySelectorAll('#iconCategories button')].find(b=>b.textContent==='Ciencia').click();assert.equal(w.document.querySelectorAll('#iconGrid button[data-insert]').length,5);
  w.document.querySelector('[data-type=collection]').click();
  assert.equal(w.document.querySelectorAll('#iconGrid [data-icon-family]').length,new Set(collections.map(item=>item.category)).size);

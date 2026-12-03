@@ -517,7 +517,7 @@ test('Icons can be kept outside the page, reopened and moved onto the canvas',as
  const saved=e.latest(),first=saved.layers.at(-1);
  assert.ok(first.x>saved.width);
  assert.equal(Core.validProject(saved),true);
- assert.equal(w.document.querySelector('.editor-version').textContent,'v1.6.1');
+ assert.equal(w.document.querySelector('.editor-version').textContent,'v1.7.0');
  assert.equal(w.document.querySelector('#stageWrap .stage-footer'),null);
  E.replace(saved);
  assert.ok(w.document.querySelector('.design-layer[data-id="'+first.id+'"]'));

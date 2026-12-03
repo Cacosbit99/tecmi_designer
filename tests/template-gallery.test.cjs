@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const {JSDOM}=require('jsdom');const Core=require('../dist/core.js');
-test('Bundled gallery contains 69 valid editable documents without installation-specific asset ids',()=>{
- const catalog=JSON.parse(fs.readFileSync('dist/template-gallery/catalog.json'));assert.equal(catalog.length,69);
+test('Bundled gallery contains 79 valid editable documents without installation-specific asset ids',()=>{
+ const catalog=JSON.parse(fs.readFileSync('dist/template-gallery/catalog.json'));assert.equal(catalog.length,79);
  assert.equal(catalog.filter(item=>item.featured).length,4);
  assert.equal(catalog.filter(item=>item.category==='Miniatura de YouTube').length,12);
  assert.equal(catalog.filter(item=>item.category==='Publicidad de carreras').length,5);

@@ -24,5 +24,15 @@
   {"id":"youtube-viajera","name":"Viajera · Sin fondo","type":"image","category":"Miniatura de YouTube","tags":"viaje viajera pasaporte vacaciones maleta persona","url":"/template-gallery/assets/youtube-viajera.png"},
   {"id":"youtube-journaling-biblioteca","name":"Biblioteca y diario abierto","type":"image","category":"Miniatura de YouTube","tags":"diario journaling libro papel biblioteca escritura","url":"/template-gallery/assets/youtube-journaling-biblioteca.png"},
   {"id":"youtube-futbolista","name":"Futbolista · Sin fondo","type":"image","category":"Miniatura de YouTube","tags":"futbol deporte jugador balon gol persona","url":"/template-gallery/assets/youtube-futbolista.png"},
-  {"id":"youtube-estadio","name":"Estadio nocturno","type":"image","category":"Miniatura de YouTube","tags":"estadio futbol deporte cesped cancha fondo","url":"/template-gallery/assets/youtube-estadio.png"}
+  {"id":"youtube-estadio","name":"Estadio nocturno","type":"image","category":"Miniatura de YouTube","tags":"estadio futbol deporte cesped cancha fondo","url":"/template-gallery/assets/youtube-estadio.png"},
+  {"id":"v17-anuncio-curso","name":"Curso de diseño digital","category":"Cursos","tags":"ilustración illustration curso de diseño digital","url":"/template-gallery/assets/v17-anuncio-curso.png","type":"image"},
+  {"id":"v17-promocion-inscripcion","name":"Inscripciones abiertas","category":"Admisiones","tags":"ilustración illustration inscripciones abiertas","url":"/template-gallery/assets/v17-promocion-inscripcion.png","type":"image"},
+  {"id":"v17-felicitacion-graduacion","name":"Felicitación de graduación","category":"Graduación","tags":"ilustración illustration felicitación de graduación","url":"/template-gallery/assets/v17-felicitacion-graduacion.png","type":"image"},
+  {"id":"v17-evento-campus","name":"Jornada de puertas abiertas","category":"Eventos","tags":"ilustración illustration jornada de puertas abiertas","url":"/template-gallery/assets/v17-evento-campus.png","type":"image"},
+  {"id":"v17-oferta-comercial","name":"Oferta de temporada","category":"Comercio","tags":"ilustración illustration oferta de temporada","url":"/template-gallery/assets/v17-oferta-comercial.png","type":"image"},
+  {"id":"v17-vacante-laboral","name":"Convocatoria de empleo","category":"Negocios","tags":"ilustración illustration convocatoria de empleo","url":"/template-gallery/assets/v17-vacante-laboral.png","type":"image"},
+  {"id":"v17-webinar-profesional","name":"Webinar de estrategia","category":"Webinars","tags":"ilustración illustration webinar de estrategia","url":"/template-gallery/assets/v17-webinar-profesional.png","type":"image"},
+  {"id":"v17-certificado-logro","name":"Certificado de reconocimiento","category":"Reconocimientos","tags":"ilustración illustration certificado de reconocimiento","url":"/template-gallery/assets/v17-certificado-logro.png","type":"image"},
+  {"id":"v17-fiesta-temporada","name":"Fiesta de fin de año","category":"Temporada","tags":"ilustración illustration fiesta de fin de año","url":"/template-gallery/assets/v17-fiesta-temporada.png","type":"image"},
+  {"id":"v17-lanzamiento-producto","name":"Lanzamiento de producto","category":"Negocios","tags":"ilustración illustration lanzamiento de producto","url":"/template-gallery/assets/v17-lanzamiento-producto.png","type":"image"}
 ]

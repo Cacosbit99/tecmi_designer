@@ -2074,5 +2074,1605 @@
     "url": "/icons/coleccion-tecnologia-llave-violeta.png",
     "collection": "tecnologia",
     "style": "Vidrio neón"
+  },
+  {
+    "id": "billete",
+    "name": "Billete",
+    "category": "Finanzas",
+    "tags": "banknote billete",
+    "url": "/icons/billete.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "moneda",
+    "name": "Moneda",
+    "category": "Finanzas",
+    "tags": "coin moneda",
+    "url": "/icons/moneda.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "tarjeta-de-credito",
+    "name": "Tarjeta de crédito",
+    "category": "Finanzas",
+    "tags": "credit card tarjeta de crédito",
+    "url": "/icons/tarjeta-de-credito.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "alcancia",
+    "name": "Alcancía",
+    "category": "Finanzas",
+    "tags": "piggy bank alcancía",
+    "url": "/icons/alcancia.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "grafica-de-barras-ascendente",
+    "name": "Gráfica de barras ascendente",
+    "category": "Finanzas",
+    "tags": "bar chart gráfica de barras ascendente",
+    "url": "/icons/grafica-de-barras-ascendente.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "grafica-de-linea",
+    "name": "Gráfica de línea",
+    "category": "Finanzas",
+    "tags": "line chart gráfica de línea",
+    "url": "/icons/grafica-de-linea.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "calculadora",
+    "name": "Calculadora",
+    "category": "Finanzas",
+    "tags": "calculator calculadora",
+    "url": "/icons/calculadora.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "banco",
+    "name": "Banco",
+    "category": "Finanzas",
+    "tags": "bank banco",
+    "url": "/icons/banco.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "cartera",
+    "name": "Cartera",
+    "category": "Finanzas",
+    "tags": "wallet cartera",
+    "url": "/icons/cartera.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "bolsa-de-dinero",
+    "name": "Bolsa de dinero",
+    "category": "Finanzas",
+    "tags": "money bag bolsa de dinero",
+    "url": "/icons/bolsa-de-dinero.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "candado-financiero",
+    "name": "Candado financiero",
+    "category": "Finanzas",
+    "tags": "secure funds candado financiero",
+    "url": "/icons/candado-financiero.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "factura",
+    "name": "Factura",
+    "category": "Finanzas",
+    "tags": "invoice factura",
+    "url": "/icons/factura.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "recibo-de-compra",
+    "name": "Recibo de compra",
+    "category": "Finanzas",
+    "tags": "receipt recibo de compra",
+    "url": "/icons/recibo-de-compra.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "porcentaje",
+    "name": "Porcentaje",
+    "category": "Finanzas",
+    "tags": "percent porcentaje",
+    "url": "/icons/porcentaje.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "diamante",
+    "name": "Diamante",
+    "category": "Finanzas",
+    "tags": "gem diamante",
+    "url": "/icons/diamante.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "lingote",
+    "name": "Lingote",
+    "category": "Finanzas",
+    "tags": "gold bar lingote",
+    "url": "/icons/lingote.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "cajero-automatico",
+    "name": "Cajero automático",
+    "category": "Finanzas",
+    "tags": "atm cajero automático",
+    "url": "/icons/cajero-automatico.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "transferencia-bancaria",
+    "name": "Transferencia bancaria",
+    "category": "Finanzas",
+    "tags": "bank transfer transferencia bancaria",
+    "url": "/icons/transferencia-bancaria.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "moneda-digital",
+    "name": "Moneda digital",
+    "category": "Finanzas",
+    "tags": "digital currency moneda digital",
+    "url": "/icons/moneda-digital.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "cofre",
+    "name": "Cofre",
+    "category": "Finanzas",
+    "tags": "treasure chest cofre",
+    "url": "/icons/cofre.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "balanza-de-presupuesto",
+    "name": "Balanza de presupuesto",
+    "category": "Finanzas",
+    "tags": "budget scale balanza de presupuesto",
+    "url": "/icons/balanza-de-presupuesto.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "flecha-de-ganancia",
+    "name": "Flecha de ganancia",
+    "category": "Finanzas",
+    "tags": "profit up flecha de ganancia",
+    "url": "/icons/flecha-de-ganancia.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "flecha-de-perdida",
+    "name": "Flecha de pérdida",
+    "category": "Finanzas",
+    "tags": "loss down flecha de pérdida",
+    "url": "/icons/flecha-de-perdida.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "calendario-de-pagos",
+    "name": "Calendario de pagos",
+    "category": "Finanzas",
+    "tags": "payment calendar calendario de pagos",
+    "url": "/icons/calendario-de-pagos.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "contrato-financiero",
+    "name": "Contrato financiero",
+    "category": "Finanzas",
+    "tags": "finance contract contrato financiero",
+    "url": "/icons/contrato-financiero.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "hipoteca",
+    "name": "Hipoteca",
+    "category": "Finanzas",
+    "tags": "mortgage hipoteca",
+    "url": "/icons/hipoteca.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "auto-a-credito",
+    "name": "Auto a crédito",
+    "category": "Finanzas",
+    "tags": "auto loan auto a crédito",
+    "url": "/icons/auto-a-credito.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "seguro-financiero",
+    "name": "Seguro financiero",
+    "category": "Finanzas",
+    "tags": "insurance seguro financiero",
+    "url": "/icons/seguro-financiero.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "inversion",
+    "name": "Inversión",
+    "category": "Finanzas",
+    "tags": "investment inversión",
+    "url": "/icons/inversion.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "campana-bursatil",
+    "name": "Campana bursátil",
+    "category": "Finanzas",
+    "tags": "stock exchange bell campana bursátil",
+    "url": "/icons/campana-bursatil.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "ahorro-en-frasco",
+    "name": "Ahorro en frasco",
+    "category": "Finanzas",
+    "tags": "savings jar ahorro en frasco",
+    "url": "/icons/ahorro-en-frasco.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "cambio-de-divisas",
+    "name": "Cambio de divisas",
+    "category": "Finanzas",
+    "tags": "currency exchange cambio de divisas",
+    "url": "/icons/cambio-de-divisas.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "credito-aprobado",
+    "name": "Crédito aprobado",
+    "category": "Finanzas",
+    "tags": "credit approval crédito aprobado",
+    "url": "/icons/credito-aprobado.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "saldo-verificado",
+    "name": "Saldo verificado",
+    "category": "Finanzas",
+    "tags": "verified balance saldo verificado",
+    "url": "/icons/saldo-verificado.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "vencimiento",
+    "name": "Vencimiento",
+    "category": "Finanzas",
+    "tags": "due date vencimiento",
+    "url": "/icons/vencimiento.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "impuestos",
+    "name": "Impuestos",
+    "category": "Finanzas",
+    "tags": "taxes impuestos",
+    "url": "/icons/impuestos.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "retiro-de-efectivo",
+    "name": "Retiro de efectivo",
+    "category": "Finanzas",
+    "tags": "cash withdrawal retiro de efectivo",
+    "url": "/icons/retiro-de-efectivo.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "deposito-de-efectivo",
+    "name": "Depósito de efectivo",
+    "category": "Finanzas",
+    "tags": "cash deposit depósito de efectivo",
+    "url": "/icons/deposito-de-efectivo.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "dividendo",
+    "name": "Dividendo",
+    "category": "Finanzas",
+    "tags": "dividend dividendo",
+    "url": "/icons/dividendo.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "rentabilidad",
+    "name": "Rentabilidad",
+    "category": "Finanzas",
+    "tags": "yield growth rentabilidad",
+    "url": "/icons/rentabilidad.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "maletin",
+    "name": "Maletín",
+    "category": "Negocios",
+    "tags": "briefcase maletín",
+    "url": "/icons/maletin.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "apreton-de-manos",
+    "name": "Apretón de manos",
+    "category": "Negocios",
+    "tags": "handshake apretón de manos",
+    "url": "/icons/apreton-de-manos.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "edificio-corporativo",
+    "name": "Edificio corporativo",
+    "category": "Negocios",
+    "tags": "corporate office edificio corporativo",
+    "url": "/icons/edificio-corporativo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "equipo-de-personas",
+    "name": "Equipo de personas",
+    "category": "Negocios",
+    "tags": "team equipo de personas",
+    "url": "/icons/equipo-de-personas.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "lider-con-megafono",
+    "name": "Líder con megáfono",
+    "category": "Negocios",
+    "tags": "leadership líder con megáfono",
+    "url": "/icons/lider-con-megafono.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "diana-de-objetivos",
+    "name": "Diana de objetivos",
+    "category": "Negocios",
+    "tags": "target diana de objetivos",
+    "url": "/icons/diana-de-objetivos.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "tablero-de-estrategia",
+    "name": "Tablero de estrategia",
+    "category": "Negocios",
+    "tags": "chess strategy tablero de estrategia",
+    "url": "/icons/tablero-de-estrategia.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "pantalla-de-presentacion",
+    "name": "Pantalla de presentación",
+    "category": "Negocios",
+    "tags": "presentation pantalla de presentación",
+    "url": "/icons/pantalla-de-presentacion.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "mesa-de-reunion",
+    "name": "Mesa de reunión",
+    "category": "Negocios",
+    "tags": "meeting table mesa de reunión",
+    "url": "/icons/mesa-de-reunion.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "calendario-laboral",
+    "name": "Calendario laboral",
+    "category": "Negocios",
+    "tags": "work calendar calendario laboral",
+    "url": "/icons/calendario-laboral.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "reloj-de-oficina",
+    "name": "Reloj de oficina",
+    "category": "Negocios",
+    "tags": "office clock reloj de oficina",
+    "url": "/icons/reloj-de-oficina.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "telefono-de-escritorio",
+    "name": "Teléfono de escritorio",
+    "category": "Negocios",
+    "tags": "desk phone teléfono de escritorio",
+    "url": "/icons/telefono-de-escritorio.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "correo-corporativo",
+    "name": "Correo corporativo",
+    "category": "Negocios",
+    "tags": "business email correo corporativo",
+    "url": "/icons/correo-corporativo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "organigrama",
+    "name": "Organigrama",
+    "category": "Negocios",
+    "tags": "org chart organigrama",
+    "url": "/icons/organigrama.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "medalla-de-logro",
+    "name": "Medalla de logro",
+    "category": "Negocios",
+    "tags": "medal medalla de logro",
+    "url": "/icons/medalla-de-logro.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "trofeo-empresarial",
+    "name": "Trofeo empresarial",
+    "category": "Negocios",
+    "tags": "business trophy trofeo empresarial",
+    "url": "/icons/trofeo-empresarial.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "llave-del-exito",
+    "name": "Llave del éxito",
+    "category": "Negocios",
+    "tags": "success key llave del éxito",
+    "url": "/icons/llave-del-exito.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "engranajes-de-trabajo",
+    "name": "Engranajes de trabajo",
+    "category": "Negocios",
+    "tags": "work gears engranajes de trabajo",
+    "url": "/icons/engranajes-de-trabajo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "bombilla-de-idea",
+    "name": "Bombilla de idea",
+    "category": "Negocios",
+    "tags": "idea bulb bombilla de idea",
+    "url": "/icons/bombilla-de-idea.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "cohete-de-emprendimiento",
+    "name": "Cohete de emprendimiento",
+    "category": "Negocios",
+    "tags": "startup rocket cohete de emprendimiento",
+    "url": "/icons/cohete-de-emprendimiento.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "tienda-de-barrio",
+    "name": "Tienda de barrio",
+    "category": "Negocios",
+    "tags": "shopfront tienda de barrio",
+    "url": "/icons/tienda-de-barrio.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "fabrica",
+    "name": "Fábrica",
+    "category": "Negocios",
+    "tags": "factory fábrica",
+    "url": "/icons/fabrica.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "camion-de-logistica",
+    "name": "Camión de logística",
+    "category": "Negocios",
+    "tags": "logistics truck camión de logística",
+    "url": "/icons/camion-de-logistica.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "inventario-en-caja",
+    "name": "Inventario en caja",
+    "category": "Negocios",
+    "tags": "inventory bin inventario en caja",
+    "url": "/icons/inventario-en-caja.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "codigo-de-barras-logistico",
+    "name": "Código de barras logístico",
+    "category": "Negocios",
+    "tags": "inventory barcode código de barras logístico",
+    "url": "/icons/codigo-de-barras-logistico.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "empleo-remoto",
+    "name": "Empleo remoto",
+    "category": "Negocios",
+    "tags": "remote work empleo remoto",
+    "url": "/icons/empleo-remoto.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "red-de-contactos",
+    "name": "Red de contactos",
+    "category": "Negocios",
+    "tags": "networking red de contactos",
+    "url": "/icons/red-de-contactos.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "acuerdo-firmado",
+    "name": "Acuerdo firmado",
+    "category": "Negocios",
+    "tags": "signed agreement acuerdo firmado",
+    "url": "/icons/acuerdo-firmado.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "competencia",
+    "name": "Competencia",
+    "category": "Negocios",
+    "tags": "competition competencia",
+    "url": "/icons/competencia.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "entrega-de-proyecto",
+    "name": "Entrega de proyecto",
+    "category": "Negocios",
+    "tags": "project delivery entrega de proyecto",
+    "url": "/icons/entrega-de-proyecto.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "turno-laboral",
+    "name": "Turno laboral",
+    "category": "Negocios",
+    "tags": "work shift turno laboral",
+    "url": "/icons/turno-laboral.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "metas-trimestrales",
+    "name": "Metas trimestrales",
+    "category": "Negocios",
+    "tags": "quarterly goals metas trimestrales",
+    "url": "/icons/metas-trimestrales.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "capacitacion-de-personal",
+    "name": "Capacitación de personal",
+    "category": "Negocios",
+    "tags": "staff training capacitación de personal",
+    "url": "/icons/capacitacion-de-personal.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "votacion-en-equipo",
+    "name": "Votación en equipo",
+    "category": "Negocios",
+    "tags": "team ballot votación en equipo",
+    "url": "/icons/votacion-en-equipo.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "atencion-a-clientes",
+    "name": "Atención a clientes",
+    "category": "Negocios",
+    "tags": "customer service atención a clientes",
+    "url": "/icons/atencion-a-clientes.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "indicadores-de-negocio",
+    "name": "Indicadores de negocio",
+    "category": "Negocios",
+    "tags": "business metrics indicadores de negocio",
+    "url": "/icons/indicadores-de-negocio.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "expansion-territorial",
+    "name": "Expansión territorial",
+    "category": "Negocios",
+    "tags": "territory expansion expansión territorial",
+    "url": "/icons/expansion-territorial.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "direccion-empresarial",
+    "name": "Dirección empresarial",
+    "category": "Negocios",
+    "tags": "business direction dirección empresarial",
+    "url": "/icons/direccion-empresarial.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "innovacion-aplicada",
+    "name": "Innovación aplicada",
+    "category": "Negocios",
+    "tags": "innovation innovación aplicada",
+    "url": "/icons/innovacion-aplicada.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "alianza-internacional",
+    "name": "Alianza internacional",
+    "category": "Negocios",
+    "tags": "global partnership alianza internacional",
+    "url": "/icons/alianza-internacional.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "globo-web",
+    "name": "Globo web",
+    "category": "Internet y tecnología",
+    "tags": "web globe globo web",
+    "url": "/icons/globo-web.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "senal-wifi",
+    "name": "Señal wifi",
+    "category": "Internet y tecnología",
+    "tags": "wifi signal señal wifi",
+    "url": "/icons/senal-wifi.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "nube-de-datos",
+    "name": "Nube de datos",
+    "category": "Internet y tecnología",
+    "tags": "cloud hosting nube de datos",
+    "url": "/icons/nube-de-datos.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "torre-de-servidor",
+    "name": "Torre de servidor",
+    "category": "Internet y tecnología",
+    "tags": "server rack torre de servidor",
+    "url": "/icons/torre-de-servidor.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "base-de-datos",
+    "name": "Base de datos",
+    "category": "Internet y tecnología",
+    "tags": "database base de datos",
+    "url": "/icons/base-de-datos.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "candado-digital",
+    "name": "Candado digital",
+    "category": "Internet y tecnología",
+    "tags": "digital lock candado digital",
+    "url": "/icons/candado-digital.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "huella-digital",
+    "name": "Huella digital",
+    "category": "Internet y tecnología",
+    "tags": "fingerprint huella digital",
+    "url": "/icons/huella-digital.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "codigo-fuente",
+    "name": "Código fuente",
+    "category": "Internet y tecnología",
+    "tags": "source code código fuente",
+    "url": "/icons/codigo-fuente.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "ventana-de-navegador",
+    "name": "Ventana de navegador",
+    "category": "Internet y tecnología",
+    "tags": "browser window ventana de navegador",
+    "url": "/icons/ventana-de-navegador.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "lupa-de-busqueda",
+    "name": "Lupa de búsqueda",
+    "category": "Internet y tecnología",
+    "tags": "search magnifier lupa de búsqueda",
+    "url": "/icons/lupa-de-busqueda.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "eslabones-web",
+    "name": "Eslabones web",
+    "category": "Internet y tecnología",
+    "tags": "hyperlink chain eslabones web",
+    "url": "/icons/eslabones-web.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "compartir-archivo",
+    "name": "Compartir archivo",
+    "category": "Internet y tecnología",
+    "tags": "file share compartir archivo",
+    "url": "/icons/compartir-archivo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "descarga-local",
+    "name": "Descarga local",
+    "category": "Internet y tecnología",
+    "tags": "download descarga local",
+    "url": "/icons/descarga-local.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "subida-de-archivos",
+    "name": "Subida de archivos",
+    "category": "Internet y tecnología",
+    "tags": "upload subida de archivos",
+    "url": "/icons/subida-de-archivos.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "nube-de-descarga",
+    "name": "Nube de descarga",
+    "category": "Internet y tecnología",
+    "tags": "cloud download nube de descarga",
+    "url": "/icons/nube-de-descarga.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "telefono-inteligente",
+    "name": "Teléfono inteligente",
+    "category": "Internet y tecnología",
+    "tags": "smartphone teléfono inteligente",
+    "url": "/icons/telefono-inteligente.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "computadora-portatil",
+    "name": "Computadora portátil",
+    "category": "Internet y tecnología",
+    "tags": "laptop computadora portátil",
+    "url": "/icons/computadora-portatil.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "tableta-tactil",
+    "name": "Tableta táctil",
+    "category": "Internet y tecnología",
+    "tags": "tablet tableta táctil",
+    "url": "/icons/tableta-tactil.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "monitor",
+    "name": "Monitor",
+    "category": "Internet y tecnología",
+    "tags": "display monitor monitor",
+    "url": "/icons/monitor.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "teclado-digital",
+    "name": "Teclado digital",
+    "category": "Internet y tecnología",
+    "tags": "keyboard teclado digital",
+    "url": "/icons/teclado-digital.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "raton-optico",
+    "name": "Ratón óptico",
+    "category": "Internet y tecnología",
+    "tags": "computer mouse ratón óptico",
+    "url": "/icons/raton-optico.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "auriculares",
+    "name": "Auriculares",
+    "category": "Internet y tecnología",
+    "tags": "headphones auriculares",
+    "url": "/icons/auriculares.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "camara-web",
+    "name": "Cámara web",
+    "category": "Internet y tecnología",
+    "tags": "webcam cámara web",
+    "url": "/icons/camara-web.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "robot-de-ia",
+    "name": "Robot de IA",
+    "category": "Internet y tecnología",
+    "tags": "AI robot robot de ia",
+    "url": "/icons/robot-de-ia.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "procesador",
+    "name": "Procesador",
+    "category": "Internet y tecnología",
+    "tags": "microchip procesador",
+    "url": "/icons/procesador.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "satelite-artificial",
+    "name": "Satélite artificial",
+    "category": "Internet y tecnología",
+    "tags": "satellite satélite artificial",
+    "url": "/icons/satelite-artificial.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "antena-parabolica",
+    "name": "Antena parabólica",
+    "category": "Internet y tecnología",
+    "tags": "satellite dish antena parabólica",
+    "url": "/icons/antena-parabolica.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "bateria-recargable",
+    "name": "Batería recargable",
+    "category": "Internet y tecnología",
+    "tags": "battery batería recargable",
+    "url": "/icons/bateria-recargable.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "conector-usb",
+    "name": "Conector USB",
+    "category": "Internet y tecnología",
+    "tags": "usb connector conector usb",
+    "url": "/icons/conector-usb.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "codigo-qr",
+    "name": "Código QR",
+    "category": "Internet y tecnología",
+    "tags": "qr code código qr",
+    "url": "/icons/codigo-qr.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "escudo-antivirus",
+    "name": "Escudo antivirus",
+    "category": "Internet y tecnología",
+    "tags": "antivirus escudo antivirus",
+    "url": "/icons/escudo-antivirus.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "papelera-digital",
+    "name": "Papelera digital",
+    "category": "Internet y tecnología",
+    "tags": "trash bin papelera digital",
+    "url": "/icons/papelera-digital.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "carpeta-digital",
+    "name": "Carpeta digital",
+    "category": "Internet y tecnología",
+    "tags": "file folder carpeta digital",
+    "url": "/icons/carpeta-digital.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "realidad-virtual",
+    "name": "Realidad virtual",
+    "category": "Internet y tecnología",
+    "tags": "virtual reality realidad virtual",
+    "url": "/icons/realidad-virtual.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "disco-duro",
+    "name": "Disco duro",
+    "category": "Internet y tecnología",
+    "tags": "hard drive disco duro",
+    "url": "/icons/disco-duro.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "llave-de-acceso",
+    "name": "Llave de acceso",
+    "category": "Internet y tecnología",
+    "tags": "passkey llave de acceso",
+    "url": "/icons/llave-de-acceso.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "panel-tactil",
+    "name": "Panel táctil",
+    "category": "Internet y tecnología",
+    "tags": "touchpad panel táctil",
+    "url": "/icons/panel-tactil.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "comando-de-terminal",
+    "name": "Comando de terminal",
+    "category": "Internet y tecnología",
+    "tags": "terminal prompt comando de terminal",
+    "url": "/icons/comando-de-terminal.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "vinculo-bluetooth",
+    "name": "Vínculo Bluetooth",
+    "category": "Internet y tecnología",
+    "tags": "bluetooth vínculo bluetooth",
+    "url": "/icons/vinculo-bluetooth.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "interruptor-de-red",
+    "name": "Interruptor de red",
+    "category": "Internet y tecnología",
+    "tags": "ethernet switch interruptor de red",
+    "url": "/icons/interruptor-de-red.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "megafono-publicitario",
+    "name": "Megáfono publicitario",
+    "category": "Marketing y redes sociales",
+    "tags": "megaphone megáfono publicitario",
+    "url": "/icons/megafono-publicitario.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "corazon-de-reaccion",
+    "name": "Corazón de reacción",
+    "category": "Marketing y redes sociales",
+    "tags": "heart reaction corazón de reacción",
+    "url": "/icons/corazon-de-reaccion.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "pulgar-arriba",
+    "name": "Pulgar arriba",
+    "category": "Marketing y redes sociales",
+    "tags": "thumbs up pulgar arriba",
+    "url": "/icons/pulgar-arriba.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "burbuja-de-comentario",
+    "name": "Burbuja de comentario",
+    "category": "Marketing y redes sociales",
+    "tags": "comment bubble burbuja de comentario",
+    "url": "/icons/burbuja-de-comentario.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "campana-de-notificaciones",
+    "name": "Campana de notificaciones",
+    "category": "Marketing y redes sociales",
+    "tags": "notification bell campana de notificaciones",
+    "url": "/icons/campana-de-notificaciones.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "hashtag-social",
+    "name": "Hashtag social",
+    "category": "Marketing y redes sociales",
+    "tags": "social hashtag hashtag social",
+    "url": "/icons/hashtag-social.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "camara-de-contenido",
+    "name": "Cámara de contenido",
+    "category": "Marketing y redes sociales",
+    "tags": "content camera cámara de contenido",
+    "url": "/icons/camara-de-contenido.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "reproductor-de-video",
+    "name": "Reproductor de video",
+    "category": "Marketing y redes sociales",
+    "tags": "video player reproductor de video",
+    "url": "/icons/reproductor-de-video.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "microfono-de-podcast",
+    "name": "Micrófono de podcast",
+    "category": "Marketing y redes sociales",
+    "tags": "podcast microphone micrófono de podcast",
+    "url": "/icons/microfono-de-podcast.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "correo-de-campana",
+    "name": "Correo de campaña",
+    "category": "Marketing y redes sociales",
+    "tags": "email campaign correo de campaña",
+    "url": "/icons/correo-de-campana.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "mensaje-directo",
+    "name": "Mensaje directo",
+    "category": "Marketing y redes sociales",
+    "tags": "direct message mensaje directo",
+    "url": "/icons/mensaje-directo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "estrella-de-valoracion",
+    "name": "Estrella de valoración",
+    "category": "Marketing y redes sociales",
+    "tags": "rating star estrella de valoración",
+    "url": "/icons/estrella-de-valoracion.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "etiqueta-de-precio",
+    "name": "Etiqueta de precio",
+    "category": "Marketing y redes sociales",
+    "tags": "price tag etiqueta de precio",
+    "url": "/icons/etiqueta-de-precio.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "carrito-movil",
+    "name": "Carrito móvil",
+    "category": "Marketing y redes sociales",
+    "tags": "mobile cart carrito móvil",
+    "url": "/icons/carrito-movil.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "altavoz-portatil",
+    "name": "Altavoz portátil",
+    "category": "Marketing y redes sociales",
+    "tags": "portable speaker altavoz portátil",
+    "url": "/icons/altavoz-portatil.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "calendario-de-contenido",
+    "name": "Calendario de contenido",
+    "category": "Marketing y redes sociales",
+    "tags": "content calendar calendario de contenido",
+    "url": "/icons/calendario-de-contenido.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "estadisticas-de-audiencia",
+    "name": "Estadísticas de audiencia",
+    "category": "Marketing y redes sociales",
+    "tags": "audience analytics estadísticas de audiencia",
+    "url": "/icons/estadisticas-de-audiencia.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "embudo-de-ventas",
+    "name": "Embudo de ventas",
+    "category": "Marketing y redes sociales",
+    "tags": "sales funnel embudo de ventas",
+    "url": "/icons/embudo-de-ventas.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "iman-de-clientes",
+    "name": "Imán de clientes",
+    "category": "Marketing y redes sociales",
+    "tags": "lead magnet imán de clientes",
+    "url": "/icons/iman-de-clientes.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "contenido-patrocinado",
+    "name": "Contenido patrocinado",
+    "category": "Marketing y redes sociales",
+    "tags": "sponsored content contenido patrocinado",
+    "url": "/icons/contenido-patrocinado.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "publicacion-destacada",
+    "name": "Publicación destacada",
+    "category": "Marketing y redes sociales",
+    "tags": "featured post publicación destacada",
+    "url": "/icons/publicacion-destacada.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "anuncio-de-audio",
+    "name": "Anuncio de audio",
+    "category": "Marketing y redes sociales",
+    "tags": "audio ad anuncio de audio",
+    "url": "/icons/anuncio-de-audio.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "retransmision-en-vivo",
+    "name": "Retransmisión en vivo",
+    "category": "Marketing y redes sociales",
+    "tags": "live broadcast retransmisión en vivo",
+    "url": "/icons/retransmision-en-vivo.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "calendario-editorial",
+    "name": "Calendario editorial",
+    "category": "Marketing y redes sociales",
+    "tags": "editorial planning calendario editorial",
+    "url": "/icons/calendario-editorial.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "encuesta-de-audiencia",
+    "name": "Encuesta de audiencia",
+    "category": "Marketing y redes sociales",
+    "tags": "audience poll encuesta de audiencia",
+    "url": "/icons/encuesta-de-audiencia.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "mencion-de-perfil",
+    "name": "Mención de perfil",
+    "category": "Marketing y redes sociales",
+    "tags": "profile mention mención de perfil",
+    "url": "/icons/mencion-de-perfil.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "marcador-de-contenido",
+    "name": "Marcador de contenido",
+    "category": "Marketing y redes sociales",
+    "tags": "bookmark marcador de contenido",
+    "url": "/icons/marcador-de-contenido.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "enlace-promocional",
+    "name": "Enlace promocional",
+    "category": "Marketing y redes sociales",
+    "tags": "promo link enlace promocional",
+    "url": "/icons/enlace-promocional.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "alcance-global",
+    "name": "Alcance global",
+    "category": "Marketing y redes sociales",
+    "tags": "global reach alcance global",
+    "url": "/icons/alcance-global.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "segmentacion-de-campana",
+    "name": "Segmentación de campaña",
+    "category": "Marketing y redes sociales",
+    "tags": "campaign targeting segmentación de campaña",
+    "url": "/icons/segmentacion-de-campana.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "carpeta-de-trabajo",
+    "name": "Carpeta de trabajo",
+    "category": "Oficina y productividad",
+    "tags": "office folder carpeta de trabajo",
+    "url": "/icons/carpeta-de-trabajo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "documento-de-texto",
+    "name": "Documento de texto",
+    "category": "Oficina y productividad",
+    "tags": "text document documento de texto",
+    "url": "/icons/documento-de-texto.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "clip-sujetapapeles",
+    "name": "Clip sujetapapeles",
+    "category": "Oficina y productividad",
+    "tags": "paper clip clip sujetapapeles",
+    "url": "/icons/clip-sujetapapeles.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "tijeras-de-oficina",
+    "name": "Tijeras de oficina",
+    "category": "Oficina y productividad",
+    "tags": "scissors tijeras de oficina",
+    "url": "/icons/tijeras-de-oficina.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "regla-de-escritorio",
+    "name": "Regla de escritorio",
+    "category": "Oficina y productividad",
+    "tags": "ruler regla de escritorio",
+    "url": "/icons/regla-de-escritorio.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "lapiz-optico",
+    "name": "Lápiz óptico",
+    "category": "Oficina y productividad",
+    "tags": "stylus lápiz óptico",
+    "url": "/icons/lapiz-optico.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "notas-adhesivas",
+    "name": "Notas adhesivas",
+    "category": "Oficina y productividad",
+    "tags": "sticky notes notas adhesivas",
+    "url": "/icons/notas-adhesivas.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "pizarron-de-trabajo",
+    "name": "Pizarrón de trabajo",
+    "category": "Oficina y productividad",
+    "tags": "whiteboard pizarrón de trabajo",
+    "url": "/icons/pizarron-de-trabajo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "archivero",
+    "name": "Archivero",
+    "category": "Oficina y productividad",
+    "tags": "filing cabinet archivero",
+    "url": "/icons/archivero.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "impresora-de-oficina",
+    "name": "Impresora de oficina",
+    "category": "Oficina y productividad",
+    "tags": "printer impresora de oficina",
+    "url": "/icons/impresora-de-oficina.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "grapadora",
+    "name": "Grapadora",
+    "category": "Oficina y productividad",
+    "tags": "stapler grapadora",
+    "url": "/icons/grapadora.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "sello-de-oficina",
+    "name": "Sello de oficina",
+    "category": "Oficina y productividad",
+    "tags": "rubber stamp sello de oficina",
+    "url": "/icons/sello-de-oficina.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "sobre-postal",
+    "name": "Sobre postal",
+    "category": "Oficina y productividad",
+    "tags": "postal envelope sobre postal",
+    "url": "/icons/sobre-postal.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "agenda-de-escritorio",
+    "name": "Agenda de escritorio",
+    "category": "Oficina y productividad",
+    "tags": "desk planner agenda de escritorio",
+    "url": "/icons/agenda-de-escritorio.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "lista-de-tareas",
+    "name": "Lista de tareas",
+    "category": "Oficina y productividad",
+    "tags": "checklist lista de tareas",
+    "url": "/icons/lista-de-tareas.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "temporizador",
+    "name": "Temporizador",
+    "category": "Oficina y productividad",
+    "tags": "timer temporizador",
+    "url": "/icons/temporizador.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "taza-de-oficina",
+    "name": "Taza de oficina",
+    "category": "Oficina y productividad",
+    "tags": "desk coffee taza de oficina",
+    "url": "/icons/taza-de-oficina.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "planta-de-escritorio",
+    "name": "Planta de escritorio",
+    "category": "Oficina y productividad",
+    "tags": "desk plant planta de escritorio",
+    "url": "/icons/planta-de-escritorio.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "tablero-de-proyectos",
+    "name": "Tablero de proyectos",
+    "category": "Oficina y productividad",
+    "tags": "project board tablero de proyectos",
+    "url": "/icons/tablero-de-proyectos.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "portapapeles",
+    "name": "Portapapeles",
+    "category": "Oficina y productividad",
+    "tags": "clipboard portapapeles",
+    "url": "/icons/portapapeles.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "separadores-de-archivo",
+    "name": "Separadores de archivo",
+    "category": "Oficina y productividad",
+    "tags": "file dividers separadores de archivo",
+    "url": "/icons/separadores-de-archivo.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "papelera-de-escritorio",
+    "name": "Papelera de escritorio",
+    "category": "Oficina y productividad",
+    "tags": "office wastebasket papelera de escritorio",
+    "url": "/icons/papelera-de-escritorio.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "cinta-adhesiva",
+    "name": "Cinta adhesiva",
+    "category": "Oficina y productividad",
+    "tags": "tape dispenser cinta adhesiva",
+    "url": "/icons/cinta-adhesiva.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "organizador-de-lapices",
+    "name": "Organizador de lápices",
+    "category": "Oficina y productividad",
+    "tags": "pencil holder organizador de lápices",
+    "url": "/icons/organizador-de-lapices.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "bandeja-de-entrada",
+    "name": "Bandeja de entrada",
+    "category": "Oficina y productividad",
+    "tags": "inbox tray bandeja de entrada",
+    "url": "/icons/bandeja-de-entrada.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "carrito-de-compras",
+    "name": "Carrito de compras",
+    "category": "Comercio",
+    "tags": "shopping cart carrito de compras",
+    "url": "/icons/carrito-de-compras.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "bolsa-de-compras",
+    "name": "Bolsa de compras",
+    "category": "Comercio",
+    "tags": "shopping bag bolsa de compras",
+    "url": "/icons/bolsa-de-compras.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "tienda-en-linea",
+    "name": "Tienda en línea",
+    "category": "Comercio",
+    "tags": "online store tienda en línea",
+    "url": "/icons/tienda-en-linea.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "caja-registradora",
+    "name": "Caja registradora",
+    "category": "Comercio",
+    "tags": "cash register caja registradora",
+    "url": "/icons/caja-registradora.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "etiqueta-de-oferta",
+    "name": "Etiqueta de oferta",
+    "category": "Comercio",
+    "tags": "sale tag etiqueta de oferta",
+    "url": "/icons/etiqueta-de-oferta.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "codigo-de-barras-comercial",
+    "name": "Código de barras comercial",
+    "category": "Comercio",
+    "tags": "retail barcode código de barras comercial",
+    "url": "/icons/codigo-de-barras-comercial.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "escaner-de-tienda",
+    "name": "Escáner de tienda",
+    "category": "Comercio",
+    "tags": "retail scanner escáner de tienda",
+    "url": "/icons/escaner-de-tienda.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "paquete-de-envio",
+    "name": "Paquete de envío",
+    "category": "Comercio",
+    "tags": "shipping parcel paquete de envío",
+    "url": "/icons/paquete-de-envio.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "camion-de-reparto",
+    "name": "Camión de reparto",
+    "category": "Comercio",
+    "tags": "delivery van camión de reparto",
+    "url": "/icons/camion-de-reparto.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "ubicacion-de-tienda",
+    "name": "Ubicación de tienda",
+    "category": "Comercio",
+    "tags": "store location ubicación de tienda",
+    "url": "/icons/ubicacion-de-tienda.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "vitrina-comercial",
+    "name": "Vitrina comercial",
+    "category": "Comercio",
+    "tags": "display window vitrina comercial",
+    "url": "/icons/vitrina-comercial.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "tarjeta-de-regalo",
+    "name": "Tarjeta de regalo",
+    "category": "Comercio",
+    "tags": "gift card tarjeta de regalo",
+    "url": "/icons/tarjeta-de-regalo.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "moneda-en-mano",
+    "name": "Moneda en mano",
+    "category": "Comercio",
+    "tags": "cash payment moneda en mano",
+    "url": "/icons/moneda-en-mano.png",
+    "style": "3D cartoon"
+  },
+  {
+    "id": "bascula-comercial",
+    "name": "Báscula comercial",
+    "category": "Comercio",
+    "tags": "retail scale báscula comercial",
+    "url": "/icons/bascula-comercial.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "mostrador-de-atencion",
+    "name": "Mostrador de atención",
+    "category": "Comercio",
+    "tags": "service counter mostrador de atención",
+    "url": "/icons/mostrador-de-atencion.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "paquete-fragil",
+    "name": "Paquete frágil",
+    "category": "Comercio",
+    "tags": "fragile parcel paquete frágil",
+    "url": "/icons/paquete-fragil.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "devolucion-de-compra",
+    "name": "Devolución de compra",
+    "category": "Comercio",
+    "tags": "shopping return devolución de compra",
+    "url": "/icons/devolucion-de-compra.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "pago-sin-contacto",
+    "name": "Pago sin contacto",
+    "category": "Comercio",
+    "tags": "contactless payment pago sin contacto",
+    "url": "/icons/pago-sin-contacto.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "cupon-de-descuento",
+    "name": "Cupón de descuento",
+    "category": "Comercio",
+    "tags": "discount coupon cupón de descuento",
+    "url": "/icons/cupon-de-descuento.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "cesta-de-mano",
+    "name": "Cesta de mano",
+    "category": "Comercio",
+    "tags": "hand basket cesta de mano",
+    "url": "/icons/cesta-de-mano.png",
+    "style": "3D clásico"
+  },
+  {
+    "id": "stock-agotado",
+    "name": "Stock agotado",
+    "category": "Comercio",
+    "tags": "out of stock stock agotado",
+    "url": "/icons/stock-agotado.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "lista-de-compras",
+    "name": "Lista de compras",
+    "category": "Comercio",
+    "tags": "shopping list lista de compras",
+    "url": "/icons/lista-de-compras.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "entrega-en-tienda",
+    "name": "Entrega en tienda",
+    "category": "Comercio",
+    "tags": "store pickup entrega en tienda",
+    "url": "/icons/entrega-en-tienda.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "garantia-comercial",
+    "name": "Garantía comercial",
+    "category": "Comercio",
+    "tags": "warranty garantía comercial",
+    "url": "/icons/garantia-comercial.png",
+    "style": "Plano 2D"
+  },
+  {
+    "id": "caja-de-suscripcion",
+    "name": "Caja de suscripción",
+    "category": "Comercio",
+    "tags": "subscription box caja de suscripción",
+    "url": "/icons/caja-de-suscripcion.png",
+    "style": "Plano 2D"
   }
 ]

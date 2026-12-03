@@ -12,7 +12,8 @@ const Development=require('./local-development.cjs');
 const Updates=require('./local-updates.cjs');
 const MCP=require('./mcp.cjs');
 
-const runtime=app.isPackaged?path.join(process.resourcesPath,'runtime','node.exe'):path.join(__dirname,'runtime',process.arch,'node.exe');
+const runtimeName=process.platform==='win32'?'node.exe':'node';
+const runtime=app.isPackaged?path.join(process.resourcesPath,'runtime',runtimeName):path.join(__dirname,'runtime',process.arch,runtimeName);
 const closeSmoke=process.argv.includes('--desktop-close-smoke');
 const smoke=process.argv.includes('--desktop-smoke')||closeSmoke;
 if(smoke&&process.env.UNES_DESKTOP_TEST_PROFILE)app.setPath('userData',path.resolve(process.env.UNES_DESKTOP_TEST_PROFILE));
@@ -165,7 +166,7 @@ async function start() {
   try{lastUpdate=JSON.parse(await fs.readFile(updateReceiptFile,'utf8'));if(lastUpdate?.status==='prepared'&&lastUpdate.fingerprint===runningBuild.fingerprint){lastUpdate.status='applied';lastUpdate.appliedAt=new Date().toISOString();await S.atomicWrite(updateReceiptFile,JSON.stringify(lastUpdate,null,2)+'\n');}}
   catch(error){if(error.code!=='ENOENT')await log('No se pudo leer el registro de actualización: '+error.message);lastUpdate=null;}
   registerBridge();
-  window=new BrowserWindow({...config.bounds,minWidth:S.WINDOW_MINIMUM.width,minHeight:S.WINDOW_MINIMUM.height,autoHideMenuBar:true,title:'Tecmilenio Designer',backgroundColor:'#f8f7f1',show:!smoke,icon:path.join(__dirname,'../build/icon.ico'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,partition:'persist:tecmi-designer',spellcheck:true}});
+  window=new BrowserWindow({...config.bounds,minWidth:S.WINDOW_MINIMUM.width,minHeight:S.WINDOW_MINIMUM.height,autoHideMenuBar:true,title:'Tecmilenio Designer',backgroundColor:'#f8f7f1',show:!smoke,...(process.platform==='win32'?{icon:path.join(__dirname,'../build/icon.ico')}:{}),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,partition:'persist:tecmi-designer',spellcheck:true}});
   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   window.webContents.on('will-navigate',(event,url)=>{if(!S.allowedNavigation(url,origin))event.preventDefault();});
   window.webContents.on('will-redirect',(event,url)=>{if(!S.allowedNavigation(url,origin))event.preventDefault();});

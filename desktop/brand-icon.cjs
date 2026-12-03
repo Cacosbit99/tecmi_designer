@@ -15,4 +15,16 @@ async function writeIcon(input,destination) {
   await fs.mkdir(path.dirname(destination),{recursive:true});await fs.writeFile(destination,Buffer.concat([header,png]));
 }
 
-module.exports={writeIcon};
+// Icono PNG cuadrado para macOS (electron-builder genera el .icns a partir de un PNG de 512 px o más).
+async function writePng(input,destination,size=512) {
+  const original=PNG.sync.read(await fs.readFile(input));
+  const output=new PNG({width:size,height:size}),inner=Math.round(size*232/256);
+  const ratio=Math.min(inner/original.width,inner/original.height),width=Math.round(original.width*ratio),height=Math.round(original.height*ratio),ox=Math.floor((size-width)/2),oy=Math.floor((size-height)/2);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const src=(Math.min(original.height-1,Math.floor(y/ratio))*original.width+Math.min(original.width-1,Math.floor(x/ratio)))*4,target=((y+oy)*size+x+ox)*4;
+    for(let c=0;c<4;c++)output.data[target+c]=original.data[src+c];
+  }
+  await fs.mkdir(path.dirname(destination),{recursive:true});await fs.writeFile(destination,PNG.sync.write(output));
+}
+
+module.exports={writeIcon,writePng};

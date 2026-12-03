@@ -15,6 +15,7 @@
     "desktop": "npm run desktop:prepare && electron .",
     "desktop:pack": "npm run desktop:prepare && electron-builder --config desktop/builder.cjs --win --dir",
     "desktop:build": "npm run desktop:prepare -- --all && electron-builder --config desktop/builder.cjs --win nsis --x64 --arm64 && npm run desktop:verify",
+    "desktop:build:mac": "npm run desktop:prepare -- --all && electron-builder --config desktop/builder.cjs --mac dmg zip --x64 --arm64",
     "desktop:verify": "node desktop/verify-package.cjs"
   },
   "engines": {

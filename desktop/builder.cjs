@@ -6,7 +6,7 @@ module.exports={
   files:['desktop/local-updates.cjs','desktop/build-manifest.json','desktop/render-worker.cjs','desktop/mcp.cjs','desktop/local-development.cjs','desktop/main.cjs','desktop/preload.cjs','desktop/security.cjs','desktop/project-directory.cjs','dist/core.js','dist/project-file-core.js','build/icon.ico','package.json'],
   extraResources:[
     ...MCP.resources(),
-    {from:'desktop/runtime/${arch}',to:'runtime',filter:['node.exe','manifest.json','LICENSE.txt']},
+    {from:'desktop/runtime/${arch}',to:'runtime',filter:['node.exe','node','manifest.json','LICENSE.txt']},
     {from:'desktop/sidecar.cjs',to:'service/desktop/sidecar.cjs'},
     {from:'server',to:'service/server',filter:['**/*.cjs','**/*.py','**/*.txt']},
     {from:'dist',to:'service/dist',filter:['**/*','!**/*.map']},
@@ -14,6 +14,9 @@ module.exports={
   ],
   asar:true,npmRebuild:false,forceCodeSigning:false,
   win:{target:[{target:'nsis',arch:['x64','arm64']}],icon:'build/icon.ico',artifactName:'Tecmilenio-Designer-${version}-Windows-Setup.${ext}',signExecutable:false},
+  // macOS: se construye en un runner macOS (ver .github/workflows/macos-installer.yml). Firma ad-hoc ('-'), sin Developer ID ni notarización por ahora.
+  mac:{target:[{target:'dmg',arch:['x64','arm64']},{target:'zip',arch:['x64','arm64']}],icon:'build/icon.png',category:'public.app-category.graphics-design',artifactName:'Tecmilenio-Designer-${version}-macOS-${arch}.${ext}',identity:'-',hardenedRuntime:false,gatekeeperAssess:false,fileAssociations:[{ext:'tecmi',name:'Proyecto editable Tecmilenio Designer',description:'Proyecto con capas editables de Tecmilenio Designer',role:'Editor'}]},
+  dmg:{title:'Tecmilenio Designer ${version}'},
   nsis:{oneClick:false,perMachine:false,allowToChangeInstallationDirectory:true,deleteAppDataOnUninstall:false,createDesktopShortcut:true,createStartMenuShortcut:true,shortcutName:'Tecmilenio Designer',installerIcon:'build/icon.ico',uninstallerIcon:'build/icon.ico',include:'build/installer.nsh'},
   fileAssociations:[{ext:'tecmi',name:'Proyecto editable Tecmilenio Designer',description:'Proyecto con capas editables de Tecmilenio Designer',role:'Editor',icon:'build/icon.ico'}],
   publish:null

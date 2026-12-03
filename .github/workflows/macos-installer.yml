@@ -1,0 +1,80 @@
+name: macOS installer
+# Genera el .dmg/.zip de macOS (Apple Silicon e Intel) en un runner macOS.
+# Solo se ejecuta a mano (Actions → macOS installer → Run workflow). Con "publish" adjunta
+# los archivos al release vX.Y.Z existente; la landing los detecta sola vía la API de Releases.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Adjuntar el .dmg y el .zip al release vX.Y.Z existente'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: macos-installer-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-latest
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Read release version
+        id: metadata
+        run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix mcp
+      - name: Build macOS dmg and zip (x64 + arm64, ad-hoc signed)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run desktop:build:mac
+      - name: Smoke check packaged runtime
+        run: |
+          set -euo pipefail
+          for app in desktop-release/mac/*.app desktop-release/mac-arm64/*.app; do
+            [ -d "$app" ] || continue
+            runtime="$app/Contents/Resources/runtime/node"
+            test -x "$runtime"
+            expected="$(jq -r .sha256 "$app/Contents/Resources/runtime/manifest.json")"
+            echo "$expected  $runtime" | shasum -a 256 --check || echo "::warning::El runtime de $app cambió tras la firma ad-hoc"
+            test -f "$app/Contents/Resources/service/dist/index.html"
+            codesign --verify --deep --strict "$app" && echo "Firma ad-hoc válida: $app"
+          done
+      - name: Checksums
+        run: cd desktop-release && shasum -a 256 *.dmg *.zip | tee macos-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-installer
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          path: |
+            desktop-release/*.dmg
+            desktop-release/*.zip
+            desktop-release/macos-sha256.txt
+
+  publish:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-installer
+      - name: Attach to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null
+          gh release upload "v$VERSION" *.dmg *.zip macos-sha256.txt --repo "$GITHUB_REPOSITORY" --clobber

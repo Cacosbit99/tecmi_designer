@@ -306,8 +306,8 @@ test('Unified settings keep one gear and preserve original configuration, appear
  assert.equal(native.theme.value,'graphite');assert.equal(native.smooth.getAttribute('aria-pressed'),'true');
  assert.equal(JSON.stringify(w.UnesEditor.document()),before);assert.equal(e.saved.length,saved);assert.equal(JSON.stringify(w.UnesEditor.historyStats()),history);
  assert.equal(d.querySelector('#commandLayers'),null,'There is no duplicate layers proxy');
- assert.equal(d.querySelector('#projectEditMenu #toggleInspector'),native.inspector);
- assert.equal(native.inspector.classList.contains('command-icon-only'),false,'Menu keeps the layers label visible');
+ assert.equal(d.querySelector('.top-actions > #toggleInspector'),native.inspector);
+ assert.equal(native.inspector.getAttribute('aria-label'),'Capas');
 });
 
 test('MCP heartbeat keeps its icon and original action after native status text refreshes',async t=>{
@@ -361,17 +361,39 @@ test('Basic template documents can be previewed without replacing or saving the 
  assert.equal(e.w.UnesEditor.template('unknown'),null);assert.equal(JSON.stringify(e.w.UnesEditor.document()),before);assert.equal(e.saved.length,0);e.w.close();
 });
 
-test('Crystal inspector stacks desktop controls and restores tabs on smaller screens without editing the project',async()=>{
+test('Crystal inspector switches between Capas and Propiedades without changing the project',async()=>{
   const e=await editor(),w=e.w,before=JSON.stringify(w.UnesEditor.document()),logo=w.document.querySelector('.tecmi-brand-lockup').outerHTML;
-  let onChange;const media={matches:true,addEventListener:(event,fn)=>{onChange=fn}};w.matchMedia=()=>media;
+  w.matchMedia=()=>({matches:true,addEventListener(){}});
   w.eval(readFileSync(join(base,'studio-shell.js'),'utf8'));await settle();
   assert.equal(w.document.querySelector('.editor .flow-area'),null);assert.ok(w.document.querySelector('#panel-ai #flowCards'));
-  assert.ok(w.document.querySelector('.inspector').classList.contains('stacked-inspector'));
-  e.click('[data-inspector="properties"]');assert.equal(w.document.querySelector('#layersPane').hidden,false);assert.equal(w.document.querySelector('#propertiesPane').hidden,false);
-  media.matches=false;onChange();assert.equal(w.document.querySelector('#layersPane').hidden,true);assert.equal(w.document.querySelector('#propertiesPane').hidden,false);
-  e.click('[data-inspector="layers"]');assert.equal(w.document.querySelector('#layersPane').hidden,false);assert.equal(w.document.querySelector('#propertiesPane').hidden,true);
+  e.click('[data-inspector="properties"]');assert.equal(w.document.querySelector('#layersPane').hidden,true);assert.equal(w.document.querySelector('#propertiesPane').hidden,false);
+  e.click('#toggleInspector');assert.equal(w.document.querySelector('#layersPane').hidden,false);assert.equal(w.document.querySelector('#propertiesPane').hidden,true);
+  assert.equal(w.document.querySelector('[data-inspector="layers"]').getAttribute('aria-pressed'),'true');
+  e.click('[data-inspector="properties"]');e.click('[data-inspector="layers"]');
+  assert.equal(w.document.querySelector('#layersPane').hidden,false);assert.equal(w.document.querySelector('#propertiesPane').hidden,true);
   e.click('#studioAiShortcut');assert.ok(w.document.querySelector('#panel-ai').classList.contains('active'));
   assert.equal(w.document.querySelector('.tecmi-brand-lockup').outerHTML,logo);assert.equal(JSON.stringify(w.UnesEditor.document()),before);assert.equal(e.saved.length,0);w.close();
+});
+
+test('Desktop fill uses the native picker and accepts arbitrary hex values with undo',async t=>{
+  const e=await editor(),w=e.w,d=w.document;t.after(()=>w.close());
+  const touch=await studioTouch(e);
+  await touch.resize(false);
+  w.eval(readFileSync(join(base,'tecmi-editor.js'),'utf8'));await w.TecmiEditorLayoutReady;
+  assert.equal(d.querySelector('.tecmi-quick-rail'),null);
+  w.UnesEditor.selectLayers(['text1']);e.click('[data-inspector="properties"]');await settle();
+  const original=w.UnesEditor.selected().color;
+  const hex='[aria-label="Código hexadecimal del color"]',picker='#propertiesContent input[aria-label="COLOR"]';
+  assert.equal(d.querySelector(picker).closest('.tecmi-color-custom')!==null,true);
+  e.change(hex,'c94720');await settle();
+  assert.equal(w.UnesEditor.selected().color,'#c94720');assert.equal(d.querySelector(picker).value,'#c94720');
+  e.change(picker,'#8a34de');await settle();
+  assert.equal(w.UnesEditor.selected().color,'#8a34de');assert.equal(d.querySelector(hex).value,'#8A34DE');
+  e.change(hex,'xyz');assert.equal(d.querySelector(hex).validity.valid,false);assert.equal(w.UnesEditor.selected().color,'#8a34de');
+  e.click('#undoBtn');await settle();assert.equal(w.UnesEditor.document().layers.find(layer=>layer.id==='text1').color,'#c94720');
+  e.click('#undoBtn');await settle();assert.equal(w.UnesEditor.document().layers.find(layer=>layer.id==='text1').color,original);
+  w.UnesEditor.selectLayers(['locked'],{includeLocked:true});await settle();
+  assert.equal(d.querySelector(picker).disabled,true);assert.equal(d.querySelector(hex).disabled,true);
 });
 test('Text, color and layer name changes actually update the design',async()=>{
   const e=await editor();e.click('[data-id="text1"].layer-row');

@@ -69,12 +69,6 @@ body.crystal-redesign .layer-row.layer-block.selected{background:var(--crystal-a
 body.crystal-redesign .layer-block-thumb{width:28px;height:30px}
 body.crystal-redesign .layer-block-tools{gap:6px}
 body.crystal-redesign .layer-block-tools :is(input,select,button){background:var(--crystal-panel);color:var(--shell-ink);border-color:var(--shell-edge)}
-@media(min-width:1180px){
-  body.crystal-redesign .stacked-inspector .inspector-tabs{display:none}
-  body.crystal-redesign .stacked-inspector #propertiesPane{max-height:60%;min-height:110px;flex:0 1 auto;overflow:auto;border-bottom:1px solid var(--shell-edge)}
-  body.crystal-redesign .stacked-inspector #layersPane{flex:1 1 200px;min-height:160px}
-  body.crystal-redesign .stacked-inspector .inspector-heading{padding:13px 14px 9px}
-}
 @media(min-width:1600px){body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel{width:274px}body.crystal-redesign .inspector{width:300px}}
 @media(min-width:1001px) and (max-width:1179px){body.crystal-balanced.crystal-redesign:has(.rail-item.active) .library-panel{width:220px}body.crystal-redesign .inspector{width:248px;overflow:auto}}
 @media(max-width:1000px){

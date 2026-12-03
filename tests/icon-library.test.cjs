@@ -2,13 +2,19 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 test('Icon library filters accents and categories and inserts a portable resource',{timeout:10000},async()=>{
  const dom=new JSDOM('<div id="panel-elements"><div class="element-grid"></div></div>',{runScripts:'outside-only'});const w=dom.window;let added,resolveAdded;const inserted=new Promise(resolve=>{resolveAdded=resolve});
  const catalog=JSON.parse(fs.readFileSync('dist/icons/catalog.json','utf8'));
- assert.equal(catalog.length,30);assert.equal(new Set(catalog.map(x=>x.id)).size,30);
+ assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
+ const collections=catalog.filter(item=>item.collection);
+ assert.equal(collections.length,204);assert.equal(new Set(collections.map(item=>item.collection)).size,13);
  w.UnesEditor={ready:Promise.resolve(),addAsset:a=>{added=a;resolveAdded()},toast:()=>{}};
  w.fetch=async url=>url.endsWith('.json')?{ok:true,json:async()=>catalog}:{ok:true,blob:async()=>new w.Blob(['icon'],{type:'image/png'})};
  w.eval(fs.readFileSync('dist/icon-library.js','utf8'));await new Promise(r=>setImmediate(r));
  const input=w.document.querySelector('#iconSearch');input.value='lapiz';input.dispatchEvent(new w.Event('input'));assert.equal(w.document.querySelectorAll('#iconGrid button[data-insert]').length,1);
  input.value='';input.dispatchEvent(new w.Event('input'));[...w.document.querySelectorAll('#iconCategories button')].find(b=>b.textContent==='Ciencia').click();assert.equal(w.document.querySelectorAll('#iconGrid button[data-insert]').length,5);
- w.document.querySelector('#iconGrid button[data-insert]').click();await inserted;assert.equal(added.type,'image');assert.ok(added.url.startsWith('data:image/png;base64,'));dom.window.close();
+ w.document.querySelector('[data-type=collection]').click();
+ assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,collections.length);
+ input.value='brujula dorada';input.dispatchEvent(new w.Event('input'));
+ assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,1);
+ w.document.querySelector('#iconGrid button[data-insert]').click();await inserted;assert.equal(added.name,'Brújula dorada');assert.equal(added.type,'image');assert.ok(added.url.startsWith('data:image/png;base64,'));dom.window.close();
 });
 test('Project thumbnail renders the persisted shadow effect',()=>{
  const {preview}=require('../server/preview.cjs');const svg=preview({width:500,height:500,background:'#ffffff',layers:[{id:'a',type:'rect',x:50,y:50,w:100,h:100,color:'#123456',opacity:1,visible:true,shadow:{enabled:true,color:'#000000',opacity:.3,x:10,y:15,blur:20}}]},()=>null);
@@ -27,8 +33,9 @@ test('A failed graphics request remains visible after a library refresh and retr
  await wait(()=>$('#iconCount')?.textContent.includes('Gráficos no disponibles')&&!$('#reloadElementAssets').disabled);
  w.dispatchEvent(new w.Event('unes:assets'));await wait(()=>!$('#reloadElementAssets').disabled);assert.match($('#iconCount').textContent,/Gráficos no disponibles/);
  failing=false;$('#reloadElementAssets').click();await wait(()=>!$('#iconCount').textContent.includes('no disponibles')&&!$('#reloadElementAssets').disabled);
- $('#elementTypes [data-type=icon]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,30);
- $('#reloadElementAssets').click();await wait(()=>!$('#reloadElementAssets').disabled);assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,30);
+ const total=JSON.parse(fs.readFileSync('dist/icons/catalog.json')).length;
+ $('#elementTypes [data-type=icon]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,total);
+ $('#reloadElementAssets').click();await wait(()=>!$('#reloadElementAssets').disabled);assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,total);
  $('#elementTypes [data-type=image]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,JSON.parse(fs.readFileSync('dist/template-gallery/resources.json')).length);
 });
 

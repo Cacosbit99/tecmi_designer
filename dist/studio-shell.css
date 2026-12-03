@@ -51,11 +51,6 @@
 .crystal-balanced .property-empty{padding:20px 14px;font-size:11px;color:rgb(var(--tecmi-ui-green-600))}
 .crystal-balanced .layers-hint{padding:14px;font-size:10px;color:rgb(var(--tecmi-ui-green-600))}
 .crystal-balanced .inspector-heading{padding:16px 14px 10px}
-.crystal-balanced .stacked-inspector{display:flex;flex-direction:column}
-.crystal-balanced .stacked-inspector #propertiesPane{order:1;border-bottom:1px solid #ffffffbd;max-height:42%;overflow:auto;flex-shrink:0}
-.crystal-balanced .stacked-inspector #layersPane{order:2;min-height:180px}
-.crystal-balanced .stacked-inspector .inspector-tabs{order:0}
-.crystal-balanced .stacked-inspector .inspector-context{padding-bottom:4px}
 .crystal-balanced .icon-search-label,.crystal-balanced .tool-unavailable small{color:rgb(var(--tecmi-ui-green-600))}
 .crystal-balanced .catalog-types button,.crystal-balanced .tool-categories button{background:#ffffff85;border-color:#ffffffd4}
 .crystal-balanced .catalog-types button[aria-pressed=true],.crystal-balanced .tool-categories button[aria-pressed=true]{color:#fff;background:linear-gradient(110deg,rgb(var(--tecmi-ui-green-700)),rgb(var(--tecmi-ui-green-600)));border-color:rgb(var(--tecmi-ui-green-500))}

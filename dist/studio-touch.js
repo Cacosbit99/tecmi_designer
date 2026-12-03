@@ -97,7 +97,7 @@ window.UnesStudioTouchReady = (async () => {
     $('#'+id)?.addEventListener('click', () => { if (current === 'tools') close(); });
   }
   $('#panelClose')?.addEventListener('click',() => { if (mobile) close(); });
-  $('#toggleInspector')?.addEventListener('click',() => { if (mobile) show('properties',$('#toggleInspector')); });
+  $('#toggleInspector')?.addEventListener('click',() => { if (mobile) show('layers',$('#toggleInspector')); });
   // A tapped layer may switch the native inspector to properties. Reflect that state.
   const tabObserver = new MutationObserver(() => {
     if (!mobile || !['layers','properties'].includes(current)) return;

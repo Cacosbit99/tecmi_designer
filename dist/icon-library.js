@@ -1,16 +1,33 @@
 (async()=>{
  const E=window.UnesEditor;await E.ready;const panel=document.querySelector('#panel-elements');
  panel.classList.add('elements-studio');
- const section=document.createElement('section');section.className='element-browser';section.innerHTML=`<div class="element-navigation"><div class="element-search-row"><label class="icon-search-label"><span aria-hidden="true">⌕</span><input id="iconSearch" type="search" placeholder="Buscar elementos" aria-label="Buscar elementos"></label><button id="elementFilterToggle" aria-label="Mostrar filtros de elementos" aria-expanded="false" aria-controls="elementFilters">☷</button></div><div class="element-types-row"><button id="elementTypePrev" aria-label="Ver tipos anteriores">‹</button><div id="elementTypes" class="catalog-types" role="group" aria-label="Tipos de elementos"></div><button id="elementTypeNext" aria-label="Ver más tipos de elementos">›</button></div><div id="elementFilters" hidden><details class="element-themes" open><summary>Filtrar por tema</summary><div id="iconCategories" class="icon-categories" role="group" aria-label="Categorías de iconos"></div></details><div class="element-utilities"><button id="elementUpload">Subir archivo</button><button id="elementTemplates">Ver plantillas</button><button id="reloadElementAssets" title="Actualizar el catálogo y la biblioteca">↻ Actualizar</button></div></div><div class="element-suggestions" role="group" aria-label="Ideas para buscar"></div></div><div class="catalog-result-bar"><button id="elementBack" hidden>‹ Todos los elementos</button><p id="iconCount" role="status"></p><button id="clearElementFilters" hidden>Limpiar</button></div><div id="iconGrid" class="element-results"></div><div id="elementSavedSlot" hidden></div>`;
+ const section=document.createElement('section');section.className='element-browser';section.innerHTML=`<div class="element-navigation"><div class="element-search-row"><label class="icon-search-label"><span aria-hidden="true">⌕</span><input id="iconSearch" type="search" placeholder="Buscar elementos" aria-label="Buscar elementos"></label><button id="elementFilterToggle" aria-label="Mostrar filtros de elementos" aria-expanded="false" aria-controls="elementFilters">☷</button></div><div class="element-types-row"><button id="elementTypePrev" aria-label="Ver tipos anteriores">‹</button><div id="elementTypes" class="catalog-types" role="group" aria-label="Tipos de elementos"></div><button id="elementTypeNext" aria-label="Ver más tipos de elementos">›</button></div><div id="elementFilters" hidden><details class="element-themes" open><summary>Filtrar por tema</summary><div id="iconCategories" class="icon-categories" role="group" aria-label="Categorías de iconos"></div></details><div class="element-utilities"><button id="elementTemplates">Ver plantillas</button><button id="reloadElementAssets" title="Actualizar el catálogo y la biblioteca">↻ Actualizar</button></div></div><div class="element-catalog-actions"><button type="button" id="elementUpload">Subir archivo</button></div></div><div class="catalog-result-bar"><button id="elementBack" hidden>‹ Todos los elementos</button><p id="iconCount" role="status"></p><button id="clearElementFilters" hidden>Limpiar</button></div><div id="iconGrid" class="element-results"></div><div id="elementSavedSlot" hidden></div>`;
  panel.querySelector('.panel-heading')?.after(section);if(!section.isConnected)panel.append(section);
  const Catalog=window.UnesElementCatalog||(window.UnesElementCatalog={normalize:value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),families:[],state:{type:'all',category:'Todos',query:''}});
  Catalog.matches=Catalog.matches||((item,query)=>Catalog.normalize(query).trim().split(/\s+/).filter(Boolean).every(word=>Catalog.normalize([item.name,item.category,item.family,item.style,Array.isArray(item.tags)?item.tags.join(' '):item.tags].join(' ')).includes(word)));
  Catalog.isIconPreset=item=>item.pack==='icon-presets';
  const $=s=>section.querySelector(s),normalize=Catalog.normalize;let type='all',category='Todos',items=[],mediaLoading=false,bundledLoading=false,loadMessages={};
- const types={all:'Todo',shape:'Formas',preset:'Iconos',icon:'Gráficos',image:'Fotos',frame:'Marcos',text:'Texto',component:'Editables',background:'Fondos',video:'Videos',recent:'Recientes',saved:'Mis componentes'};let recent=[];try{recent=JSON.parse(localStorage.getItem('unes_element_recents_v1'))||[];if(!Array.isArray(recent))recent=[]}catch{}
+ const types={all:'Todo',shape:'Formas',preset:'Iconos editables',collection:'Colecciones',icon:'Iconos PNG',image:'Fotos',frame:'Marcos',text:'Texto',component:'Editables',background:'Fondos',video:'Videos',recent:'Recientes',saved:'Mis componentes'};let recent=[];try{recent=JSON.parse(localStorage.getItem('unes_element_recents_v1'))||[];if(!Array.isArray(recent))recent=[]}catch{}
  const native=(id,name,type,category,tags,glyph,action)=>({id,name,type,category,tags,glyph,action});
  function shape(name,kind,w,h,options={}){const d=E.document();E.addLayer({type:kind,name,x:(d.width-w)/2,y:(d.height-h)/2,w,h,color:'#3974dc',...options})}
  items=[native('rect','Rectángulo','shape','Básicos','forma cuadrado bloque tarjeta rectangle square','▭',()=>panel.querySelector('[data-add=rect]').click()),native('circle','Círculo','shape','Básicos','forma circulo redondo circle','◯',()=>panel.querySelector('[data-add=circle]').click()),native('line','Línea','shape','Básicos','linea separador trazo horizontal','━',()=>shape('Línea','rect',480,6)),native('pill','Cápsula','shape','Básicos','boton etiqueta pastilla ovalo','⬭',()=>shape('Cápsula','rect',340,100,{radius:50})),native('rounded','Tarjeta redondeada','shape','Básicos','tarjeta marco rectangulo esquinas','▢',()=>shape('Tarjeta redondeada','rect',420,260,{radius:28}))];
+
+ const shapeVariants=[
+  ['rect','Rectángulo',.68,{radius:26}],
+  ['circle','Círculo',1,{}],
+  ['arc','Arco',.5,{vector:{d:'M0 50 A50 50 0 0 1 100 50 Z',width:100,height:50}}]
+ ];
+ for(const [kind,name,ratio,options] of shapeVariants){
+  for(const [style,color] of [['verde','#064d38'],['menta','#90dbc8'],['con contorno','#f8f4e8']]){
+   const label=name+' '+style;
+   const extra=style==='con contorno'?{outline:{enabled:true,color:'#064d38',width:4,opacity:1}}:{};
+   const preset=native(kind+'-'+style.replaceAll(' ','-'),label,'shape','Básicos','forma arco redondo verde menta contorno','',()=>{
+    const d=E.document(),width=Math.round(Math.min(d.width,d.height)*.3);
+    shape(name,kind==='circle'?'circle':'rect',width,Math.round(width*ratio),{...options,color,...extra});
+   });
+   items.push({...preset,shapeStyle:{kind,color,outlined:style==='con contorno'}});
+  }
+ }
  for(const [preset,name,tags,glyph] of [['title','Título','texto titulo encabezado letra headline','T'],['subtitle','Subtítulo','texto subtitulo frase','Tt'],['body','Texto de cuerpo','texto parrafo descripcion','Aa']])items.push(native('text-'+preset,name,'text','Tipografía',tags,glyph,()=>panel.querySelector('[data-text-preset='+preset+']').click()));
  for(const preset of window.UnesPro?.textPresets||[]){items.push({...native('creative-'+preset.id,preset.name,'text','Texto creativo','texto tipografia degradado volumen 3d '+preset.name,preset.text,()=>window.UnesTextStudio.insert(preset)),textStyle:preset})}
  for(const [id,name,color,end] of [['blue','Azul Crystal','#17478b','#7260d2'],['mint','Menta suave','#e4f5f2','#c9e7ff'],['night','Azul profundo','#062c3c','#174c72']])items.push({...native('bg-'+id,name,'background','Degradados','fondo degradado background '+name,'◩',()=>{const d=E.document();E.applyDocument({...d,layers:[{id:crypto.randomUUID(),type:'rect',name:'Fondo · '+name,x:0,y:0,w:d.width,h:d.height,color,gradient:end,visible:true,locked:false,opacity:1},...d.layers]});E.toast('Fondo añadido detrás de los elementos, como capa editable.')}),swatch:[color,end]});
@@ -23,7 +40,7 @@
   const button=document.createElement('button');button.type='button';button.className='element-tile element-tile-'+item.type;button.dataset.insert=item.id;button.title='Añadir '+item.name;button.setAttribute('aria-label','Añadir '+item.name);
   const visual=document.createElement('span');visual.className='element-visual';
   if(item.url){const image=document.createElement(item.type==='video'?'video':'img');image.src=item.url;if(item.type==='video'){image.preload='metadata';image.muted=true;}else{image.alt='';image.loading='lazy';}visual.append(image);}
-  else if(item.type==='shape'){const shape=document.createElement('i');shape.className='element-shape element-shape-'+item.id;visual.append(shape);}
+  else if(item.type==='shape'){const shape=document.createElement('i');shape.className='element-shape element-shape-'+(item.shapeStyle?.kind||item.id);if(item.shapeStyle){shape.style.background=item.shapeStyle.color;if(item.shapeStyle.outlined)shape.classList.add('element-shape-outlined');}visual.append(shape);}
   else if(item.frameShape){const frame=document.createElement('i');frame.className='element-frame element-frame-'+item.frameShape;visual.append(frame);}
   else{const glyph=document.createElement('span');glyph.className='element-glyph';glyph.textContent=item.glyph||'▶';if(item.textStyle){const p=item.textStyle;Object.assign(glyph.style,{fontWeight:p.weight,fontSize:'18px',color:p.color,background:p.gradient?window.UnesPro.gradientCss({...p,w:200,h:70}):'',backgroundClip:p.gradient?'text':'',webkitTextFillColor:p.gradient?'transparent':''});}if(item.swatch){glyph.style.background='linear-gradient(135deg,'+item.swatch.join(',')+')';glyph.textContent='';}visual.append(glyph);}
   const label=document.createElement('span');label.className='element-tile-label';label.textContent=item.name;button.append(visual,label);button.onclick=()=>insert(item,button);
@@ -39,15 +56,18 @@
  function render(){
   const query=$('#iconSearch').value.trim(),home=type==='all'&&!query&&category==='Todos';
   $('#elementTypes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));$('#iconCategories').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===category)));
-  const words=normalize(query).split(/\s+/).filter(Boolean);let found=items.filter(i=>(type==='all'||(type==='recent'?recent.includes(i.id):i.type===type))&&(category==='Todos'||i.category===category)&&words.every(q=>normalize(i.name+' '+i.category+' '+i.tags+' '+types[i.type]).includes(q)));
+  const words=normalize(query).split(/\s+/).filter(Boolean);let found=items.filter(i=>(type==='all'||(type==='recent'?recent.includes(i.id):type==='collection'?i.type==='icon'&&i.collection:i.type===type))&&(category==='Todos'||i.category===category)&&words.every(q=>normalize(i.name+' '+i.category+' '+i.tags+' '+types[i.type]+(i.collection?' colecciones':'')).includes(q)));
   if(type==='recent')found.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));else found.sort((a,b)=>a.name.localeCompare(b.name,'es'));
   const familyFound=(Catalog.families||[]).filter(i=>(type==='all'||type==='component'||type==='preset'&&Catalog.isIconPreset(i)||type==='recent'&&(Catalog.recentFamilies||[]).includes(i.pack+'/'+i.id+'/'+i.version))&&(category==='Todos'||i.category===category)&&Catalog.matches(i,query));
   const total=found.length+familyFound.length,messages=Object.values(loadMessages);$('#iconCount').textContent=(home?'Explora por categoría':type==='saved'?'Tus componentes guardados en este equipo':total+(total===1?' resultado':' resultados'))+(messages.length?' · '+messages.join(' · '):'');
   $('#elementBack').hidden=home;$('#clearElementFilters').hidden=home;section.classList.toggle('is-browsing',home);$('#elementSavedSlot').hidden=type!=='saved';
   const root=$('#iconGrid'),families=section.querySelector('.local-packs');root.replaceChildren();
   if(home){group(root,'recent',recent.map(id=>items.find(i=>i.id===id)).filter(Boolean),true,'Usados recientemente');}
-  const kinds=type==='all'?['shape','icon','image','frame','text','background','video']:[type];
-  for(const kind of kinds)group(root,kind,found.filter(i=>type==='all'?i.type===kind:true),type==='all',null,type==='all'?kind:null);
+  const kinds=type==='all'?['collection','shape','icon','image','frame','text','background','video']:[type];
+  for(const kind of kinds){
+   const entries=type==='all'?found.filter(i=>kind==='collection'?i.type==='icon'&&i.collection:i.type===kind&&(kind!=='icon'||!i.collection)):found;
+   group(root,kind,entries,home,null,kind);
+  }
   // The local pack module owns its thumbnails and can move this same node without
   // recreating source caches or insertion handlers.
   if(families){const first=root.querySelector('.element-group-image');if(first)first.before(families);else root.append(families);}
@@ -62,7 +82,6 @@
  $('#elementTypePrev').onclick=()=>$('#elementTypes').scrollBy?.({left:-160,behavior:'smooth'});$('#elementTypeNext').onclick=()=>$('#elementTypes').scrollBy?.({left:160,behavior:'smooth'});
  $('#elementBack').onclick=()=>choose('all');
  $('#elementFilterToggle').onclick=()=>{const toggle=$('#elementFilterToggle'),open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));$('#elementFilters').hidden=!open;};
- for(const word of ['Educación','Restaurante','Flechas','Tecnología']){const b=document.createElement('button');b.type='button';b.textContent=word;b.onclick=()=>{type='all';category='Todos';$('#iconSearch').value=word;render();};$('.element-suggestions').append(b);}
  // Late-mounted tools keep their existing listeners, but no longer sit above search.
  function organize(){for(const item of panel.querySelectorAll('#frameGallery,.fill-library'))item.hidden=true;const component=panel.querySelector('#componentStudio'),slot=$('#elementSavedSlot');if(component&&component.parentNode!==slot){slot.append(component);component.hidden=false;component.open=type==='saved';}}
  const mounts=new MutationObserver(organize);mounts.observe(panel,{childList:true,subtree:true});organize();window.addEventListener('pagehide',()=>mounts.disconnect(),{once:true});

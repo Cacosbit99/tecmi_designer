@@ -1,7 +1,7 @@
 (async()=>{
  'use strict';
  const E=window.UnesEditor;await E.ready;
- const $=s=>document.querySelector(s),app=$('.app'),inspector=$('.inspector');
+ const $=s=>document.querySelector(s),app=$('.app');
  // Relocate the existing controls so their handlers, selected values and dialogs survive.
  const toolbar=$('.editor-toolbar');
  if($('#openCanvasFormats'))toolbar.firstElementChild.append($('#openCanvasFormats'));
@@ -10,13 +10,6 @@
  const shortcut=document.createElement('button');shortcut.id='studioAiShortcut';shortcut.type='button';shortcut.textContent='✦ IA Studio';
  shortcut.onclick=()=>{$('.rail-item[data-panel="ai"]').click();$('#openAiStudio')?.click()};actions.append(shortcut);$('.stage-footer').append(actions);
  const context=document.createElement('div');context.className='inspector-context';context.id='inspectorContext';context.setAttribute('aria-live','polite');$('#propertiesPane').prepend(context);
- const media=window.matchMedia?.('(min-width:1180px)');
- function inspectorLayout(){
-  const stack=!!media?.matches;inspector.classList.toggle('stacked-inspector',stack);
-  const active=$('.inspector-tabs button.active')?.dataset.inspector||'layers';
-  $('#layersPane').hidden=!stack&&active!=='layers';$('#propertiesPane').hidden=!stack&&active!=='properties';
- }
- media?.addEventListener('change',inspectorLayout);inspectorLayout();
  function selection(){
   const items=E.selection(),l=items.length===1?items[0]:null;
   context.textContent=items.length>1?items.length+' elementos seleccionados':l?({text:'Texto',image:l.qr?'Código QR':'Foto',video:'Video',rect:'Forma',circle:'Forma'}[l.type]||'Elemento')+' · '+l.name:'Propiedades de la selección';

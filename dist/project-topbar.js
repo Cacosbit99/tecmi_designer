@@ -139,8 +139,8 @@ window.UnesTopbarReady = (async () => {
   const actions = $('.top-actions');
   const undo = decorate($('#undoBtn'), 'Deshacer (Ctrl+Z)', 'undo', true);
   const redo = decorate($('#redoBtn'), 'Rehacer (Ctrl+Y)', 'redo', true);
-  const inspector = decorate($('#toggleInspector'), 'Capas y propiedades', 'layers');
-  move(edit.panel, inspector);
+  const inspector = decorate($('#toggleInspector'), 'Capas', 'layers');
+  inspector.setAttribute('aria-controls', 'layersPane');
   const preview = document.createElement('button'); preview.id = 'commandPreview'; preview.type = 'button';
   decorate(preview, 'Presentar', 'preview'); preview.onclick = () => $('#previewCurrent')?.click();
   const exportButton = decorate($('#exportBtn'), 'Exportar', 'export');
@@ -150,9 +150,9 @@ window.UnesTopbarReady = (async () => {
   status.append(icon('check')); move(status, save); name.append(status);
   // Preserve extensions registered by other modules in the Edit menu.
   for (const node of [...actions.children]) {
-    if (![undo, redo, exportButton].includes(node) && !node.matches('.crystal-badge,.divider')) move(edit.panel, node);
+    if (![undo, redo, inspector, exportButton].includes(node) && !node.matches('.crystal-badge,.divider')) move(edit.panel, node);
   }
-  actions.replaceChildren(); move(actions, undo, redo, settings.root, preview, exportButton);
+  actions.replaceChildren(); move(actions, undo, redo, inspector, settings.root, preview, exportButton);
   header.classList.add('project-command-bar');
   header.insertBefore(nav, name);
   function sync() {

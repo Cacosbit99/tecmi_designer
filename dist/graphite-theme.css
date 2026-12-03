@@ -41,7 +41,7 @@ html[data-theme=dark][data-palette=graphite] .crystal-balanced :is(.toolbar-menu
 html[data-theme=dark][data-palette=graphite] .crystal-balanced ::placeholder{color:#9297a2}
 html[data-theme=dark][data-palette=graphite] .crystal-balanced :focus-visible{outline:2px solid #8adbe3;outline-offset:3px}
 html[data-theme=dark][data-palette=graphite] body.crystal-balanced :is(.element-navigation,.panel-navigation){background:#24262af5}
-html[data-theme=dark][data-palette=graphite] body.crystal-balanced #panel-elements :is(.icon-search-label,.element-search-row>button,.element-suggestions button,.element-grid-results>.element-tile,.pack-tile){background:#2b2d32;border-color:#73778044;color:#e1e4ea}
+html[data-theme=dark][data-palette=graphite] body.crystal-balanced #panel-elements :is(.icon-search-label,.element-search-row>button,.element-catalog-actions button,.element-grid-results>.element-tile,.pack-tile){background:#2b2d32;border-color:#73778044;color:#e1e4ea}
 html[data-theme=dark][data-palette=graphite] body.crystal-balanced #panel-elements .element-grid-results>.element-tile:hover{background:#363e43;border-color:#72cbd3}
 html[data-theme=dark][data-palette=graphite] body.crystal-balanced #panel-elements #elementTypes button{background:transparent;color:#b1b4bc;border-color:transparent}
 html[data-theme=dark][data-palette=graphite] body.crystal-balanced :is(#panel-elements #elementTypes button[aria-pressed=true],.sidebar-browser-panel .panel-type-tabs>button[aria-pressed=true]){color:#9ce9ed;border-bottom-color:#72cbd3}

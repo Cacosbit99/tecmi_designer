@@ -1,6 +1,3 @@
-.tecmi-quick-rail,
-.tecmi-resource-tabs,
-.tecmi-shape-shelf,
 .tecmi-editor-view,
 .tecmi-project-icon,
 .tecmi-inspector-fill {
@@ -86,6 +83,8 @@ body.crystal-redesign .tecmi-desktop-editor .topbar.project-command-bar {
 .tecmi-desktop-editor .project-command-bar .project-name { order: 1; }
 .tecmi-desktop-editor .project-command-bar .project-command-nav { order: 2; }
 .tecmi-desktop-editor .project-command-bar .top-actions { order: 3; margin-left: auto; }
+body.crystal-redesign .tecmi-desktop-editor .top-actions > #toggleInspector { display: inline-flex; }
+body.studio-touch .top-actions > #toggleInspector { display: none !important; }
 
 body.crystal-redesign .tecmi-desktop-editor .project-command-bar .project-name {
   display: grid;
@@ -154,16 +153,10 @@ body.crystal-redesign .tecmi-desktop-editor .rail {
   border-right: 1px solid var(--tecmi-editor-border);
   background: var(--tecmi-editor-sage);
 }
-.tecmi-desktop-editor .tecmi-quick-rail { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
-.tecmi-quick-rail > button:first-child { min-height: 44px; background: var(--tecmi-editor-accent); color: #fff; }
-.tecmi-quick-rail > button:first-child:hover { background: #137457; }
-.tecmi-quick-rail > button:first-child svg { width: 25px; height: 25px; }
-body.crystal-redesign .tecmi-desktop-editor .rail > :is([data-panel='templates'], [data-panel='elements'], [data-panel='assets']) { display: none; }
 body.crystal-redesign .tecmi-desktop-editor .rail #railToggle { margin: 8px 0 0; order: 2; }
 body.crystal-redesign .tecmi-desktop-editor .rail .rail-item { color: var(--tecmi-editor-ink); }
 body.crystal-redesign .tecmi-desktop-editor .rail .rail-item.active { background: var(--tecmi-editor-mint); }
 body.crystal-redesign.navigation-expanded .tecmi-desktop-editor .rail { width: 148px; }
-body.crystal-redesign.navigation-expanded .tecmi-desktop-editor .tecmi-quick-rail { display: grid; grid-template-columns: repeat(3, 1fr); }
 
 body.crystal-balanced.crystal-redesign:has(.rail-item.active) .tecmi-desktop-editor .library-panel {
   width: clamp(210px, 23vw, 362px);
@@ -171,49 +164,10 @@ body.crystal-balanced.crystal-redesign:has(.rail-item.active) .tecmi-desktop-edi
   border-right: 1px solid var(--tecmi-editor-border);
   background: var(--tecmi-editor-surface);
 }
-.tecmi-desktop-editor .library-panel .tecmi-resource-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2px;
-  margin: 14px 10px 4px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--tecmi-editor-sage);
-}
-.tecmi-resource-tabs .tecmi-editor-button {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: 8px 2px;
-  font-size: clamp(9px, .87vw, 13px);
-  font-weight: 650;
-}
-.tecmi-resource-tabs .tecmi-editor-button[aria-pressed='true'] { background: var(--tecmi-editor-accent); color: #fff; }
-.tecmi-resource-tabs .tecmi-editor-icon { width: 19px; height: 19px; }
-body.crystal-redesign .tecmi-desktop-editor #panel-elements.elements-studio > .panel-heading { display: none; }
 .tecmi-desktop-editor .elements-studio .element-navigation { background: var(--tecmi-editor-surface); border-color: var(--tecmi-editor-border); }
 .tecmi-desktop-editor .elements-studio .icon-search-label { background: var(--tecmi-editor-surface); border-color: var(--tecmi-editor-border); }
 .tecmi-desktop-editor .elements-studio .icon-search-label input { color: var(--tecmi-editor-ink); }
 .tecmi-desktop-editor .element-search-row > button { border-color: var(--tecmi-editor-border); background: var(--tecmi-editor-sage); }
-
-.tecmi-desktop-editor .tecmi-shape-shelf:not([hidden]) { display: grid; gap: 14px; margin: 12px 0 18px; }
-.tecmi-shape-group h3 { font-size: clamp(13px, 1.1vw, 16px); margin: 0 0 6px; color: var(--tecmi-editor-ink); }
-.tecmi-shape-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-.tecmi-shape-tiles button { padding: 5px 2px; min-width: 0; min-height: 47px; }
-.tecmi-shape-sample {
-  display: block;
-  width: 100%;
-  max-width: 89px;
-  aspect-ratio: 1.48;
-  border-radius: 10%;
-  background: #064d38;
-  border: 1.5px solid transparent;
-}
-.tecmi-shape-sample[data-kind='circle'] { aspect-ratio: 1; border-radius: 50%; max-width: 80px; }
-.tecmi-shape-sample[data-kind='arc'] { aspect-ratio: 2; border-radius: 100% 100% 0 0 / 200% 200% 0 0; }
-.tecmi-shape-sample[data-variant='1'] { background: #90dbc8; }
-.tecmi-shape-sample[data-variant='2'] { background: #f8f4e8; border-color: #064d38; }
 
 body.crystal-redesign .tecmi-desktop-editor .editor.canvas-canva-toolbar {
   background: var(--tecmi-editor-stage);
@@ -246,6 +200,7 @@ body.crystal-redesign .tecmi-desktop-editor .inspector .inspector-tabs {
   display: flex;
   position: sticky;
   top: 0;
+  z-index: 2;
   gap: 4px;
   align-items: stretch;
   height: 39px;
@@ -271,33 +226,24 @@ body.crystal-redesign .tecmi-desktop-editor #propertiesContent .properties { dis
 .tecmi-desktop-editor .properties [data-dimension] > input { padding: 2px 4px; text-align: right; }
 .tecmi-desktop-editor .properties [data-dimension] > input::-webkit-inner-spin-button { appearance: none; }
 .tecmi-desktop-editor .properties .prop-pair + .prop-pair { margin-top: 5px; }
-.tecmi-desktop-editor .tecmi-existing-color { display: none; }
 .tecmi-desktop-editor .tecmi-inspector-fill { display: block; order: -2; margin: 8px 0; padding: 0; border: 0; }
 .tecmi-inspector-fill legend { font-size: 14px; font-weight: 700; padding: 0 0 7px; color: var(--tecmi-editor-ink); }
-.tecmi-inspector-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.tecmi-inspector-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .tecmi-desktop-editor .tecmi-inspector-swatches button { background: var(--tecmi-swatch); border-color: #1a46312b; min-width: 0; color: #082b20; }
 .tecmi-inspector-swatches button:first-child { color: #fff; }
 .tecmi-inspector-swatches button:is(:hover, [aria-pressed='true']) { border-color: var(--tecmi-editor-canvas-accent); }
 .tecmi-inspector-swatches button[aria-pressed='true']::after { content: '✓'; font-size: 16px; font-weight: 800; }
-body.crystal-redesign .tecmi-desktop-editor .properties label.tecmi-color-picker {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: 36px;
-  margin: 0;
-  border: 1px solid var(--tecmi-editor-border);
-  border-radius: 8px;
-}
-.tecmi-color-picker:focus-within { outline: 2px solid var(--tecmi-editor-canvas-accent); }
-.tecmi-color-picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.tecmi-color-picker:has(:disabled) { opacity: .55; }
+.tecmi-color-custom { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 6px; margin-top: 6px; }
+body.crystal-redesign .tecmi-desktop-editor .properties .tecmi-color-picker { display: block; margin: 0; }
+.tecmi-color-picker :enabled { cursor: pointer; }
+.tecmi-color-custom input:invalid { outline: 2px solid #b33036; }
 body.crystal-redesign .tecmi-desktop-editor .layer-row.layer-block { border-color: var(--tecmi-editor-border); margin-bottom: 4px; }
 body.crystal-redesign .tecmi-desktop-editor .layer-row.layer-block.selected { background: var(--tecmi-editor-mint) !important; border-color: var(--tecmi-editor-border) !important; }
 
 @media (max-width: 1120px) {
   .tecmi-desktop-editor .project-command-nav > #openCanvasFormats > span,
-  .tecmi-desktop-editor .tecmi-editor-view > button > span { display: none; }
+  .tecmi-desktop-editor .tecmi-editor-view > button > span,
+  .tecmi-desktop-editor .top-actions > #toggleInspector > span { display: none; }
   .tecmi-desktop-editor .tecmi-editor-view { gap: 4px; margin-left: 0; }
 }
 

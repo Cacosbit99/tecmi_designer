@@ -45,6 +45,9 @@ async function verifyPackage({arch,directory,machine}) {
   required.push('dist/block-text-edit.css','dist/editor-context-menu.js','dist/editor-context-menu.css','dist/layer-actions-core.js','dist/canvas-formats.js','dist/canvas-format-ui.js');
   required.push('dist/creative-home.css','dist/creative-home.js','dist/studio-touch.css','dist/studio-touch.js');
   required.push('dist/tecmi-editor.js','dist/tecmi-editor.css','dist/home.js','dist/home-dashboard.css');
+  const icons=JSON.parse(await fs.readFile(path.join(root,'dist/icons/catalog.json'),'utf8'));
+  if(icons.some(item=>!/^\/icons\/[a-z0-9-]+\.png$/.test(item.url)))throw Error('El catálogo de iconos contiene una ruta no válida.');
+  required.push('dist/icons/catalog.json',...icons.map(item=>'dist'+item.url));
   for(const relative of required){const [source,target]=await Promise.all([fs.readFile(path.join(root,relative)),fs.readFile(path.join(service,relative))]);if(!source.equals(target))throw Error('Recurso empaquetado diferente: '+relative);}
   const packFiles=(await fs.readdir(path.join(service,'dist/packs'))).filter(file=>file.endsWith('.json'));
   for(const file of packFiles){const pack=JSON.parse(await fs.readFile(path.join(service,'dist/packs',file),'utf8'));require('../server/content-packs.cjs').validate(pack);}

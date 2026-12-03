@@ -113,7 +113,7 @@ Si el proyecto actual entra en conflicto con otra pestaña, abrir otro diseño o
 
 **Elementos** reúne formas, iconos editables, iconos PNG, textos, fotos, marcos, fondos, videos y componentes. Puedes buscar por palabras sin distinguir acentos y filtrar por tipo y tema. **Recientes** conserva los últimos elementos usados en el navegador y **Subir archivo** abre la importación de imágenes y videos.
 
-**Colecciones** reúne los 204 iconos nuevos de la versión 1.6.0. Cada icono se inserta como una capa de imagen y se incrusta en el proyecto para volver a abrirlo sin conexión. En **Formas** se pueden añadir rectángulos, círculos y arcos en verde, menta o con contorno.
+**Colecciones** reúne 204 iconos en familias como Finanzas, Negocios, Aprendizaje e Internet y redes. Dentro de cada familia se agrupan por estilo visual. Activa **Colocar iconos fuera** o arrastra un icono al área que rodea la página para tenerlo a mano. El proyecto conserva su posición y su imagen. Cuando lo arrastras a la página, aparece en la exportación. En **Formas** puedes añadir rectángulos, círculos y arcos en verde, menta o con contorno.
 
 **Herramientas** permite buscar y explorar Foto, Texto, Formas, Organizar, Lienzo y QR. Los controles existentes mantienen sus eventos y validaciones. Las opciones que requieren otro tipo de selección muestran una indicación, y las capas bloqueadas siguen protegidas. La clasificación no incorpora catálogos privados de terceros ni funciones como marcos o gráficos estadísticos que el motor todavía no ofrece.
 

@@ -510,6 +510,36 @@ function transfer(files=[]){const data=new Map();return{files,effectAllowed:'',d
 function dragEvent(w,node,type,data,x=0,y=0){const event=new w.Event(type,{bubbles:true,cancelable:true});Object.assign(event,{dataTransfer:data,clientX:x,clientY:y,relatedTarget:null});node.dispatchEvent(event);return event}
 function stagePoint(e,x=.5,y=.5){const board=e.w.document.querySelector('#artboard'),width=parseFloat(board.style.width),height=parseFloat(board.style.height);board.getBoundingClientRect=()=>({left:20,top:30,width,height,right:20+width,bottom:30+height});return{x:20+width*x,y:30+height*y}}
 
+test('Icons can be kept outside the page, reopened and moved onto the canvas',async t=>{
+ const e=await editor(),w=e.w,E=w.UnesEditor;t.after(()=>w.close());
+ E.addAsset({type:'image',url:asset,name:'Icono en espera'},{outsidePage:true});
+ await settle();
+ const saved=e.latest(),first=saved.layers.at(-1);
+ assert.ok(first.x>saved.width);
+ assert.equal(Core.validProject(saved),true);
+ assert.equal(w.document.querySelector('.editor-version').textContent,'v1.6.1');
+ assert.equal(w.document.querySelector('#stageWrap .stage-footer'),null);
+ E.replace(saved);
+ assert.ok(w.document.querySelector('.design-layer[data-id="'+first.id+'"]'));
+ const stage=w.document.querySelector('#stageWrap'),inside=stagePoint(e),move=transfer();
+ move.setData('application/x-tecmi-designer',JSON.stringify({kind:'layer',id:first.id}));
+ dragEvent(w,stage,'drop',move,inside.x,inside.y);await settle();
+ const placed=e.latest().layers.find(layer=>layer.id===first.id);
+ assert.ok(placed.x>=0&&placed.x+placed.w<=saved.width);
+ assert.equal(placed.src,first.src);assert.equal(e.latest().layers.length,saved.layers.length);
+ E.undo();await settle();assert.equal(e.latest().layers.at(-1).x,first.x);
+
+ w.fetch=async()=>({ok:true,blob:async()=>new w.File(['icon'],'icon.png',{type:'image/png'})});
+ const icon=transfer(),outside=stagePoint(e,-.08,.6);
+ icon.setData('application/x-tecmi-designer',JSON.stringify({kind:'resource',asset:{type:'image',url:'/icons/libro.png',name:'Icono a la izquierda'}}));
+ dragEvent(w,stage,'drop',icon,outside.x,outside.y);
+ for(let n=0;n<50&&e.latest().layers.length===saved.layers.length;n++)await new Promise(r=>setTimeout(r,10));
+ const dropped=e.latest().layers.at(-1);
+ assert.equal(dropped.name,'Icono a la izquierda');
+ assert.ok(dropped.x+dropped.w<0);
+ assert.ok(dropped.src.startsWith('data:image/png;base64,'));
+});
+
 test('Library and AI results drop onto the canvas as undoable native assets, text and editable groups',async()=>{
   const e=await editor();e.w.UnesStudio=require('../dist/studio-core.js');const stage=e.w.document.querySelector('#stageWrap'),point=stagePoint(e);
   const drop=payload=>{const data=transfer();data.setData('application/x-tecmi-designer',JSON.stringify(payload));dragEvent(e.w,stage,'drop',data,point.x,point.y)};

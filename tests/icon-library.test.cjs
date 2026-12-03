@@ -1,20 +1,28 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const {JSDOM}=require('jsdom');
 test('Icon library filters accents and categories and inserts a portable resource',{timeout:10000},async()=>{
- const dom=new JSDOM('<div id="panel-elements"><div class="element-grid"></div></div>',{runScripts:'outside-only'});const w=dom.window;let added,resolveAdded;const inserted=new Promise(resolve=>{resolveAdded=resolve});
+ const dom=new JSDOM('<div id="panel-elements"><div class="element-grid"></div></div>',{runScripts:'outside-only'});const w=dom.window;let added,placement,resolveAdded;const inserted=new Promise(resolve=>{resolveAdded=resolve});
  const catalog=JSON.parse(fs.readFileSync('dist/icons/catalog.json','utf8'));
  assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
  const collections=catalog.filter(item=>item.collection);
  assert.equal(collections.length,204);assert.equal(new Set(collections.map(item=>item.collection)).size,13);
- w.UnesEditor={ready:Promise.resolve(),addAsset:a=>{added=a;resolveAdded()},toast:()=>{}};
+ w.UnesEditor={ready:Promise.resolve(),addAsset:(a,options)=>{added=a;placement=options;resolveAdded()},toast:()=>{}};
  w.fetch=async url=>url.endsWith('.json')?{ok:true,json:async()=>catalog}:{ok:true,blob:async()=>new w.Blob(['icon'],{type:'image/png'})};
  w.eval(fs.readFileSync('dist/icon-library.js','utf8'));await new Promise(r=>setImmediate(r));
  const input=w.document.querySelector('#iconSearch');input.value='lapiz';input.dispatchEvent(new w.Event('input'));assert.equal(w.document.querySelectorAll('#iconGrid button[data-insert]').length,1);
  input.value='';input.dispatchEvent(new w.Event('input'));[...w.document.querySelectorAll('#iconCategories button')].find(b=>b.textContent==='Ciencia').click();assert.equal(w.document.querySelectorAll('#iconGrid button[data-insert]').length,5);
  w.document.querySelector('[data-type=collection]').click();
- assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,collections.length);
+ assert.equal(w.document.querySelectorAll('#iconGrid [data-icon-family]').length,new Set(collections.map(item=>item.category)).size);
+ for(const theme of ['Finanzas','Negocios']){
+  w.document.querySelector('[data-icon-family="'+theme+'"]').click();
+  const family=w.document.querySelector('[data-icon-theme="'+theme+'"]');
+  assert.equal(family.querySelectorAll('[data-insert]').length,collections.filter(item=>item.category===theme).length);
+  assert.deepEqual([...family.querySelectorAll('h4')].map(item=>item.textContent),['Contorno verde','Ilustración editorial','Verde y dorado']);
+  w.document.querySelector('#elementBack').click();
+ }
  input.value='brujula dorada';input.dispatchEvent(new w.Event('input'));
  assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,1);
- w.document.querySelector('#iconGrid button[data-insert]').click();await inserted;assert.equal(added.name,'Brújula dorada');assert.equal(added.type,'image');assert.ok(added.url.startsWith('data:image/png;base64,'));dom.window.close();
+ w.document.querySelector('#parkCatalogIcons').click();
+ w.document.querySelector('#iconGrid button[data-insert]').click();await inserted;assert.equal(added.name,'Brújula dorada');assert.equal(added.type,'image');assert.equal(placement.outsidePage,true);assert.ok(added.url.startsWith('data:image/png;base64,'));dom.window.close();
 });
 test('Project thumbnail renders the persisted shadow effect',()=>{
  const {preview}=require('../server/preview.cjs');const svg=preview({width:500,height:500,background:'#ffffff',layers:[{id:'a',type:'rect',x:50,y:50,w:100,h:100,color:'#123456',opacity:1,visible:true,shadow:{enabled:true,color:'#000000',opacity:.3,x:10,y:15,blur:20}}]},()=>null);
@@ -34,8 +42,8 @@ test('A failed graphics request remains visible after a library refresh and retr
  w.dispatchEvent(new w.Event('unes:assets'));await wait(()=>!$('#reloadElementAssets').disabled);assert.match($('#iconCount').textContent,/Gráficos no disponibles/);
  failing=false;$('#reloadElementAssets').click();await wait(()=>!$('#iconCount').textContent.includes('no disponibles')&&!$('#reloadElementAssets').disabled);
  const total=JSON.parse(fs.readFileSync('dist/icons/catalog.json')).length;
- $('#elementTypes [data-type=icon]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,total);
- $('#reloadElementAssets').click();await wait(()=>!$('#reloadElementAssets').disabled);assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,total);
+ $('#elementTypes [data-type=icon]').click();assert.match($('#iconCount').textContent,new RegExp('^'+total+' iconos'));
+ $('#reloadElementAssets').click();await wait(()=>!$('#reloadElementAssets').disabled);assert.match($('#iconCount').textContent,new RegExp('^'+total+' iconos'));
  $('#elementTypes [data-type=image]').click();assert.equal(w.document.querySelectorAll('#iconGrid [data-insert]').length,JSON.parse(fs.readFileSync('dist/template-gallery/resources.json')).length);
 });
 

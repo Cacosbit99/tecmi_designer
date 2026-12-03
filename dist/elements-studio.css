@@ -18,6 +18,20 @@
 .elements-studio .element-themes{margin-top:9px;padding:9px;background:#ffffff65}
 .element-utilities,.element-catalog-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .element-utilities button,.element-catalog-actions button,.elements-studio #clearElementFilters{border:0;border-radius:6px;padding:6px;background:#ffffff80;color:rgb(var(--tecmi-ui-green-700));font-size:10px;cursor:pointer}
+.elements-studio #parkCatalogIcons[aria-pressed=true]{background:rgb(var(--tecmi-ui-green-700));color:#fff}
+.icon-families{margin:16px 0 22px}
+.icon-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.element-browser .icon-family-card{display:grid;gap:4px;min-width:0;padding:8px;text-align:left;border:1px solid var(--shell-edge,rgba(var(--tecmi-ui-green-300),.45));border-radius:9px;background:var(--crystal-panel,#fff);color:var(--shell-ink,rgb(var(--tecmi-ui-green-900)))}
+.element-browser .icon-family-card:hover{border-color:rgb(var(--tecmi-ui-green-500));background:var(--crystal-active,rgba(var(--tecmi-ui-green-200),.28))}
+.icon-family-card strong{font-size:11px;overflow-wrap:anywhere}
+.icon-family-card small{font-size:10px;color:var(--shell-muted,rgb(var(--tecmi-ui-green-600)))}
+.icon-family-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-height:30px}
+.icon-family-preview img{width:100%;height:30px;object-fit:contain}
+.icon-family+.icon-family{margin-top:22px}
+.icon-family>h3,.icon-family h4{margin:0;color:var(--shell-ink,rgb(var(--tecmi-ui-green-900)))}
+.icon-family>h3{font-size:14px}
+.icon-family h4{font-size:11px}
+.elements-studio .icon-family .element-group{margin:10px 0 16px}
 .elements-studio .catalog-result-bar{margin:10px 0 6px;gap:6px}
 .elements-studio .catalog-result-bar p{width:auto;flex:1;font-size:10px;line-height:1.5;margin:0;color:var(--shell-muted,rgb(var(--tecmi-ui-green-600)))}
 .elements-studio #elementBack{width:100%;text-align:left;background:transparent;border:0;padding:3px 0 8px;font-size:11px;font-weight:600;color:rgb(var(--tecmi-ui-green-700));cursor:pointer}

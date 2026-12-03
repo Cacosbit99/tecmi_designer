@@ -4,210 +4,240 @@
     "name": "Libro",
     "category": "Aprendizaje",
     "tags": "open book lectura biblioteca estudiar",
-    "url": "/icons/libro.png"
+    "url": "/icons/libro.png",
+    "style": "3D clásico"
   },
   {
     "id": "birrete",
     "name": "Birrete",
     "category": "Aprendizaje",
     "tags": "graduation cap graduación universidad estudiante",
-    "url": "/icons/birrete.png"
+    "url": "/icons/birrete.png",
+    "style": "3D clásico"
   },
   {
     "id": "lapiz",
     "name": "Lápiz",
     "category": "Aprendizaje",
     "tags": "pencil escribir dibujo",
-    "url": "/icons/lapiz.png"
+    "url": "/icons/lapiz.png",
+    "style": "3D clásico"
   },
   {
     "id": "mochila",
     "name": "Mochila",
     "category": "Aprendizaje",
     "tags": "school backpack escuela estudiante",
-    "url": "/icons/mochila.png"
+    "url": "/icons/mochila.png",
+    "style": "3D clásico"
   },
   {
     "id": "diploma",
     "name": "Diploma",
     "category": "Aprendizaje",
     "tags": "diploma scroll without text certificado graduación",
-    "url": "/icons/diploma.png"
+    "url": "/icons/diploma.png",
+    "style": "3D clásico"
   },
   {
     "id": "atomo",
     "name": "Átomo",
     "category": "Ciencia",
     "tags": "atom física química",
-    "url": "/icons/atomo.png"
+    "url": "/icons/atomo.png",
+    "style": "3D clásico"
   },
   {
     "id": "microscopio",
     "name": "Microscopio",
     "category": "Ciencia",
     "tags": "microscope biología laboratorio",
-    "url": "/icons/microscopio.png"
+    "url": "/icons/microscopio.png",
+    "style": "3D clásico"
   },
   {
     "id": "matraz",
     "name": "Matraz",
     "category": "Ciencia",
     "tags": "chemistry flask química laboratorio",
-    "url": "/icons/matraz.png"
+    "url": "/icons/matraz.png",
+    "style": "3D clásico"
   },
   {
     "id": "planeta",
     "name": "Planeta",
     "category": "Ciencia",
     "tags": "planet Saturn espacio astronomía saturno",
-    "url": "/icons/planeta.png"
+    "url": "/icons/planeta.png",
+    "style": "3D clásico"
   },
   {
     "id": "adn",
     "name": "ADN",
     "category": "Ciencia",
     "tags": "DNA double helix genética biología",
-    "url": "/icons/adn.png"
+    "url": "/icons/adn.png",
+    "style": "3D clásico"
   },
   {
     "id": "portatil",
     "name": "Portátil",
     "category": "Tecnología",
     "tags": "laptop computer computadora ordenador informática",
-    "url": "/icons/portatil.png"
+    "url": "/icons/portatil.png",
+    "style": "3D clásico"
   },
   {
     "id": "robot",
     "name": "Robot",
     "category": "Tecnología",
     "tags": "friendly robot robótica inteligencia artificial",
-    "url": "/icons/robot.png"
+    "url": "/icons/robot.png",
+    "style": "3D clásico"
   },
   {
     "id": "chip",
     "name": "Chip",
     "category": "Tecnología",
     "tags": "microchip procesador informática",
-    "url": "/icons/chip.png"
+    "url": "/icons/chip.png",
+    "style": "3D clásico"
   },
   {
     "id": "cohete",
     "name": "Cohete",
     "category": "Tecnología",
     "tags": "rocket espacio lanzamiento",
-    "url": "/icons/cohete.png"
+    "url": "/icons/cohete.png",
+    "style": "3D clásico"
   },
   {
     "id": "nube",
     "name": "Nube",
     "category": "Tecnología",
     "tags": "cloud computing symbol internet almacenamiento",
-    "url": "/icons/nube.png"
+    "url": "/icons/nube.png",
+    "style": "3D clásico"
   },
   {
     "id": "calendario",
     "name": "Calendario",
     "category": "Organización",
     "tags": "calendar without text fecha agenda evento",
-    "url": "/icons/calendario.png"
+    "url": "/icons/calendario.png",
+    "style": "3D clásico"
   },
   {
     "id": "reloj",
     "name": "Reloj",
     "category": "Organización",
     "tags": "clock hora tiempo",
-    "url": "/icons/reloj.png"
+    "url": "/icons/reloj.png",
+    "style": "3D clásico"
   },
   {
     "id": "lista",
     "name": "Lista",
     "category": "Organización",
     "tags": "checklist without text tareas pendientes",
-    "url": "/icons/lista.png"
+    "url": "/icons/lista.png",
+    "style": "3D clásico"
   },
   {
     "id": "carpeta",
     "name": "Carpeta",
     "category": "Organización",
     "tags": "document folder documentos archivos",
-    "url": "/icons/carpeta.png"
+    "url": "/icons/carpeta.png",
+    "style": "3D clásico"
   },
   {
     "id": "objetivo",
     "name": "Objetivo",
     "category": "Organización",
     "tags": "bullseye target meta diana",
-    "url": "/icons/objetivo.png"
+    "url": "/icons/objetivo.png",
+    "style": "3D clásico"
   },
   {
     "id": "megafono",
     "name": "Megáfono",
     "category": "Comunicación",
     "tags": "megaphone publicidad anuncio",
-    "url": "/icons/megafono.png"
+    "url": "/icons/megafono.png",
+    "style": "3D clásico"
   },
   {
     "id": "mensaje",
     "name": "Mensaje",
     "category": "Comunicación",
     "tags": "speech bubble chat diálogo",
-    "url": "/icons/mensaje.png"
+    "url": "/icons/mensaje.png",
+    "style": "3D clásico"
   },
   {
     "id": "correo",
     "name": "Correo",
     "category": "Comunicación",
     "tags": "envelope email carta",
-    "url": "/icons/correo.png"
+    "url": "/icons/correo.png",
+    "style": "3D clásico"
   },
   {
     "id": "camara",
     "name": "Cámara",
     "category": "Comunicación",
     "tags": "camera fotografía imagen",
-    "url": "/icons/camara.png"
+    "url": "/icons/camara.png",
+    "style": "3D clásico"
   },
   {
     "id": "microfono",
     "name": "Micrófono",
     "category": "Comunicación",
     "tags": "microphone audio podcast voz",
-    "url": "/icons/microfono.png"
+    "url": "/icons/microfono.png",
+    "style": "3D clásico"
   },
   {
     "id": "trofeo",
     "name": "Trofeo",
     "category": "Logros",
     "tags": "trophy premio ganador",
-    "url": "/icons/trofeo.png"
+    "url": "/icons/trofeo.png",
+    "style": "3D clásico"
   },
   {
     "id": "medalla",
     "name": "Medalla",
     "category": "Logros",
     "tags": "medal premio reconocimiento",
-    "url": "/icons/medalla.png"
+    "url": "/icons/medalla.png",
+    "style": "3D clásico"
   },
   {
     "id": "estrella",
     "name": "Estrella",
     "category": "Logros",
     "tags": "star favorito destacado",
-    "url": "/icons/estrella.png"
+    "url": "/icons/estrella.png",
+    "style": "3D clásico"
   },
   {
     "id": "bombilla",
     "name": "Bombilla",
     "category": "Logros",
     "tags": "light bulb idea creatividad",
-    "url": "/icons/bombilla.png"
+    "url": "/icons/bombilla.png",
+    "style": "3D clásico"
   },
   {
     "id": "corazon",
     "name": "Corazón",
     "category": "Logros",
     "tags": "heart amor salud bienestar",
-    "url": "/icons/corazon.png"
+    "url": "/icons/corazon.png",
+    "style": "3D clásico"
   },
   {
     "id": "coleccion-estilo-vestido-con-lazo",
@@ -215,7 +245,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-vestido-con-lazo.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-bolso-acolchado",
@@ -223,7 +254,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-bolso-acolchado.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-sombrero-con-mono",
@@ -231,31 +263,35 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-sombrero-con-mono.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-birrete-con-corazon",
     "name": "Birrete con corazón",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-birrete-con-corazon.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-libros-de-estudio",
     "name": "Libros de estudio",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-libros-de-estudio.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-globo-terrestre-clasico",
     "name": "Globo terrestre clásico",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-globo-terrestre-clasico.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-gafas-de-sol",
@@ -263,7 +299,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-gafas-de-sol.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-zapatos-de-tacon",
@@ -271,7 +308,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-zapatos-de-tacon.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-frasco-de-perfume",
@@ -279,31 +317,35 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-frasco-de-perfume.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-mochila-con-insignia",
     "name": "Mochila con insignia",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-mochila-con-insignia.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-computadora-portatil-vintage",
     "name": "Computadora portátil vintage",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-computadora-portatil-vintage.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-microscopio-vintage",
     "name": "Microscopio vintage",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-microscopio-vintage.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-labial-verde",
@@ -311,7 +353,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-labial-verde.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-corse-con-lazo",
@@ -319,7 +362,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-corse-con-lazo.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-falda-a-cuadros",
@@ -327,31 +371,35 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-falda-a-cuadros.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-calculadora-clasica",
     "name": "Calculadora clásica",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-calculadora-clasica.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-cuaderno-de-espiral",
     "name": "Cuaderno de espiral",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-cuaderno-de-espiral.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-matraz-verde",
     "name": "Matraz verde",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-matraz-verde.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-chaqueta-con-ribetes",
@@ -359,7 +407,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-chaqueta-con-ribetes.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-collar-de-perlas",
@@ -367,7 +416,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-collar-de-perlas.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-aretes-de-corazon",
@@ -375,31 +425,35 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-aretes-de-corazon.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-atomo-dorado",
     "name": "Átomo dorado",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-atomo-dorado.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-diploma-con-lazo",
     "name": "Diploma con lazo",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-diploma-con-lazo.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-trofeo-con-corazon",
     "name": "Trofeo con corazón",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-trofeo-con-corazon.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-diadema-con-mono",
@@ -407,7 +461,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-diadema-con-mono.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-lazo-crema-y-verde",
@@ -415,7 +470,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-lazo-crema-y-verde.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-cartera-verde",
@@ -423,31 +479,35 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-estilo-cartera-verde.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-reloj-de-arena-clasico",
     "name": "Reloj de arena clásico",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-reloj-de-arena-clasico.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-despertador-verde",
     "name": "Despertador verde",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-despertador-verde.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-estilo-escuadra",
     "name": "Escuadra",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-estilo-escuadra.png",
-    "collection": "estilo"
+    "collection": "estilo",
+    "style": "Vintage verde"
   },
   {
     "id": "coleccion-relieve-percha-con-lazo",
@@ -455,7 +515,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-percha-con-lazo.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-bolso-con-corazon",
@@ -463,7 +524,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-bolso-con-corazon.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-vestido-en-relieve",
@@ -471,7 +533,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-vestido-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-gafas-oscuras",
@@ -479,7 +542,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-gafas-oscuras.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-sombrero-con-lazo",
@@ -487,7 +551,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-sombrero-con-lazo.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-tacones-en-relieve",
@@ -495,7 +560,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-tacones-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-bolso-de-mano",
@@ -503,7 +569,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-bolso-de-mano.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-perfume-en-relieve",
@@ -511,7 +578,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-perfume-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-labial-en-relieve",
@@ -519,7 +587,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-labial-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-liga-para-el-cabello",
@@ -527,7 +596,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-liga-para-el-cabello.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-falda-en-relieve",
@@ -535,7 +605,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-falda-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-sueter-con-corazon",
@@ -543,7 +614,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-sueter-con-corazon.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-aretes-con-mono",
@@ -551,7 +623,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-aretes-con-mono.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-perlas-con-corazon",
@@ -559,7 +632,8 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-perlas-con-corazon.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-regalo-con-lazo",
@@ -567,127 +641,143 @@
     "category": "Moda y accesorios",
     "tags": "Moda y accesorios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-relieve-regalo-con-lazo.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-birrete-en-relieve",
     "name": "Birrete en relieve",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-birrete-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-libros-con-corazon",
     "name": "Libros con corazón",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-libros-con-corazon.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-cuaderno-con-corazon",
     "name": "Cuaderno con corazón",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-cuaderno-con-corazon.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-portatil-con-corazon",
     "name": "Portátil con corazón",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-portatil-con-corazon.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-mochila-en-relieve",
     "name": "Mochila en relieve",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-mochila-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-portalapices",
     "name": "Portalápices",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-portalapices.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-calculadora-en-relieve",
     "name": "Calculadora en relieve",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-calculadora-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-globo-en-relieve",
     "name": "Globo en relieve",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-globo-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-despertador-con-corazon",
     "name": "Despertador con corazón",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-despertador-con-corazon.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-trofeo-con-estrella",
     "name": "Trofeo con estrella",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-trofeo-con-estrella.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-diploma-en-relieve",
     "name": "Diploma en relieve",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-diploma-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-regla-verde",
     "name": "Regla verde",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-regla-verde.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-escuadra-en-relieve",
     "name": "Escuadra en relieve",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-escuadra-en-relieve.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-pila-de-libros",
     "name": "Pila de libros",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-pila-de-libros.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-relieve-vaso-termico",
     "name": "Vaso térmico",
-    "category": "Estudios",
-    "tags": "Estudios colección imagen recorte pegatina icono png ",
+    "category": "Aprendizaje",
+    "tags": "Estudios colección imagen recorte pegatina icono png  Estudios",
     "url": "/icons/coleccion-relieve-vaso-termico.png",
-    "collection": "relieve"
+    "collection": "relieve",
+    "style": "Relieve verde"
   },
   {
     "id": "coleccion-internet-a-movil-conectado",
@@ -695,7 +785,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-a-movil-conectado.png",
-    "collection": "internet-a"
+    "collection": "internet-a",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-a-correo-inalambrico",
@@ -703,7 +794,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-a-correo-inalambrico.png",
-    "collection": "internet-a"
+    "collection": "internet-a",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-a-nube-y-dispositivos",
@@ -711,7 +803,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-a-nube-y-dispositivos.png",
-    "collection": "internet-a"
+    "collection": "internet-a",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-a-navegador-web",
@@ -719,7 +812,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-a-navegador-web.png",
-    "collection": "internet-a"
+    "collection": "internet-a",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-a-servidor-en-red",
@@ -727,7 +821,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-a-servidor-en-red.png",
-    "collection": "internet-a"
+    "collection": "internet-a",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-b-antena-satelital",
@@ -735,7 +830,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-b-antena-satelital.png",
-    "collection": "internet-b"
+    "collection": "internet-b",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-b-monitor-con-internet",
@@ -743,7 +839,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-b-monitor-con-internet.png",
-    "collection": "internet-b"
+    "collection": "internet-b",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-b-enlace-web",
@@ -751,7 +848,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-b-enlace-web.png",
-    "collection": "internet-b"
+    "collection": "internet-b",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-b-escudo-wifi",
@@ -759,7 +857,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-b-escudo-wifi.png",
-    "collection": "internet-b"
+    "collection": "internet-b",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-b-servidor-en-la-nube",
@@ -767,7 +866,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-b-servidor-en-la-nube.png",
-    "collection": "internet-b"
+    "collection": "internet-b",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-c-busqueda-en-internet",
@@ -775,7 +875,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-c-busqueda-en-internet.png",
-    "collection": "internet-c"
+    "collection": "internet-c",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-c-video-en-linea",
@@ -783,7 +884,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-c-video-en-linea.png",
-    "collection": "internet-c"
+    "collection": "internet-c",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-c-mensajeria-en-red",
@@ -791,7 +893,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-c-mensajeria-en-red.png",
-    "collection": "internet-c"
+    "collection": "internet-c",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-c-escudo-con-candado",
@@ -799,7 +902,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-c-escudo-con-candado.png",
-    "collection": "internet-c"
+    "collection": "internet-c",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-internet-c-router-wifi",
@@ -807,7 +911,8 @@
     "category": "Internet y redes",
     "tags": "Internet y redes colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-internet-c-router-wifi.png",
-    "collection": "internet-c"
+    "collection": "internet-c",
+    "style": "Ilustración azul"
   },
   {
     "id": "coleccion-finanzas-a-banco",
@@ -815,7 +920,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-banco.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-cartera-con-tarjeta",
@@ -823,7 +929,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-cartera-con-tarjeta.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-pila-de-monedas",
@@ -831,7 +938,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-pila-de-monedas.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-billetes-de-dolar",
@@ -839,7 +947,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-billetes-de-dolar.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-tarjeta-sin-contacto",
@@ -847,7 +956,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-tarjeta-sin-contacto.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-alcancia-de-cerdito",
@@ -855,31 +965,35 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-alcancia-de-cerdito.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-grafica-de-barras",
     "name": "Gráfica de barras",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-grafica-de-barras.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-grafica-de-tendencia",
     "name": "Gráfica de tendencia",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-grafica-de-tendencia.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-grafica-circular",
     "name": "Gráfica circular",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-grafica-circular.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-calculadora-financiera",
@@ -887,7 +1001,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-calculadora-financiera.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-caja-fuerte",
@@ -895,7 +1010,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-caja-fuerte.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-ciclo-de-dinero",
@@ -903,7 +1019,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-ciclo-de-dinero.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-rendimiento-de-inversion",
@@ -911,7 +1028,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-rendimiento-de-inversion.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-bolsa-de-dinero",
@@ -919,23 +1037,26 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-bolsa-de-dinero.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-a-acuerdo-financiero",
     "name": "Acuerdo financiero",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-a-acuerdo-financiero.png",
-    "collection": "finanzas-a"
+    "collection": "finanzas-a",
+    "style": "Contorno verde"
   },
   {
     "id": "coleccion-finanzas-b-crecimiento-financiero",
     "name": "Crecimiento financiero",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-crecimiento-financiero.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-fajo-de-billetes",
@@ -943,7 +1064,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-fajo-de-billetes.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-monedas-de-dolar",
@@ -951,7 +1073,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-monedas-de-dolar.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-calculadora-verde",
@@ -959,7 +1082,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-calculadora-verde.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-recibo-de-pago",
@@ -967,23 +1091,26 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-recibo-de-pago.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-reporte-de-ingresos",
     "name": "Reporte de ingresos",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-reporte-de-ingresos.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-panel-de-resultados",
     "name": "Panel de resultados",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-panel-de-resultados.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-cerdito-ahorrador",
@@ -991,15 +1118,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-cerdito-ahorrador.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-flecha-ascendente",
     "name": "Flecha ascendente",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-flecha-ascendente.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-tarjeta-y-comprobante",
@@ -1007,7 +1136,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-tarjeta-y-comprobante.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-cambio-de-divisas",
@@ -1015,7 +1145,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-cambio-de-divisas.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-lista-de-presupuesto",
@@ -1023,15 +1154,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-lista-de-presupuesto.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-contadora-con-portatil",
     "name": "Contadora con portátil",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-contadora-con-portatil.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-monitor-bursatil",
@@ -1039,7 +1172,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-monitor-bursatil.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-b-portafolio-de-inversiones",
@@ -1047,15 +1181,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-b-portafolio-de-inversiones.png",
-    "collection": "finanzas-b"
+    "collection": "finanzas-b",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-crecimiento-financiero-alternativo",
     "name": "Crecimiento financiero alternativo",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-crecimiento-financiero-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-fajo-de-billetes-alternativo",
@@ -1063,7 +1199,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-fajo-de-billetes-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-monedas-de-dolar-alternativo",
@@ -1071,7 +1208,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-monedas-de-dolar-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-calculadora-verde-alternativo",
@@ -1079,7 +1217,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-calculadora-verde-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-recibo-de-pago-alternativo",
@@ -1087,23 +1226,26 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-recibo-de-pago-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-reporte-de-ingresos-alternativo",
     "name": "Reporte de ingresos alternativo",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-reporte-de-ingresos-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-panel-de-resultados-alternativo",
     "name": "Panel de resultados alternativo",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-panel-de-resultados-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-cerdito-ahorrador-alternativo",
@@ -1111,15 +1253,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-cerdito-ahorrador-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-flecha-ascendente-alternativo",
     "name": "Flecha ascendente alternativo",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-flecha-ascendente-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-tarjeta-y-comprobante-alternativo",
@@ -1127,7 +1271,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-tarjeta-y-comprobante-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-cambio-de-divisas-alternativo",
@@ -1135,7 +1280,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-cambio-de-divisas-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-lista-de-presupuesto-alternativo",
@@ -1143,15 +1289,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-lista-de-presupuesto-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-contadora-con-portatil-alternativo",
     "name": "Contadora con portátil alternativo",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-contadora-con-portatil-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-monitor-bursatil-alternativo",
@@ -1159,7 +1307,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-monitor-bursatil-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-d-portafolio-de-inversiones-alternativo",
@@ -1167,15 +1316,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png  alternativo",
     "url": "/icons/coleccion-finanzas-d-portafolio-de-inversiones-alternativo.png",
-    "collection": "finanzas-d"
+    "collection": "finanzas-d",
+    "style": "Verde y dorado"
   },
   {
     "id": "coleccion-finanzas-c-proyeccion-en-barras",
     "name": "Proyección en barras",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-proyeccion-en-barras.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-personajes-de-dinero",
@@ -1183,7 +1334,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-personajes-de-dinero.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-escalera-de-inversiones",
@@ -1191,15 +1343,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-escalera-de-inversiones.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-auditoria-financiera",
     "name": "Auditoría financiera",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-auditoria-financiera.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-grafica-con-moneda",
@@ -1207,7 +1361,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-grafica-con-moneda.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-billetes-verdes",
@@ -1215,7 +1370,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-billetes-verdes.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-montones-de-monedas",
@@ -1223,31 +1379,35 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-montones-de-monedas.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-presentacion-de-ventas",
     "name": "Presentación de ventas",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-presentacion-de-ventas.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-contadora-en-escritorio",
     "name": "Contadora en escritorio",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-contadora-en-escritorio.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-indicadores-ascendentes",
     "name": "Indicadores ascendentes",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-indicadores-ascendentes.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-contabilidad-con-recibos",
@@ -1255,7 +1415,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-contabilidad-con-recibos.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-estado-financiero",
@@ -1263,7 +1424,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-estado-financiero.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-mercado-y-monedas",
@@ -1271,7 +1433,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-mercado-y-monedas.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-circulacion-de-dinero",
@@ -1279,15 +1442,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-circulacion-de-dinero.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-analista-con-reportes",
     "name": "Analista con reportes",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-analista-con-reportes.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-billetes-en-movimiento",
@@ -1295,23 +1460,26 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-billetes-en-movimiento.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-monitor-de-indicadores",
     "name": "Monitor de indicadores",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-monitor-de-indicadores.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-tendencias-del-mercado",
     "name": "Tendencias del mercado",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-tendencias-del-mercado.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-reserva-de-monedas",
@@ -1319,7 +1487,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-reserva-de-monedas.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-factura-y-calculadora",
@@ -1327,7 +1496,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-factura-y-calculadora.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-calculadora-y-moneda",
@@ -1335,15 +1505,17 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-calculadora-y-moneda.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-informe-contable",
     "name": "Informe contable",
-    "category": "Finanzas",
-    "tags": "Finanzas colección imagen recorte pegatina icono png ",
+    "category": "Negocios",
+    "tags": "Negocios colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-informe-contable.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-cerdito-con-moneda",
@@ -1351,7 +1523,8 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-cerdito-con-moneda.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-finanzas-c-asesora-de-inversiones",
@@ -1359,486 +1532,547 @@
     "category": "Finanzas",
     "tags": "Finanzas colección imagen recorte pegatina icono png ",
     "url": "/icons/coleccion-finanzas-c-asesora-de-inversiones.png",
-    "collection": "finanzas-c"
+    "collection": "finanzas-c",
+    "style": "Ilustración editorial"
   },
   {
     "id": "coleccion-banderas-bandera-a-cuadros",
     "name": "Bandera a cuadros",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-a-cuadros.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-bandera-violeta-ondeante",
     "name": "Bandera violeta ondeante",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-violeta-ondeante.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-banderin-turquesa",
     "name": "Banderín turquesa",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-banderin-turquesa.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-banderas-cruzadas",
     "name": "Banderas cruzadas",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-banderas-cruzadas.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-marcador-con-bandera",
     "name": "Marcador con bandera",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-marcador-con-bandera.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-estandarte-verde",
     "name": "Estandarte verde",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-estandarte-verde.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-guirnalda-festiva",
     "name": "Guirnalda festiva",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-guirnalda-festiva.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-bandera-lavanda",
     "name": "Bandera lavanda",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-lavanda.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-escudo-con-bandera",
     "name": "Escudo con bandera",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-escudo-con-bandera.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-bandera-de-meta",
     "name": "Bandera de meta",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-de-meta.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-bandera-azul-en-base",
     "name": "Bandera azul en base",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-azul-en-base.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-pendones-verde-y-purpura",
     "name": "Pendones verde y púrpura",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-pendones-verde-y-purpura.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-bandera-naranja",
     "name": "Bandera naranja",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-naranja.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-bandera-azul-ondeante",
     "name": "Bandera azul ondeante",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-azul-ondeante.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-banderas-bandera-con-estrella",
     "name": "Bandera con estrella",
-    "category": "Banderas 3D",
-    "tags": "Banderas 3D colección imagen recorte pegatina icono png ",
+    "category": "Banderas",
+    "tags": "Banderas 3D colección imagen recorte pegatina icono png  Banderas 3D",
     "url": "/icons/coleccion-banderas-bandera-con-estrella.png",
-    "collection": "banderas"
+    "collection": "banderas",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-mapa-con-marcador",
     "name": "Mapa con marcador",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-mapa-con-marcador.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-planeta-con-anillos",
     "name": "Planeta con anillos",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-planeta-con-anillos.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-mapa-con-ruta-iluminada",
     "name": "Mapa con ruta iluminada",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-mapa-con-ruta-iluminada.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-marcador-rosa",
     "name": "Marcador rosa",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-marcador-rosa.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-brujula-dorada",
     "name": "Brújula dorada",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-brujula-dorada.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-flecha-de-navegacion",
     "name": "Flecha de navegación",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-flecha-de-navegacion.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-mapa-y-brujula",
     "name": "Mapa y brújula",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-mapa-y-brujula.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-telefono-con-ruta",
     "name": "Teléfono con ruta",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-telefono-con-ruta.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-senal-direccional",
     "name": "Señal direccional",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-senal-direccional.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-ruta-con-dos-destinos",
     "name": "Ruta con dos destinos",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-ruta-con-dos-destinos.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-mapa-plegado-violeta",
     "name": "Mapa plegado violeta",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-mapa-plegado-violeta.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-satelite",
     "name": "Satélite",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-satelite.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-marcador-amarillo",
     "name": "Marcador amarillo",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-marcador-amarillo.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-montanas",
     "name": "Montañas",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-montanas.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-navegacion-mapa-verde",
     "name": "Mapa verde",
-    "category": "Navegación 3D",
-    "tags": "Navegación 3D colección imagen recorte pegatina icono png ",
+    "category": "Mapas y navegación",
+    "tags": "Navegación 3D colección imagen recorte pegatina icono png  Navegación 3D",
     "url": "/icons/coleccion-navegacion-mapa-verde.png",
-    "collection": "navegacion"
+    "collection": "navegacion",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-rascacielos-azules",
     "name": "Rascacielos azules",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-rascacielos-azules.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-marcador-urbano",
     "name": "Marcador urbano",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-marcador-urbano.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-autobus-turquesa",
     "name": "Autobús turquesa",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-autobus-turquesa.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-semaforo-naranja",
     "name": "Semáforo naranja",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-semaforo-naranja.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-edificio-institucional",
     "name": "Edificio institucional",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-edificio-institucional.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-casa-verde",
     "name": "Casa verde",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-casa-verde.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-puente-iluminado",
     "name": "Puente iluminado",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-puente-iluminado.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-torre-violeta",
     "name": "Torre violeta",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-torre-violeta.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-carretera-nocturna",
     "name": "Carretera nocturna",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-carretera-nocturna.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-parque-con-banca",
     "name": "Parque con banca",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-parque-con-banca.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-automovil-rojo",
     "name": "Automóvil rojo",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-automovil-rojo.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-tren-azul",
     "name": "Tren azul",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-tren-azul.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-farola-rosa",
     "name": "Farola rosa",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-farola-rosa.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-ubicacion-en-la-ciudad",
     "name": "Ubicación en la ciudad",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-ubicacion-en-la-ciudad.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-urbano-edificios-violetas",
     "name": "Edificios violetas",
-    "category": "Ciudad neón",
-    "tags": "Ciudad neón colección imagen recorte pegatina icono png ",
+    "category": "Ciudad y transporte",
+    "tags": "Ciudad neón colección imagen recorte pegatina icono png  Ciudad neón",
     "url": "/icons/coleccion-urbano-edificios-violetas.png",
-    "collection": "urbano"
+    "collection": "urbano",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-casco-de-seguridad",
     "name": "Casco de seguridad",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-casco-de-seguridad.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-engrane-azul",
     "name": "Engrane azul",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-engrane-azul.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-plano-de-ingenieria",
     "name": "Plano de ingeniería",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-plano-de-ingenieria.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-compas-turquesa",
     "name": "Compás turquesa",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-compas-turquesa.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-escuadra-rosa",
     "name": "Escuadra rosa",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-escuadra-rosa.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-brazo-robotico",
     "name": "Brazo robótico",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-brazo-robotico.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-computadora-con-codigo",
     "name": "Computadora con código",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-computadora-con-codigo.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-engranes-turquesa",
     "name": "Engranes turquesa",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-engranes-turquesa.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-calibrador-violeta",
     "name": "Calibrador violeta",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-calibrador-violeta.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-microscopio-neon",
     "name": "Microscopio neón",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-microscopio-neon.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-bombilla-violeta",
     "name": "Bombilla violeta",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-bombilla-violeta.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-fabrica-rosa",
     "name": "Fábrica rosa",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-fabrica-rosa.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-gafas-de-seguridad",
     "name": "Gafas de seguridad",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-gafas-de-seguridad.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-matraz-neon",
     "name": "Matraz neón",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-matraz-neon.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   },
   {
     "id": "coleccion-tecnologia-llave-violeta",
     "name": "Llave violeta",
-    "category": "Tecnología 3D",
-    "tags": "Tecnología 3D colección imagen recorte pegatina icono png ",
+    "category": "Tecnología",
+    "tags": "Tecnología 3D colección imagen recorte pegatina icono png  Tecnología 3D",
     "url": "/icons/coleccion-tecnologia-llave-violeta.png",
-    "collection": "tecnologia"
+    "collection": "tecnologia",
+    "style": "Vidrio neón"
   }
 ]

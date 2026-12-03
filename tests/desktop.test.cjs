@@ -62,7 +62,12 @@ test('Windows package explicitly excludes real data, credentials and Python envi
   assert.equal(c.appId,'mx.tecmi.designer');assert.equal(c.nsis.perMachine,false);assert.equal(c.nsis.deleteAppDataOnUninstall,false);assert.equal(c.asar,true);
   assert.ok(c.files.every(item=>!['**/*','.env','data','node_modules'].includes(item)));
   assert.ok(c.extraResources.every(item=>!/^data|^\.env/.test(item.from)));
-  assert.deepEqual(c.fileAssociations.map(item=>item.ext),['tecmi']);
+  assert.equal(c.fileAssociations,undefined,'Las asociaciones globales se mezclan en todas las plataformas: decláralas por plataforma');
+  assert.deepEqual(c.win.fileAssociations.map(item=>item.ext),['tecmi']);
+  assert.deepEqual(c.mac.fileAssociations.map(item=>item.ext),['tecmi']);
+  assert.ok(c.mac.fileAssociations.every(item=>!item.icon||!/\.ico$/.test(item.icon)),'macOS no puede usar iconos .ico');
+  assert.equal(c.mac.icon,'build/icon.png');
+  assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname,'..',c.mac.icon)),'Falta el icono de macOS');
 });
 test('Packaged Node sidecar binds a free loopback port and persists an isolated SQLite project across restart',async t=>{
   const folder=await fs.mkdtemp(path.join(os.tmpdir(),'unes-sidecar-'));t.after(()=>fs.rm(folder,{recursive:true,force:true}));

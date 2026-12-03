@@ -1,6 +1,6 @@
 {
   "product": "Tecmilenio Designer",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "platform": "win32",
   "architectures": [
     "x64",
@@ -11,9 +11,9 @@
     {
       "architecture": "x64",
       "bundledMcpDependencies": 3,
-      "bundledTemplates": 69,
+      "bundledTemplates": 79,
       "bundledContentPacks": 7,
-      "verifiedEditorResources": 410,
+      "verifiedEditorResources": 630,
       "runtime": {
         "version": "24.22.3",
         "platform": "win32",
@@ -25,9 +25,9 @@
     {
       "architecture": "arm64",
       "bundledMcpDependencies": 3,
-      "bundledTemplates": 69,
+      "bundledTemplates": 79,
       "bundledContentPacks": 7,
-      "verifiedEditorResources": 410,
+      "verifiedEditorResources": 630,
       "runtime": {
         "version": "24.22.3",
         "platform": "win32",
@@ -38,11 +38,11 @@
     }
   ],
   "installer": {
-    "name": "Tecmilenio-Designer-1.6.1-Windows-Setup.exe",
-    "bytes": 816711004,
-    "sha256": "e988d5dd19ce69a06cb14d7cb590d03e3b90e2c27a5102f82664c79b291e5979"
+    "name": "Tecmilenio-Designer-1.7.0-Windows-Setup.exe",
+    "bytes": 819680070,
+    "sha256": "0fa4cd42c9e96412367d2175c52fd99d35bc70b31d93e741f0b91e82b3b27623"
   },
   "privateDataIncluded": false,
   "imageBackgroundRuntime": "external-configurable",
-  "verified": "2026-12-03T01:34:02.818Z"
+  "verified": "2026-12-03T17:21:39.137Z"
 }

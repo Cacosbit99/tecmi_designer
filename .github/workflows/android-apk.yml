@@ -22,7 +22,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      # Sin android-actions/setup-android: en el run 47187530458 descargó cmdline-tools 16.0 sobre el 20.0 preinstalado
+      # («Wrong version in preinstalled sdkmanager») y su `sdkmanager --licenses` se quedó esperando (y/N) → exit 1.
+      # Se usa el SDK que ya trae ubuntu-latest y se aceptan las licencias de forma explícita y no interactiva.
+      - name: Android SDK (licencias + paquetes de android/app/build.gradle)
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager" || { echo "::error::No hay sdkmanager en $sdk/cmdline-tools/latest"; exit 1; }
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          # `yes` termina con SIGPIPE al cerrarse sdkmanager; `|| :` evita que pipefail lo cuente como fallo.
+          { yes || :; } | "$sdkmanager" --licenses > /dev/null
+          # compileSdk/targetSdk 36 (android/app/build.gradle). No hay buildToolsVersion fijo: AGP 8.13 usa sus
+          # build-tools por defecto (35.0.0) y, con las licencias ya aceptadas, descarga cualquier otro que pida.
+          "$sdkmanager" --install "platform-tools" "platforms;android-36" "build-tools;35.0.0"
       - name: Read release version
         id: metadata
         run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"

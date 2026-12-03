@@ -13,7 +13,7 @@ async function setup(t,extra=0,mobile=false){
  w.fetch=async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(base,url))),blob:async()=>new w.Blob()});
  w.document.querySelector('#helpBtn').onclick=()=>help++;
  w.eval(fs.readFileSync(path.join(base,'home.js'),'utf8'));const $=s=>w.document.querySelector(s);
- await wait(()=>$('#homeCards').children.length===3&&$('#templateCount').textContent==='69');
+ await wait(()=>$('#homeCards').children.length===3&&$('#templateCount').textContent===String(JSON.parse(fs.readFileSync(path.join(base,'template-gallery/catalog.json'))).length));
  const shortcut=w.document.createElement('nav');shortcut.className='home-create-shortcuts';let choices=0;
  for(const kind of ['publication','story','presentation']){const b=w.document.createElement('button');b.dataset.createKind=kind;b.innerHTML='<strong>'+kind+'</strong><small>Formato</small>';b.onclick=()=>choices++;shortcut.append(b);}$('.home-intro>div').append(shortcut);
  const original={search:$('#homeSearch'),create:$('#homeCreate'),resume:$('#resumeEditor'),logo:$('.home-header .tecmi-brand-lockup').innerHTML};

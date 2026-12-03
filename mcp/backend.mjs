@@ -77,7 +77,9 @@ export class UnesBackend {
     }
   }
   async #transport(path, method, body, signal, token) {
-    const bulk=path.startsWith('/backups')||path==='/content-packs'&&method==='POST';
+    // Listar o leer paquetes de contenido valida en frío todos los paquetes incluidos (~90 MB) la primera vez;
+    // en equipos lentos supera los 10 s normales, así que usa el mismo margen que importar.
+    const bulk=path.startsWith('/backups')||path==='/content-packs'||path.startsWith('/content-packs/');
     const timeout = AbortSignal.timeout(bulk?Math.max(this.requestTimeout,this.bulkTimeout):this.requestTimeout);
     const response = await this.fetch(this.origin + '/api' + path, {
       method, redirect: 'error', signal: signal ? AbortSignal.any([signal, timeout]) : timeout,

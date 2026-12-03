@@ -3,7 +3,7 @@
 Estudio de diseño por capas para crear presentaciones, carteles, infografías y piezas para redes. Inicio reúne proyectos, plantillas, biblioteca y marca. El editor conserva el lienzo, sus herramientas de edición y el flujo de exportación.
 
 Usa un perfil local propio en Windows y un identificador de aplicación propio en Android. Los archivos nuevos se guardan como `.tecmi`. La función de importación también admite archivos editables anteriores `.unes` y proyectos JSON. Consulta [Archivos y respaldo en Windows](docs/WINDOWS.md) para mover una biblioteca entre instalaciones.
-La versión 1.7 añade 200 iconos PNG y 10 plantillas editables. Consulta el [resumen de la biblioteca](docs/ICONOS-V17.md).
+La versión 1.7 añade 200 iconos PNG y 10 plantillas editables. Consulta el [resumen de la biblioteca](docs/ICONOS-V17.md). La [landing de descargas](landing/README.md) muestra la versión, los instaladores publicados y el contador de descargas ([resumen de la fase 2](docs/LANDING-V17.md)).
 
 El [contenido local y el modo Codex](docs/LOCAL-CONTENT.md) permiten gestionar recursos y probar una copia del editor. El [manual de funciones](docs/FUNCIONES.md) describe las herramientas incluidas.
 

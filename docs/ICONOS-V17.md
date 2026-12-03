@@ -38,3 +38,6 @@ Galería en `dist/template-gallery/catalog.json`: de 69 a **79** plantillas.
 2. Revisión general del programa.
 3. Landing page (descarga, contador, Android y macOS, colores Tecmilenio, sección de creadores).
 4. Push a `main` solo con la suite en verde.
+
+## Resultado de la fase 2
+Regresión resuelta: las pruebas de Home tenían fijo el conteo de 69 plantillas. Ver [LANDING-V17.md](LANDING-V17.md).

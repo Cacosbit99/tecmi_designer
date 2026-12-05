@@ -23,6 +23,23 @@ jobs:
           ls -al "$app/Contents/Resources"
           plutil -p "$app/Contents/Info.plist"
           codesign -dvvv "$app"
+          python3 - "$app/Contents/Resources/app.asar" <<'PY'
+          import json
+          import struct
+          import sys
+
+          with open(sys.argv[1], 'rb') as archive:
+              _, size = struct.unpack('<II', archive.read(8))
+              header = archive.read(size)
+              length = struct.unpack_from('<I', header, 4)[0]
+              files = json.loads(header[8:8+length])['files']
+              print('ASAR root:', list(files))
+              print('ASAR desktop:', list(files.get('desktop', {}).get('files', {})))
+              print('ASAR dist:', list(files.get('dist', {}).get('files', {})))
+              package = files['package.json']
+              archive.seek(8 + size + int(package['offset']))
+              print(archive.read(package['size']).decode())
+          PY
           executable="$app/Contents/MacOS/Tecmilenio Designer"
           env ELECTRON_ENABLE_LOGGING=1 UNES_DESKTOP_TEST_PROFILE="$work/direct" "$executable" --desktop-smoke > "$work/direct.log" 2>&1 &
           child=$!
@@ -31,26 +48,27 @@ jobs:
           ls -al "$work/direct"
           if kill -0 "$child" 2>/dev/null; then
             echo "Process $child is still running"
-            sample "$child" 2 10 -file "$work/sample.txt" || true
-            if [[ -f "$work/sample.txt" ]]; then head -180 "$work/sample.txt"; fi
+            screencapture -x "$GITHUB_WORKSPACE/electron-error.png" || true
+            if [[ -f "$GITHUB_WORKSPACE/electron-error.png" ]]; then
+              cat > "$work/recognize.swift" <<'SWIFT'
+          import Foundation
+          import Vision
+
+          let image = URL(fileURLWithPath: CommandLine.arguments[1])
+          let request = VNRecognizeTextRequest()
+          request.recognitionLevel = .accurate
+          try VNImageRequestHandler(url: image).perform([request])
+          for line in request.results ?? [] {
+              print(line.topCandidates(1).first?.string ?? "")
+          }
+          SWIFT
+              swift "$work/recognize.swift" "$GITHUB_WORKSPACE/electron-error.png"
+            fi
             kill -KILL "$child" || true
           fi
           wait "$child" || true
-          python3 - "$app" "$work" <<'PY'
-          import subprocess
-          import sys
-
-          app, work = sys.argv[1:]
-          try:
-              subprocess.run([
-                  'open', '-n', '-W', '--stdout', f'{work}/open.log', '--stderr', f'{work}/open-errors.log',
-                  '--env', f'UNES_DESKTOP_TEST_PROFILE={work}/launchservices', '--env', 'ELECTRON_ENABLE_LOGGING=1',
-                  app, '--args', '--desktop-smoke',
-              ], timeout=30, check=True)
-          except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as error:
-              print(error)
-          PY
-          for file in "$work/open.log" "$work/open-errors.log" "$work/launchservices/desktop.log" "$work/launchservices/desktop-smoke.json"; do
-            if [[ -f "$file" ]]; then cat "$file"; fi
-          done
-          log show --style compact --last 2m --predicate 'process == "Tecmilenio Designer" OR eventMessage CONTAINS[c] "mx.tecmi.designer"' | tail -80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: electron-startup-error
+          path: electron-error.png

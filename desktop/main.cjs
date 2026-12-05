@@ -30,7 +30,7 @@ else if(!app.requestSingleInstanceLock())app.quit();
 else {
   app.on('second-instance',(_event,args)=>{for(const file of args.filter(arg=>ProjectFile.isProjectFilename(arg)&&path.isAbsolute(arg)))void queueProject(file);if(window){if(window.isMinimized())window.restore();window.focus();}});
   app.on('open-file',(event,file)=>{event.preventDefault();if(app.isReady())void queueProject(file);else initialFiles.push(file);});
-  app.whenReady().then(start).catch(error=>{if(smoke)console.error(error.message);else dialog.showErrorBox('Tecmilenio Designer',error.message||'No se pudo abrir el editor.');shutdown();});
+  app.whenReady().then(start).catch(error=>{if(smoke){console.error(error.message);app.exitCode=1;}else dialog.showErrorBox('Tecmilenio Designer',error.message||'No se pudo abrir el editor.');shutdown();});
 }
 function saveSettings(){
   const snapshot=JSON.stringify(config,null,2)+'\n';
@@ -196,7 +196,7 @@ async function start() {
     await Promise.race([window.webContents.executeJavaScript('window.UnesStore.flush().catch(()=>false)'),new Promise(resolve=>setTimeout(resolve,5000))]);
     const health=await (await fetch(origin+'/api/health')).json();
     const renderer=await window.webContents.executeJavaScript('({bridge:window.UnesDesktop?.available===true,node:typeof window.require,crystal:!!document.querySelector(".editor"),settings:!!document.querySelector("#projectSettingsMenu"),context:!!document.querySelector(".context-floating-bar"),contextMenu:!!document.querySelector("#editorContextMenu[role=menu]"),blockEditor:typeof window.UnesEditor.editBlockText==="function"&&!!document.querySelector("#layerBlockCanvasEdit"),layerActions:typeof window.UnesEditor.layerAction==="function"&&typeof window.UnesLayerActions?.change==="function",ready:document.readyState,documentName:window.UnesEditor.document().name,localDirty:!!window.UnesStore.current?.dirty})');
-    const menuBarVisible=window.isMenuBarVisible();
+    const menuBarVisible=process.platform!=='darwin'&&window.isMenuBarVisible();
     const report={status:health.status==='ok'&&renderer.bridge&&renderer.node==='undefined'&&renderer.crystal&&renderer.settings&&renderer.context&&renderer.contextMenu&&renderer.blockEditor&&renderer.layerActions&&!menuBarVisible?'ok':'failed',health:health.status,renderer,menuBarVisible,profileIsolated:!!process.env.UNES_DESKTOP_TEST_PROFILE,port:config.port,version:app.getVersion(),architecture:process.arch};
     await fs.writeFile(path.join(profile,'desktop-smoke.json'),JSON.stringify(report,null,2));
     if(process.env.UNES_DESKTOP_TEST_SCREENSHOT)await fs.writeFile(path.join(profile,'desktop-smoke.png'),(await window.webContents.capturePage()).toPNG());

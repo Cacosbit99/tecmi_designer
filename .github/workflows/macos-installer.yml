@@ -35,18 +35,6 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npm run desktop:build:mac
-      - name: Smoke check packaged runtime
-        run: |
-          set -euo pipefail
-          for app in desktop-release/mac/*.app desktop-release/mac-arm64/*.app; do
-            [ -d "$app" ] || continue
-            runtime="$app/Contents/Resources/runtime/node"
-            test -x "$runtime"
-            expected="$(jq -r .sha256 "$app/Contents/Resources/runtime/manifest.json")"
-            echo "$expected  $runtime" | shasum -a 256 --check || echo "::warning::El runtime de $app cambió tras la firma ad-hoc"
-            test -f "$app/Contents/Resources/service/dist/index.html"
-            codesign --verify --deep --strict "$app" && echo "Firma ad-hoc válida: $app"
-          done
       - name: Checksums
         run: cd desktop-release && shasum -a 256 *.dmg *.zip | tee macos-sha256.txt
       - uses: actions/upload-artifact@v4
@@ -60,9 +48,72 @@ jobs:
             desktop-release/*.zip
             desktop-release/macos-sha256.txt
 
+  smoke:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-installer
+      - name: Install from the DMG and start the editor from both formats
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          name="Tecmilenio-Designer-$VERSION-macOS-$ARCH"
+          work="$(mktemp -d)"
+          mount="$work/mount"
+          mounted=false
+          cleanup() {
+            if "$mounted"; then hdiutil detach "$mount" || true; fi
+            rm -rf "$work"
+          }
+          trap cleanup EXIT
+          for ext in dmg zip; do
+            file="$name.$ext"
+            awk -v file="$file" '$2 == file {print; found=1} END {exit !found}' macos-sha256.txt | shasum -a 256 --check
+          done
+
+          check_app() {
+            local app="$1" profile="$2" resources runtime manifest executable
+            resources="$app/Contents/Resources"
+            runtime="$resources/runtime/node"
+            manifest="$resources/runtime/manifest.json"
+            jq -e --arg arch "$ARCH" '.platform == "darwin" and .arch == $arch' "$manifest"
+            printf '%s  %s\n' "$(jq -er .sha256 "$manifest")" "$runtime" | shasum -a 256 --check
+            codesign --verify --deep --strict "$app"
+            test "$("$runtime" -e 'require("node:sqlite"); process.stdout.write(process.arch)')" = "$ARCH"
+            executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+            UNES_DESKTOP_TEST_PROFILE="$profile" "$app/Contents/MacOS/$executable" --desktop-smoke
+            jq -e --arg arch "$ARCH" --arg version "$VERSION" \
+              '.status == "ok" and .health == "ok" and .architecture == $arch and .version == $version and .profileIsolated' \
+              "$profile/desktop-smoke.json"
+          }
+
+          mkdir -p "$mount" "$work/dmg" "$work/zip"
+          hdiutil attach "$name.dmg" -readonly -nobrowse -mountpoint "$mount"
+          mounted=true
+          ditto "$mount/Tecmilenio Designer.app" "$work/dmg/Tecmilenio Designer.app"
+          hdiutil detach "$mount"
+          mounted=false
+          check_app "$work/dmg/Tecmilenio Designer.app" "$work/profile-dmg"
+
+          ditto -x -k "$name.zip" "$work/zip"
+          check_app "$work/zip/Tecmilenio Designer.app" "$work/profile-zip"
+
   publish:
     if: inputs.publish
-    needs: build
+    needs: [build, smoke]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -76,5 +127,6 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
+          sha256sum --check macos-sha256.txt
           gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null
           gh release upload "v$VERSION" *.dmg *.zip macos-sha256.txt --repo "$GITHUB_REPOSITORY" --clobber

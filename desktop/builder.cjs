@@ -27,7 +27,12 @@ async function signMacRuntime({electronPlatformName,appOutDir,packager}){
 module.exports={
   appId:'mx.tecmi.designer',productName:'Tecmilenio Designer',copyright:'PEL',
   directories:{output:'desktop-release',buildResources:'build'},
-  files:['desktop/local-updates.cjs','desktop/build-manifest.json','desktop/render-worker.cjs','desktop/mcp.cjs','desktop/local-development.cjs','desktop/main.cjs','desktop/preload.cjs','desktop/security.cjs','desktop/project-directory.cjs','dist/core.js','dist/project-file-core.js','build/icon.ico','package.json'],
+  files:[
+    'desktop/local-updates.cjs','desktop/build-manifest.json','desktop/render-worker.cjs','desktop/mcp.cjs','desktop/local-development.cjs','desktop/main.cjs','desktop/preload.cjs','desktop/security.cjs','desktop/project-directory.cjs','build/icon.ico','package.json',
+    // El proceso principal también usa estos módulos. El FileSet dedicado los
+    // empaqueta en app.asar aunque dist se copie en los recursos del servidor.
+    {from:'dist',to:'dist',filter:['core.js','project-file-core.js']}
+  ],
   extraResources:[
     ...MCP.resources(),
     {from:'desktop/runtime/${arch}',to:'runtime',filter:['node.exe','node','manifest.json','LICENSE.txt']},

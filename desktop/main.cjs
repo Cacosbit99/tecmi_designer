@@ -16,6 +16,7 @@ const runtimeName=process.platform==='win32'?'node.exe':'node';
 const runtime=app.isPackaged?path.join(process.resourcesPath,'runtime',runtimeName):path.join(__dirname,'runtime',process.arch,runtimeName);
 const closeSmoke=process.argv.includes('--desktop-close-smoke');
 const smoke=process.argv.includes('--desktop-smoke')||closeSmoke;
+if(smoke)console.log('Prueba de arranque de escritorio',process.platform,process.arch);
 if(smoke&&process.env.UNES_DESKTOP_TEST_PROFILE)app.setPath('userData',path.resolve(process.env.UNES_DESKTOP_TEST_PROFILE));
 app.setName('Tecmilenio Designer');
 const profile=app.getPath('userData'),settingsFile=path.join(profile,'desktop-settings.json');
@@ -154,6 +155,7 @@ function configureMenu() {
   ]));
 }
 async function start() {
+  if(smoke)console.log('Electron preparado. Iniciando el perfil de prueba.');
   if(process.platform==='win32')app.setAppUserModelId('mx.tecmi.designer');
   await fs.mkdir(profile,{recursive:true});
   let raw;
@@ -161,6 +163,7 @@ async function start() {
   catch(error){if(error.code!=='ENOENT')throw Error('No se pudo leer desktop-settings.json. Conserva este archivo y corrige su JSON antes de abrir el editor; las copias locales no se han modificado.');}
   config=S.settings(raw,profile);if(!raw?.projectDirectory)await Projects.directory(config.projectDirectory,{create:true});await fs.mkdir(config.imageModelDirectory,{recursive:true});await saveSettings();
   await startService();
+  if(smoke)console.log('Servidor local activo. Abriendo el editor.');
   installedBuild=app.isPackaged?JSON.parse(await fs.readFile(path.join(__dirname,'build-manifest.json'),'utf8')):await Updates.snapshot(path.resolve(__dirname,'..'));
   runningBuild=activeSourceRoot?await Updates.snapshot(activeSourceRoot):installedBuild;
   try{lastUpdate=JSON.parse(await fs.readFile(updateReceiptFile,'utf8'));if(lastUpdate?.status==='prepared'&&lastUpdate.fingerprint===runningBuild.fingerprint){lastUpdate.status='applied';lastUpdate.appliedAt=new Date().toISOString();await S.atomicWrite(updateReceiptFile,JSON.stringify(lastUpdate,null,2)+'\n');}}
@@ -186,6 +189,7 @@ async function start() {
   configureMenu();await window.loadURL(origin+'/');
   for(const file of initialFiles)await queueProject(file);
   if(smoke) {
+    console.log('Página del editor cargada. Comprobando el estado del lienzo.');
     await window.webContents.executeJavaScript('Promise.all([window.UnesEditor.ready,window.UnesBackend.ready,window.UnesTopbarReady,window.UnesContextToolbarReady,window.UnesEditorContextMenuReady])');
     if(closeSmoke){
       await new Promise(resolve=>{service.once('exit',resolve);service.send({type:'shutdown'});});

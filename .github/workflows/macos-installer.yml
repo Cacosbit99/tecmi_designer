@@ -1,157 +1,56 @@
-name: macOS installer
-# Genera el .dmg/.zip de macOS (Apple Silicon e Intel) en un runner macOS.
-# Solo se ejecuta a mano (Actions → macOS installer → Run workflow). Con "publish" adjunta
-# los archivos al release vX.Y.Z existente; la landing los detecta sola vía la API de Releases.
-on:
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: 'Adjuntar el .dmg y el .zip al release vX.Y.Z existente'
-        type: boolean
-        default: false
+name: macOS installer startup diagnostics
+on: workflow_dispatch
 permissions:
-  contents: read
-concurrency:
-  group: macos-installer-${{ github.ref }}
-  cancel-in-progress: false
+  actions: read
 jobs:
-  build:
-    runs-on: macos-latest
-    outputs:
-      version: ${{ steps.metadata.outputs.version }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24.22.3'
-      - name: Read release version
-        id: metadata
-        run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
-      - name: Install dependencies
-        run: |
-          npm ci
-          npm ci --prefix mcp
-      - name: Build macOS dmg and zip (x64 + arm64, ad-hoc signed)
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: npm run desktop:build:mac
-      - name: Checksums
-        run: cd desktop-release && shasum -a 256 *.dmg *.zip | tee macos-sha256.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-installer
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-          path: |
-            desktop-release/*.dmg
-            desktop-release/*.zip
-            desktop-release/macos-sha256.txt
-
-  smoke:
-    needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-latest
-            arch: arm64
-          - runner: macos-15-intel
-            arch: x64
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 15
+  startup:
+    runs-on: macos-15-intel
+    timeout-minutes: 10
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: macos-installer
-      - name: Install from the DMG and start the editor from both formats
-        env:
-          VERSION: ${{ needs.build.outputs.version }}
-          ARCH: ${{ matrix.arch }}
+          run-id: 47472650937
+          github-token: ${{ github.token }}
+      - name: Inspect the packaged executable before the main process starts
         run: |
           set -euo pipefail
-          name="Tecmilenio-Designer-$VERSION-macOS-$ARCH"
           work="$(mktemp -d)"
-          mount="$work/mount"
-          mounted=false
-          run_with_timeout() {
-            python3 - "$@" <<'PY'
+          ditto -x -k Tecmilenio-Designer-1.7.0-macOS-x64.zip "$work"
+          app="$work/Tecmilenio Designer.app"
+          mkdir -p "$work/direct" "$work/launchservices"
+          sw_vers
+          ls -al "$app/Contents/Resources"
+          plutil -p "$app/Contents/Info.plist"
+          codesign -dvvv "$app"
+          executable="$app/Contents/MacOS/Tecmilenio Designer"
+          env ELECTRON_ENABLE_LOGGING=1 UNES_DESKTOP_TEST_PROFILE="$work/direct" "$executable" --desktop-smoke > "$work/direct.log" 2>&1 &
+          child=$!
+          sleep 15
+          cat "$work/direct.log"
+          ls -al "$work/direct"
+          if kill -0 "$child" 2>/dev/null; then
+            echo "Process $child is still running"
+            sample "$child" 2 10 -file "$work/sample.txt" || true
+            if [[ -f "$work/sample.txt" ]]; then head -180 "$work/sample.txt"; fi
+            kill -KILL "$child" || true
+          fi
+          wait "$child" || true
+          python3 - "$app" "$work" <<'PY'
           import subprocess
           import sys
 
-          timeout, *command = sys.argv[1:]
+          app, work = sys.argv[1:]
           try:
-              result = subprocess.run(command, timeout=int(timeout), stdin=subprocess.DEVNULL)
-          except subprocess.TimeoutExpired:
-              print(f"Timed out after {timeout}s: {command[0]}", file=sys.stderr)
-              sys.exit(1)
-          sys.exit(result.returncode if result.returncode >= 0 else 128 - result.returncode)
+              subprocess.run([
+                  'open', '-n', '-W', '--stdout', f'{work}/open.log', '--stderr', f'{work}/open-errors.log',
+                  '--env', f'UNES_DESKTOP_TEST_PROFILE={work}/launchservices', '--env', 'ELECTRON_ENABLE_LOGGING=1',
+                  app, '--args', '--desktop-smoke',
+              ], timeout=30, check=True)
+          except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as error:
+              print(error)
           PY
-          }
-          cleanup() {
-            if "$mounted"; then run_with_timeout 30 hdiutil detach "$mount" || true; fi
-            rm -rf "$work"
-          }
-          trap cleanup EXIT
-          for ext in dmg zip; do
-            file="$name.$ext"
-            awk -v file="$file" '$2 == file {print; found=1} END {exit !found}' macos-sha256.txt | shasum -a 256 --check
+          for file in "$work/open.log" "$work/open-errors.log" "$work/launchservices/desktop.log" "$work/launchservices/desktop-smoke.json"; do
+            if [[ -f "$file" ]]; then cat "$file"; fi
           done
-
-          check_app() {
-            local app="$1" profile="$2" resources runtime manifest executable
-            resources="$app/Contents/Resources"
-            runtime="$resources/runtime/node"
-            manifest="$resources/runtime/manifest.json"
-            echo "Checking the runtime and signature in $app"
-            jq -e --arg arch "$ARCH" '.platform == "darwin" and .arch == $arch' "$manifest"
-            printf '%s  %s\n' "$(jq -er .sha256 "$manifest")" "$runtime" | shasum -a 256 --check
-            run_with_timeout 90 codesign --verify --deep --strict "$app"
-            test "$(run_with_timeout 30 "$runtime" -e 'require("node:sqlite"); process.stdout.write(process.arch)')" = "$ARCH"
-            executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
-            mkdir -p "$profile"
-            echo "Starting the editor in $app"
-            if ! UNES_DESKTOP_TEST_PROFILE="$profile" ELECTRON_ENABLE_LOGGING=1 \
-              run_with_timeout 120 "$app/Contents/MacOS/$executable" --desktop-smoke; then
-              for log in "$profile/desktop.log" "$profile/desktop-smoke.json"; do
-                if [[ -f "$log" ]]; then cat "$log"; fi
-              done
-              return 1
-            fi
-            jq -e --arg arch "$ARCH" --arg version "$VERSION" \
-              '.status == "ok" and .health == "ok" and .architecture == $arch and .version == $version and .profileIsolated' \
-              "$profile/desktop-smoke.json"
-          }
-
-          mkdir -p "$mount" "$work/dmg" "$work/zip"
-          echo "Mounting $name.dmg"
-          run_with_timeout 90 hdiutil attach "$name.dmg" -readonly -noautoopen -nobrowse -mountpoint "$mount"
-          mounted=true
-          ditto "$mount/Tecmilenio Designer.app" "$work/dmg/Tecmilenio Designer.app"
-          run_with_timeout 30 hdiutil detach "$mount"
-          mounted=false
-          check_app "$work/dmg/Tecmilenio Designer.app" "$work/profile-dmg"
-
-          echo "Extracting $name.zip"
-          ditto -x -k "$name.zip" "$work/zip"
-          check_app "$work/zip/Tecmilenio Designer.app" "$work/profile-zip"
-
-  publish:
-    if: inputs.publish
-    needs: [build, smoke]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: macos-installer
-      - name: Attach to the existing release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.build.outputs.version }}
-        run: |
-          set -euo pipefail
-          sha256sum --check macos-sha256.txt
-          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null
-          gh release upload "v$VERSION" *.dmg *.zip macos-sha256.txt --repo "$GITHUB_REPOSITORY" --clobber
+          log show --style compact --last 2m --predicate 'process == "Tecmilenio Designer" OR eventMessage CONTAINS[c] "mx.tecmi.designer"' | tail -80
